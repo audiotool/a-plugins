@@ -13,7 +13,7 @@ export const ORIGIN = "https://audiotool.github.io/a-plugins";
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
-export const INSTRUMENTS = ["quack", "wt", "cascade", "model-d", "lmdrum", "opal", "larynx", "sid", "reese", "nyan", "vollbruch", "bd8", "caticom"];
+export const INSTRUMENTS = ["quack", "wt", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom"];
 export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "noise-remover", "pitch-tuner", "dome", "cents", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */

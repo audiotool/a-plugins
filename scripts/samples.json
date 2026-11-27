@@ -1,0 +1,30 @@
+{
+  "bass": {
+    "name": "samples/54bca000-7aac-4838-8e22-81772db650fd",
+    "durationSeconds": 8
+  },
+  "drums": {
+    "name": "samples/61d1fd7b-d74c-41d4-990e-691297f5012c",
+    "durationSeconds": 8
+  },
+  "pad": {
+    "name": "samples/61a6f644-3765-4800-a2fc-34df463d5497",
+    "durationSeconds": 8
+  },
+  "mix": {
+    "name": "samples/f90a91ac-a64f-4e18-8f59-657a85a76ec9",
+    "durationSeconds": 8
+  },
+  "keys": {
+    "name": "samples/a66c9efa-56f6-43bf-a69a-0d3f6a730371",
+    "durationSeconds": 8
+  },
+  "pluck": {
+    "name": "samples/7d0334b9-92b1-4bdf-b889-af8e9a46aecf",
+    "durationSeconds": 8
+  },
+  "voice": {
+    "name": "samples/9abecc6d-382b-4857-b45a-2a20883ef95a",
+    "durationSeconds": 8
+  }
+}
