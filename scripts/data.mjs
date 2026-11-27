@@ -13,7 +13,9 @@ export const ORIGIN = "https://audiotool.github.io/a-plugins";
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
-export const INSTRUMENTS = ["quack", "wt", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
+export const INSTRUMENTS = ["quack", "nitidawt", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
+/** Old page addresses that forward to a device's current one. */
+export const MOVED = { wt: "nitidawt" };
 export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
@@ -29,7 +31,7 @@ export const LOOPS = {
 };
 
 export const DEVICES = {
-  wt: {
+  nitidawt: {
     plugin: "1b295528-d472-400d-af02-7e5c01f34f49",
     asset: "2c02d7b3-4e0d-4d5e-8027-0767e535d0dc",
     template: "7bb31d7a-5776-4cb5-b107-79a2dfb5dcdb",

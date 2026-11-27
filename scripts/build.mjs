@@ -21,7 +21,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { build } from "esbuild";
-import { DEVICES, EFFECTS, INSTRUMENTS, LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN } from "./data.mjs";
+import { DEVICES, EFFECTS, INSTRUMENTS, LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, MOVED, ORIGIN } from "./data.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");
@@ -580,5 +580,16 @@ for (const id of ids) {
   writeFileSync(join(site, id, "index.html"), devicePage(id, infos[id]));
 }
 writeFileSync(join(site, "index.html"), devicePage(INSTRUMENTS[0], infos[INSTRUMENTS[0]], true));
+for (const [old, id] of Object.entries(MOVED)) {
+  mkdirSync(join(site, old), { recursive: true });
+  writeFileSync(join(site, old, "index.html"), `<!doctype html>
+<meta charset="utf-8" />
+<title>${esc(DEVICES[id].name)}</title>
+<link rel="canonical" href="${ORIGIN}/${id}/" />
+<meta http-equiv="refresh" content="0; url=../${id}/" />
+<script>location.replace("../${id}/" + location.search + location.hash);</script>
+<a href="../${id}/">${esc(DEVICES[id].name)}</a>
+`);
+}
 const missing = ids.filter((id) => !templateOf(id));
 console.log(`site: player ${versions.player}; ${ids.length} device pages and the start page${missing.length ? `; no template yet (plugin page instead): ${missing.join(", ")}` : ""}`);
