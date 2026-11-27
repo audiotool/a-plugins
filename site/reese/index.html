@@ -16,7 +16,7 @@
   <meta name="theme-color" content="#121116" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../site.css?v=9dbb53b5" />
-  <link rel="stylesheet" href="../a-plugins.css?v=580f2d23" />
+  <link rel="stylesheet" href="../a-plugins.css?v=6366ebdc" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CHRISTOPHER REESE","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser (Audiotool)","description":"A synth with one job, Reese basses: it opens on a finished, wide Reese, so you press a key and it is there.","url":"https://audiotool.github.io/a-plugins/reese/","image":"https://audiotool.github.io/a-plugins/media/covers/reese.webp","author":{"@type":"Person","name":"sandburgen","url":"https://www.audiotool.com/user/sandburgen"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"en"}</script>
   <script type="module">if (location.protocol === "https:") import("https://cdn.audiotool.com/website-assets/cookie-banner/latest/cookie-banner.js").then((m) => m.banner()).catch(() => {});</script>
   <link rel="stylesheet" href="../play/player.css?v=b800f070" />
@@ -24,21 +24,20 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
-    <a class="brand" href="../" data-spa aria-label="a-plugins: start"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z"/></svg><img class="brand-word" src="../media/a-plugins-wordmark.png" alt="" width="89" height="20" /></a>
-    <nav class="nav-menus" aria-label="Plugins">
-      <details class="nav-menu">
+    <div class="nav-start">
+      <a class="brand" href="../" data-spa aria-label="a-plugins: start"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z"/></svg><img class="brand-word" src="../media/a-plugins-wordmark.png" alt="" width="89" height="20" /></a>
+      <nav class="nav-menus" aria-label="Plugins">
+        <details class="nav-menu">
         <summary>Instruments</summary>
         <div class="nav-menu-list">
           <a href="../quack/" data-spa><img src="../media/covers/quack.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Quack</b><span>Hybrid synth</span></span></a>
           <a href="../wt/" data-spa><img src="../media/covers/wt.webp" alt="" width="28" height="28" loading="lazy" /><span><b>WT</b><span>Wavetable synth</span></span></a>
           <a href="../cascade/" data-spa><img src="../media/covers/cascade.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Cascade</b><span>Polyphonic analog-style synth</span></span></a>
           <a href="../model-d/" data-spa><img src="../media/covers/model-d.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Model D</b><span>Monophonic analog synth</span></span></a>
-          <a href="../brachinski/" data-spa><img src="../media/covers/brachinski.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Brachinski</b><span>Drum synth</span></span></a>
           <a href="../lmdrum/" data-spa><img src="../media/covers/lmdrum.webp" alt="" width="28" height="28" loading="lazy" /><span><b>LM-Drum</b><span>Vintage drum machine</span></span></a>
           <a href="../opal/" data-spa><img src="../media/covers/opal.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Opal</b><span>Six-operator FM synth</span></span></a>
           <a href="../larynx/" data-spa><img src="../media/covers/larynx.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Larynx</b><span>Vocal tract synth</span></span></a>
           <a href="../sid/" data-spa><img src="../media/covers/sid.webp" alt="" width="28" height="28" loading="lazy" /><span><b>SID 6581</b><span>8-bit chip synth</span></span></a>
-          <a href="../kamphof/" data-spa><img src="../media/covers/kamphof.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Kamphof</b><span>Analog polysynth</span></span></a>
           <a href="../reese/" data-spa aria-current="page"><img src="../media/covers/reese.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Reese</b><span>Mono bass synth</span></span></a>
           <a href="../nyan/" data-spa><img src="../media/covers/nyan.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Nyan Vocalist</b><span>Vocal synth</span></span></a>
           <a href="../vollbruch/" data-spa><img src="../media/covers/vollbruch.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Vollbruch</b><span>Modular synth rack</span></span></a>
@@ -46,18 +45,25 @@
           <a href="../caticom/" data-spa><img src="../media/covers/caticom.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Caticom</b><span>Chiptune synth</span></span></a>
         </div>
       </details>
-      <details class="nav-menu">
+        <details class="nav-menu">
         <summary>Effects</summary>
         <div class="nav-menu-list">
           <a href="../teeth/" data-spa><img src="../media/covers/teeth.webp" alt="" width="28" height="28" loading="lazy" /><span><b>TEETH</b><span>Comb, flanger and phaser filter</span></span></a>
-          <a href="../eqgalaxy/" data-spa><img src="../media/covers/eqgalaxy.webp" alt="" width="28" height="28" loading="lazy" /><span><b>EQ Galaxy</b><span>500-band equalizer</span></span></a>
           <a href="../bside/" data-spa><img src="../media/covers/bside.webp" alt="" width="28" height="28" loading="lazy" /><span><b>B-SIDE</b><span>Vinyl simulator</span></span></a>
           <a href="../xystereo/" data-spa><img src="../media/covers/xystereo.webp" alt="" width="28" height="28" loading="lazy" /><span><b>XY Stereo</b><span>Stereo tool with XY oscilloscope</span></span></a>
           <a href="../tape/" data-spa><img src="../media/covers/tape.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Tape</b><span>Tape machine</span></span></a>
           <a href="../hum/" data-spa><img src="../media/covers/hum.webp" alt="" width="28" height="28" loading="lazy" /><span><b>HUM</b><span>Mix pet</span></span></a>
+          <a href="../atlas/" data-spa><img src="../media/covers/atlas.webp" alt="" width="28" height="28" loading="lazy" /><span><b>a-Atlas</b><span>Spectral gate</span></span></a>
+          <a href="../noise-remover/" data-spa><img src="../media/covers/noise-remover.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Noise Remover</b><span>Noise reduction</span></span></a>
+          <a href="../pitch-tuner/" data-spa><img src="../media/covers/pitch-tuner.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Pitch Tuner</b><span>Pitch correction</span></span></a>
+          <a href="../dome/" data-spa><img src="../media/covers/dome.webp" alt="" width="28" height="28" loading="lazy" /><span><b>DOME</b><span>Confined reverb</span></span></a>
+          <a href="../cents/" data-spa><img src="../media/covers/cents.webp" alt="" width="28" height="28" loading="lazy" /><span><b>CENTS</b><span>Chord tuner</span></span></a>
+          <a href="../rhythm-wah/" data-spa><img src="../media/covers/rhythm-wah.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Rhythm Wah</b><span>Wah</span></span></a>
         </div>
       </details>
-    </nav>
+      </nav>
+    </div>
+    <p class="nav-device"><img src="../media/covers/reese.webp" alt="" width="22" height="22" /><span>CHRISTOPHER REESE</span></p>
     <p class="nav-claim">Try here. Open in Audiotool.</p>
   </header>
   <main id="main">
@@ -67,7 +73,7 @@
         <noscript><p class="player-note">This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.</p></noscript>
       </section>
       <div id="device-content">
-      <a class="side-arrow side-prev" href="../kamphof/" data-spa aria-label="Previous plugin: KAMPHOF" title="KAMPHOF"></a>
+      <a class="side-arrow side-prev" href="../sid/" data-spa aria-label="Previous plugin: SID 6581 Synth" title="SID 6581 Synth"></a>
       <a class="side-arrow side-next" href="../nyan/" data-spa aria-label="Next plugin: Nyan Vocalist" title="Nyan Vocalist"></a>
       <section class="device-intro">
         <div class="device-intro-text">
@@ -79,8 +85,6 @@
             <button type="button" class="btn ghost add-project" data-add>Add to project</button>
             <a class="btn ghost" href="#tour">Guided tour</a>
           </div>
-          <p class="account-note">Opens CHRISTOPHER REESE in Audiotool. You need a free Audiotool account to add it to a project.</p>
-          <p class="free">Free in Audiotool, right in your browser. Made by <a href="https://www.audiotool.com/user/sandburgen" target="_blank" rel="noopener">sandburgen</a>.</p>
         </div>
         <a class="stage-device next-device" href="../nyan/" data-spa>
           <span class="next-label">Next plugin →</span>

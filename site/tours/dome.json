@@ -1,0 +1,66 @@
+{
+  "device": "dome",
+  "name": "DOME",
+  "source": "plugins/746186ac-dc73-4f8d-b56b-3a2c0a288733 · pluginAssets/dea31019-5527-49ab-88b3-83bf7b118a2d",
+  "size": {
+    "width": 1242,
+    "height": 532
+  },
+  "steps": [
+    {
+      "title": "DOME",
+      "body": "A <strong>reverb under control</strong>.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "dome/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Substance",
+      "body": "The reverb: size, decay and tone.",
+      "viewLabel": "DOME",
+      "image": "dome/1.webp",
+      "hole": {
+        "x": 2.71,
+        "y": 34.33,
+        "w": 24.86,
+        "h": 38.33
+      }
+    },
+    {
+      "title": "Confinement",
+      "body": "<strong>Duck</strong>, <strong>Crush</strong> or <strong>Gate</strong>, and how hard: amount, speed and mix.",
+      "viewLabel": "DOME",
+      "image": "dome/2.webp",
+      "hole": {
+        "x": 72.29,
+        "y": 34.33,
+        "w": 24.86,
+        "h": 55.67
+      }
+    },
+    {
+      "title": "The specimen",
+      "body": "It swells with every hit and is squashed when the tail is held back.",
+      "viewLabel": "DOME",
+      "image": "dome/3.webp",
+      "hole": {
+        "x": 30.29,
+        "y": 4,
+        "w": 39.29,
+        "h": 91
+      }
+    },
+    {
+      "title": "Lab readout",
+      "body": "Shows the values you touch and raises the alarm at the limit.",
+      "viewLabel": "DOME",
+      "image": "dome/4.webp",
+      "hole": {
+        "x": 72.71,
+        "y": 9.67,
+        "w": 18.57,
+        "h": 15
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "device": "rhythm-wah",
+  "name": "Rhythm Wah",
+  "source": "plugins/48c75210-6692-48a1-ae8a-39bfcb256da8 · pluginAssets/f04272f3-8f56-417f-ba58-551f48da9b6e",
+  "size": {
+    "width": 1242,
+    "height": 652
+  },
+  "steps": [
+    {
+      "title": "Rhythm Wah",
+      "body": "A <strong>wah</strong> you play, trigger or sequence.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "rhythm-wah/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The pedal",
+      "body": "Where the pedal stands right now, from heel to toe.",
+      "viewLabel": "Rhythm Wah",
+      "image": "rhythm-wah/1.webp",
+      "hole": {
+        "x": 1.44,
+        "y": 11.19,
+        "w": 42.5,
+        "h": 57.62
+      }
+    },
+    {
+      "title": "Mode",
+      "body": "Manual, envelope, LFO or <strong>rhythm</strong>, with the frequency and the pedal position.",
+      "viewLabel": "Rhythm Wah",
+      "image": "rhythm-wah/2.webp",
+      "hole": {
+        "x": 65.44,
+        "y": 1.9,
+        "w": 32.81,
+        "h": 7.38
+      }
+    },
+    {
+      "title": "Controls",
+      "body": "Foot, wah voicing and range, the rhythm timing, how it reacts to playing, the LFO and levels.",
+      "viewLabel": "Rhythm Wah",
+      "image": "rhythm-wah/3.webp",
+      "hole": {
+        "x": 46.38,
+        "y": 12.62,
+        "w": 52.44,
+        "h": 56.19
+      }
+    },
+    {
+      "title": "Pattern",
+      "body": "Sixteen steps, each with its own pedal position and glide; ready-made patterns on the left.",
+      "viewLabel": "Rhythm Wah",
+      "image": "rhythm-wah/4.webp",
+      "hole": {
+        "x": 1.19,
+        "y": 71.07,
+        "w": 97.69,
+        "h": 26.55
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "25 starting points.",
+      "viewLabel": "Rhythm Wah",
+      "image": "rhythm-wah/5.webp",
+      "hole": {
+        "x": 32.69,
+        "y": 2.26,
+        "w": 31.25,
+        "h": 6.19
+      }
+    }
+  ]
+}

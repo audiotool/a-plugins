@@ -1,0 +1,66 @@
+{
+  "device": "atlas",
+  "name": "a-Atlas",
+  "source": "plugins/67a1994e-3536-4207-a0ba-155eb83cf549 · pluginAssets/bc5b026d-6d8d-4fe1-9dae-1fbbf09c5396",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "a-Atlas",
+      "body": "A <strong>spectral gate</strong>.\nPick a loop above the device and press Play, then turn the controls.",
+      "viewLabel": "Overview",
+      "image": "atlas/0.webp",
+      "hole": null
+    },
+    {
+      "title": "FFT size",
+      "body": "Small sizes sound <strong>watery</strong>, large ones clean and smeared (with more latency).",
+      "viewLabel": "a-Atlas",
+      "image": "atlas/1.webp",
+      "hole": {
+        "x": 21.63,
+        "y": 5,
+        "w": 34,
+        "h": 4
+      }
+    },
+    {
+      "title": "The spectrum",
+      "body": "The energy of each harmonic. Switch <strong>Harmonics</strong> on and press Randomize for new shapes.",
+      "viewLabel": "a-Atlas",
+      "image": "atlas/2.webp",
+      "hole": {
+        "x": 2.63,
+        "y": 17.17,
+        "w": 94.63,
+        "h": 53.17
+      }
+    },
+    {
+      "title": "The gate",
+      "body": "Threshold and ratio decide what passes; tilt, attack, release and mix shape it.",
+      "viewLabel": "a-Atlas",
+      "image": "atlas/3.webp",
+      "hole": {
+        "x": 2.88,
+        "y": 77.17,
+        "w": 94.38,
+        "h": 19
+      }
+    },
+    {
+      "title": "Levels",
+      "body": "Input and output level.",
+      "viewLabel": "a-Atlas",
+      "image": "atlas/4.webp",
+      "hole": {
+        "x": 66.63,
+        "y": 3.83,
+        "w": 30.63,
+        "h": 6.33
+      }
+    }
+  ]
+}

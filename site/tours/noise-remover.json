@@ -1,0 +1,78 @@
+{
+  "device": "noise-remover",
+  "name": "Noise Remover",
+  "source": "plugins/f10948e6-7f03-4be8-b361-25c915c2e414 · pluginAssets/e322f05a-38e5-4caf-8554-0626ea4ef776",
+  "size": {
+    "width": 1242,
+    "height": 621
+  },
+  "steps": [
+    {
+      "title": "Noise Remover",
+      "body": "<strong>Noise reduction</strong> that learns the noise first.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "noise-remover/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "Starting points for voice, tape, vinyl and more.",
+      "viewLabel": "Noise Remover",
+      "image": "noise-remover/1.webp",
+      "hole": {
+        "x": 63,
+        "y": 2.88,
+        "w": 32.5,
+        "h": 11.13
+      }
+    },
+    {
+      "title": "Profile",
+      "body": "The learned noise in 16 bands against the signal.",
+      "viewLabel": "Noise Remover",
+      "image": "noise-remover/2.webp",
+      "hole": {
+        "x": 4.69,
+        "y": 17.13,
+        "w": 90.56,
+        "h": 35.63
+      }
+    },
+    {
+      "title": "Learn",
+      "body": "Press <strong>Learn</strong> while only noise plays to take its fingerprint.",
+      "viewLabel": "Noise Remover",
+      "image": "noise-remover/3.webp",
+      "hole": {
+        "x": 5.88,
+        "y": 57.63,
+        "w": 13.69,
+        "h": 37.13
+      }
+    },
+    {
+      "title": "Reduction",
+      "body": "How much is removed, what counts as noise, and how much stays.",
+      "viewLabel": "Noise Remover",
+      "image": "noise-remover/4.webp",
+      "hole": {
+        "x": 22.94,
+        "y": 57.63,
+        "w": 36.13,
+        "h": 30.25
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Dry/wet and level.",
+      "viewLabel": "Noise Remover",
+      "image": "noise-remover/5.webp",
+      "hole": {
+        "x": 63.94,
+        "y": 57.63,
+        "w": 31.25,
+        "h": 30.25
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "device": "cents",
+  "name": "CENTS",
+  "source": "plugins/d2e82978-8aea-47cd-98be-21fb9b87f9e6 · pluginAssets/278ef230-af45-4de2-af83-144a8ae8c6bf",
+  "size": {
+    "width": 1242,
+    "height": 743
+  },
+  "steps": [
+    {
+      "title": "CENTS",
+      "body": "A <strong>tuner that hears chords</strong>.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "cents/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The notes",
+      "body": "Up to six notes, each with its name, cents off and a wave that stands still when in tune.",
+      "viewLabel": "CENTS",
+      "image": "cents/1.webp",
+      "hole": {
+        "x": 6.13,
+        "y": 7.86,
+        "w": 58.83,
+        "h": 83.81
+      }
+    },
+    {
+      "title": "The chord",
+      "body": "The name of the chord you play.",
+      "viewLabel": "CENTS",
+      "image": "cents/2.webp",
+      "hole": {
+        "x": 69.09,
+        "y": 8.1,
+        "w": 24.93,
+        "h": 20.48
+      }
+    },
+    {
+      "title": "Ref",
+      "body": "Sets A4 from 415 to 465 Hz.",
+      "viewLabel": "CENTS",
+      "image": "cents/3.webp",
+      "hole": {
+        "x": 76.21,
+        "y": 50.71,
+        "w": 10.68,
+        "h": 21.19
+      }
+    },
+    {
+      "title": "Mode, Tone, Hold",
+      "body": "<strong>Mode</strong> switches to the bar and key views, Tone plays a reference A, Hold freezes the display.",
+      "viewLabel": "CENTS",
+      "image": "cents/4.webp",
+      "hole": {
+        "x": 70.37,
+        "y": 77.62,
+        "w": 22.51,
+        "h": 15.48
+      }
+    }
+  ]
+}

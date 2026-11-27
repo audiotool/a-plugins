@@ -46,9 +46,6 @@ const templates = existsSync(join(root, "scripts", "templates.json")) ? JSON.par
 const templateOf = (id) => DEVICES[id].template ?? templates[id] ?? null;
 const openUrl = (id) => (templateOf(id) ? `https://www.audiotool.com/studio?template=${templateOf(id)}` : pluginUrl(DEVICES[id]));
 const isEffect = (id) => EFFECTS.includes(id);
-/** Whether "Open in Audiotool" on the live site carries the sound (Audiotool's sign-in can return there). */
-const liveLogin = LOGIN_ORIGINS.includes(new URL(ORIGIN).origin);
-
 async function rpc(method, body) {
   const res = await fetch(`${RPC}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   if (!res.ok) throw new Error(`${method}: HTTP ${res.status}`);
@@ -247,7 +244,7 @@ async function shootTour(page, id, d, size) {
         el.hidden = !hole;
         if (hole) Object.assign(el.style, { left: `${hole.x}px`, top: `${hole.y}px`, width: `${hole.w}px`, height: `${hole.h}px` });
       },
-      { hole, accent: d.accent },
+      { hole, accent: d.accent ?? "#6ad0e5" },
     );
     await page.waitForTimeout(120);
     const png = await box.screenshot({ type: "png" });
@@ -317,7 +314,8 @@ const PLAYER_STRINGS = {
 const LOGO_PLUG = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z";
 const svgMark = (cls, d) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
 
-/** The header: the mark, the instruments and the effects as two dropdowns (their links switch the device in place), the claim. */
+/** The header: the mark and the instruments and effects as two dropdowns (their links switch the device in place), the
+ * shown device in the middle, the claim beside it. */
 function nav(current, up) {
   const menu = (label, ids) => `<details class="nav-menu">
         <summary>${label}</summary>
@@ -327,11 +325,14 @@ ${ids
   .join("\n")}
         </div>
       </details>`;
-  return `<a class="brand" href="${up || "./"}" data-spa aria-label="a-plugins: start">${svgMark("brand-mark", LOGO_PLUG)}<img class="brand-word" src="${up}media/a-plugins-wordmark.png" alt="" width="89" height="20" /></a>
-    <nav class="nav-menus" aria-label="Plugins">
-      ${menu("Instruments", INSTRUMENTS)}
-      ${menu("Effects", EFFECTS)}
-    </nav>
+  return `<div class="nav-start">
+      <a class="brand" href="${up || "./"}" data-spa aria-label="a-plugins: start">${svgMark("brand-mark", LOGO_PLUG)}<img class="brand-word" src="${up}media/a-plugins-wordmark.png" alt="" width="89" height="20" /></a>
+      <nav class="nav-menus" aria-label="Plugins">
+        ${menu("Instruments", INSTRUMENTS)}
+        ${menu("Effects", EFFECTS)}
+      </nav>
+    </div>
+    <p class="nav-device"><img src="${up}media/covers/${current}.webp" alt="" width="22" height="22" /><span>${esc(DEVICES[current].name)}</span></p>
     <p class="nav-claim">${esc(CLAIM)}</p>`;
 }
 
@@ -405,7 +406,6 @@ function devicePage(id, info, home = false) {
   const up = home ? "" : "../";
   const url = home ? `${ORIGIN}/` : `${ORIGIN}/${id}/`;
   const fx = isEffect(id);
-  const template = templateOf(id);
   const description = home ? HOME_LEDE : `${d.name} by ${d.author}: ${d.lede}`;
   const title = home ? "a-plugins: curated NXS plugins for Audiotool, playable in your browser" : `${d.name}: ${d.kind.toLowerCase()} for Audiotool, playable in your browser`;
   const [w, h] = info.size;
@@ -423,11 +423,6 @@ function devicePage(id, info, home = false) {
   ].filter(Boolean).join(" ");
   const specs = d.specs.map(([k, v]) => `          <div>\n            <dt>${esc(k)}</dt>\n            <dd>${esc(v)}</dd>\n          </div>`).join("\n");
   const about = d.about.map((p) => `        <p>${esc(p)}</p>`).join("\n");
-  const note = liveLogin
-    ? `Open in Audiotool starts a new track with ${esc(d.name)} set just like here. Add to project puts it into one of yours. You need a free Audiotool account.`
-    : template
-      ? `Opens a new track in Audiotool with ${esc(d.name)} on the desktop. You need a free Audiotool account.`
-      : `Opens ${esc(d.name)} in Audiotool. You need a free Audiotool account to add it to a project.`;
   const ld = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: d.name, applicationCategory: "MultimediaApplication", operatingSystem: "Web browser (Audiotool)", description: d.lede, url, image: `${ORIGIN}/${info.cover}`, author: { "@type": "Person", name: d.author, url: userUrl(d) }, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, inLanguage: "en" };
   // Audiotool's sign-in returns to the start page with ?code; the page that opened the tab reads it and moves the tab on.
   const returning = home ? `\n  <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>` : "";
@@ -457,8 +452,6 @@ function devicePage(id, info, home = false) {
             <button type="button" class="btn ghost add-project" data-add>Add to project</button>
             <a class="btn ghost" href="#tour">Guided tour</a>
           </div>
-          <p class="account-note">${note}</p>
-          <p class="free">Free in Audiotool, right in your browser. Made by <a href="${userUrl(d)}" target="_blank" rel="noopener">${esc(d.author)}</a>.</p>
         </div>
         ${nextCard(id, up)}
       </section>

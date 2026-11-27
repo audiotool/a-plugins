@@ -1,0 +1,78 @@
+{
+  "device": "pitch-tuner",
+  "name": "Pitch Tuner",
+  "source": "plugins/41f379aa-77bc-43f8-bb64-208a556628aa · pluginAssets/85d13b41-cf35-4135-85f6-8d0853a7a147",
+  "size": {
+    "width": 1242,
+    "height": 683
+  },
+  "steps": [
+    {
+      "title": "Pitch Tuner",
+      "body": "<strong>Pitch correction</strong> onto your scale.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "pitch-tuner/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The meter",
+      "body": "The note it hears, how many cents it is off, and the note it pulls to.",
+      "viewLabel": "Pitch Tuner",
+      "image": "pitch-tuner/1.webp",
+      "hole": {
+        "x": 3.13,
+        "y": 15.57,
+        "w": 93.56,
+        "h": 34.66
+      }
+    },
+    {
+      "title": "Key and scale",
+      "body": "Choose the key on the keyboard, then chromatic, major or minor.",
+      "viewLabel": "Pitch Tuner",
+      "image": "pitch-tuner/2.webp",
+      "hole": {
+        "x": 3.88,
+        "y": 54.2,
+        "w": 37.13,
+        "h": 33.75
+      }
+    },
+    {
+      "title": "Correction",
+      "body": "<strong>Retune speed</strong>: fast for the robotic snap, slow for a natural touch. Amount sets how strong.",
+      "viewLabel": "Pitch Tuner",
+      "image": "pitch-tuner/3.webp",
+      "hole": {
+        "x": 46.38,
+        "y": 54.2,
+        "w": 23.44,
+        "h": 31.02
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Dry/wet and gain.",
+      "viewLabel": "Pitch Tuner",
+      "image": "pitch-tuner/4.webp",
+      "hole": {
+        "x": 74.69,
+        "y": 54.2,
+        "w": 22,
+        "h": 31.02
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "Ready-made settings to start from.",
+      "viewLabel": "Pitch Tuner",
+      "image": "pitch-tuner/5.webp",
+      "hole": {
+        "x": 64.25,
+        "y": 2.61,
+        "w": 32.44,
+        "h": 10.11
+      }
+    }
+  ]
+}
