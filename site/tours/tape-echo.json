@@ -1,0 +1,78 @@
+{
+  "device": "tape-echo",
+  "name": "Tape Echo",
+  "source": "plugins/c62fb4e0-da30-4226-a2c5-c38fc3b56b93 · pluginAssets/ca885b1e-c052-4ab0-a358-d57a9e7d1ca2",
+  "size": {
+    "width": 1242,
+    "height": 452
+  },
+  "steps": [
+    {
+      "title": "Tape Echo",
+      "body": "A <strong>tape echo</strong> with spring reverb.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "tape-echo/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Mode",
+      "body": "Twelve settings: which playback heads sound, with or without the <strong>spring reverb</strong>.",
+      "viewLabel": "Tape Echo",
+      "image": "tape-echo/1.webp",
+      "hole": {
+        "x": 28.19,
+        "y": 4.47,
+        "w": 20.94,
+        "h": 53.09
+      }
+    },
+    {
+      "title": "Echo",
+      "body": "Repeat rate and intensity set speed and feedback; turned up far it self-oscillates. Echo and reverb volume.",
+      "viewLabel": "Tape Echo",
+      "image": "tape-echo/2.webp",
+      "hole": {
+        "x": 53.94,
+        "y": 12.2,
+        "w": 40.25,
+        "h": 33.16
+      }
+    },
+    {
+      "title": "Tape",
+      "body": "The VU meter and the heads that are playing.",
+      "viewLabel": "Tape Echo",
+      "image": "tape-echo/3.webp",
+      "hole": {
+        "x": 4.44,
+        "y": 7.73,
+        "w": 21.75,
+        "h": 55.33
+      }
+    },
+    {
+      "title": "Sync",
+      "body": "Lock the delay to the tempo and pick the division; Dry kills the dry signal.",
+      "viewLabel": "Tape Echo",
+      "image": "tape-echo/4.webp",
+      "hole": {
+        "x": 33,
+        "y": 69.76,
+        "w": 22.56,
+        "h": 26.63
+      }
+    },
+    {
+      "title": "Tone",
+      "body": "Input drive, bass, treble, <strong>wow and flutter</strong>, and mix.",
+      "viewLabel": "Tape Echo",
+      "image": "tape-echo/5.webp",
+      "hole": {
+        "x": 60,
+        "y": 73.02,
+        "w": 36.25,
+        "h": 19.93
+      }
+    }
+  ]
+}

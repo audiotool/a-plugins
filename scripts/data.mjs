@@ -13,8 +13,8 @@ export const ORIGIN = "https://audiotool.github.io/a-plugins";
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
-export const INSTRUMENTS = ["quack", "wt", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom"];
-export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "noise-remover", "pitch-tuner", "dome", "cents", "rhythm-wah"];
+export const INSTRUMENTS = ["quack", "wt", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
+export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -24,6 +24,7 @@ export const LOOPS = {
   pad: "Wide pad",
   pluck: "Plucked arpeggio",
   voice: "Synth voice",
+  speech: "Spoken vocal",
   mix: "Full mix",
 };
 
@@ -954,6 +955,155 @@ export const DEVICES = {
       { title: "Controls", body: "Foot, wah voicing and range, the rhythm timing, how it reacts to playing, the LFO and levels.", box: [742, 106, 839, 472] },
       { title: "Pattern", body: "Sixteen steps, each with its own pedal position and glide; ready-made patterns on the left.", box: [19, 597, 1563, 223] },
       { title: "Presets", body: "25 starting points.", box: [523, 19, 500, 52] },
+    ],
+  },
+  aurora: {
+    plugin: "93956ed3-cb31-4476-aa3b-8bce26513462",
+    asset: "fe3022e7-e779-4b16-b22c-f1abcacf79ba",
+    name: "Aurora",
+    navLabel: "Aurora",
+    author: "olosch",
+    kind: "String ensemble synth",
+    keys: "on",
+    lede: "A string ensemble synth in the style of the string machines of the late 1970s: lush, slightly synthetic and unmistakably vintage, the sound of disco strings and space rock.",
+    card: "Vintage string ensemble: violin, viola, cello and brass with a shimmering chorus.",
+    about: [
+      "Aurora brings back the string machines and string-and-brass keyboards of the late 1970s, the sound of disco strings, space rock and many film scores of that era.",
+      "Violin, viola, cello and brass sections each have their own fader, while crescendo and sustain shape the swell. A built-in ensemble chorus gives the famous shimmer, and phaser, reverb and a vintage control add space and age.",
+      "Use it for warm pad beds, disco stabs and string lines, slow choir-like swells, or phased-out textures in ambient and psychedelic tracks.",
+    ],
+    specs: [
+      ["Sections", "Violin, viola, cello, brass, each with its own fader"],
+      ["Shape", "Crescendo and sustain"],
+      ["Effects", "Ensemble chorus, phaser, reverb, vintage"],
+    ],
+    tour: [
+      { title: "Aurora", body: "A <strong>string ensemble synth</strong> from the late 1970s.\nPlay a chord and let it swell." },
+      { title: "Presets", body: "The arrows step through the presets.", box: [600, 32, 500, 82] },
+      { title: "Strings", body: "Faders for <strong>violin, viola and cello</strong>, crescendo and sustain for the swell, tone, and where the cello stops.", box: [77, 193, 812, 264] },
+      { title: "Brass", body: "The brass section with its own envelope, filter and resonance.", box: [908, 193, 618, 251] },
+      { title: "Ensemble, phaser, room", body: "The <strong>ensemble chorus</strong> gives the shimmer; phaser and room add movement and space.", box: [77, 470, 998, 174] },
+      { title: "Master", body: "Vintage ages the sound, from clean to worn tape; velocity, tune and volume.", box: [1095, 470, 425, 174] },
+    ],
+  },
+  duckott: {
+    plugin: "92b4ecdf-e60e-40fd-ba57-ead6d1eaa132",
+    asset: "502dddf4-d050-4409-8ff9-26184c7e0a09",
+    name: "DUCKott",
+    navLabel: "DUCKott",
+    author: "dquerg",
+    kind: "Three-band compressor",
+    keys: "off",
+    loops: ["drums", "mix", "bass"],
+    lede: "A three-band compressor that brings loud parts down and quiet parts up, from light glue to a thick, even, heavily compressed sound.",
+    card: "Three bands, down and up at once: from glue to dense.",
+    about: [
+      "DUCKott splits the sound into three bands and compresses each one in both directions: loud parts come down, quiet parts come up.",
+      "A little gives light glue; a lot gives the thick, even, in-your-face density of heavy multiband compression. Noise under the floor stays down, so quiet passages do not hiss.",
+      "Use it on drums and full mixes for weight, on basses for evenness, or on pads and vocals for presence. In the duck family, Ott is the density.",
+    ],
+    specs: [
+      ["Bands", "3"],
+      ["Compression", "Downward and upward"],
+      ["Floor", "Keeps noise below the threshold down"],
+    ],
+    tour: [
+      { title: "DUCKott", body: "A <strong>three-band compressor</strong> that works down and up.\nPick a loop above the device and press Play." },
+      { title: "Amount", body: "<strong>Amount</strong> sets how hard it works; time, up and down balance it; input and output set the levels.", box: [16, 72, 137, 713] },
+      { title: "Three bands", body: "Low, mid and high, each with where it pushes down (pink) and lifts up (green).", box: [170, 75, 590, 521] },
+      { title: "Per band", body: "Gain, on and solo for each band.", box: [176, 606, 534, 94] },
+      { title: "Floor and crossovers", body: "Below the <strong>up floor</strong> nothing is lifted, so noise stays down; the two crossover points split the bands.", box: [179, 710, 571, 60] },
+      { title: "Presets", body: "Presets, live, look-ahead, clip and bypass.", box: [251, 16, 502, 44] },
+    ],
+  },
+  "nitida-fx": {
+    plugin: "1bfd6f9c-10e8-49a2-9af8-efad19b74e3f",
+    asset: "2aa85b39-f63e-497e-a0c1-59d94ecf6e1d",
+    nitida: { device: "fx", tour: "fx" },
+    name: "Nitida FX",
+    navLabel: "Nitida FX",
+    author: "andreas",
+    kind: "Effect rack",
+    keys: "off",
+    loops: ["mix", "drums", "pad"],
+    accent: "#d7191f",
+    accentText: "#ff5a52",
+    accentInk: "#ffffff",
+    lede: "An effect rack with up to 16 units in any order from 17 types, each with its own mix and modulation.",
+    card: "Up to 16 effects in any order, from 17 types, with modulation.",
+    about: [
+      "Nitida FX is a rack of up to 16 effect units in any order: distortion, drive, shaper, compressor, multiband, EQ, filter, chorus, phaser, flanger, rotary, frequency shifter, unison, widener, utility, delay and reverb.",
+      "Each unit has its own mix and a modulation slot driven by one of two LFOs or an envelope follower, so a filter can breathe with the beat or a delay can swell with the playing.",
+      "Input, output and dry/wet for the whole rack, and 20 presets in 4 banks as starting points.",
+    ],
+    specs: [
+      ["Units", "Up to 16, in any order"],
+      ["Types", "17, up to four each of delay and reverb"],
+      ["Modulation", "Two LFOs and an envelope follower"],
+      ["Presets", "20 in 4 banks"],
+    ],
+  },
+  "tape-echo": {
+    plugin: "c62fb4e0-da30-4226-a2c5-c38fc3b56b93",
+    asset: "ca885b1e-c052-4ab0-a358-d57a9e7d1ca2",
+    name: "Tape Echo",
+    navLabel: "Tape Echo",
+    author: "olosch",
+    kind: "Tape echo",
+    keys: "off",
+    loops: ["pluck", "voice", "drums"],
+    lede: "A tape echo in the tradition of the multi-head echo units of the 1970s, with spring reverb built in: repeats that darken, wobble and saturate as they fade.",
+    card: "Multi-head tape echo with spring reverb: dub, slapback and echo clouds.",
+    about: [
+      "Tape Echo follows the multi-head echo units of the 1970s, with spring reverb built in. Its repeats darken, wobble and saturate as they fade, the sound of dub, reggae and psychedelic rock.",
+      "Eight modes combine different playback heads with or without reverb, for single slapbacks, rhythmic multi-taps or dense echo clouds. Repeat rate and intensity set speed and feedback, and turned up far enough it self-oscillates.",
+      "Bass, treble, drive and wow and flutter shape the tape character, and the delay can lock to the tempo. Use it for dub delays you ride live, slapback on vocals and guitars, surf spring sounds or rhythmic echoes on synths.",
+    ],
+    specs: [
+      ["Modes", "8 head combinations, with or without reverb"],
+      ["Echo", "Repeat rate, intensity, tempo sync"],
+      ["Tone", "Bass, treble, drive, wow and flutter"],
+      ["Reverb", "Spring"],
+    ],
+    tour: [
+      { title: "Tape Echo", body: "A <strong>tape echo</strong> with spring reverb.\nPick a loop above the device and press Play." },
+      { title: "Mode", body: "Twelve settings: which playback heads sound, with or without the <strong>spring reverb</strong>.", box: [451, 26, 335, 309] },
+      { title: "Echo", body: "Repeat rate and intensity set speed and feedback; turned up far it self-oscillates. Echo and reverb volume.", box: [863, 71, 644, 193] },
+      { title: "Tape", body: "The VU meter and the heads that are playing.", box: [71, 45, 348, 322] },
+      { title: "Sync", body: "Lock the delay to the tempo and pick the division; Dry kills the dry signal.", box: [528, 406, 361, 155] },
+      { title: "Tone", body: "Input drive, bass, treble, <strong>wow and flutter</strong>, and mix.", box: [960, 425, 580, 116] },
+    ],
+  },
+  vocoder: {
+    plugin: "01f345db-d130-46c9-b728-aa5dc4ce2915",
+    asset: "2329922a-5873-4775-8642-51760659b730",
+    name: "Vocoder",
+    navLabel: "Vocoder",
+    author: "olosch",
+    kind: "Channel vocoder",
+    keys: "off",
+    loops: ["speech", "drums", "pluck"],
+    lede: "A channel vocoder that makes a synth talk, in the tradition of the robot voices of 70s and 80s electronic music: the voice shapes the sound, the carrier decides what it sounds like.",
+    card: "Makes a synth talk: 8 to 32 bands, built-in carrier synth.",
+    about: [
+      "The vocoder splits a voice into bands and imposes their movement on a carrier, the robot voice of 70s and 80s electronic music. The voice shapes the sound; the carrier decides what it sounds like.",
+      "The carrier can be the built-in synth playing a note or a chord in the chosen key, noise for whispers, MIDI notes or an external input. Choose from 8 to 32 bands, shift the formants, add ensemble, glide and breath, and freeze a vowel to hold it.",
+      "Sibilance and brightness keep the words intelligible. Try it on the spoken loop first, then on drums for talking rhythms.",
+    ],
+    specs: [
+      ["Bands", "8 to 32"],
+      ["Carrier", "Built-in synth (note or chord in key), noise, MIDI, external input"],
+      ["Voice", "Formant shift, ensemble, glide, breath, vowel freeze"],
+      ["Clarity", "Sibilance, brightness"],
+    ],
+    tour: [
+      { title: "Vocoder", body: "A <strong>channel vocoder</strong> that makes a synth talk.\nPlay the spoken loop above the device." },
+      { title: "Bands", body: "The level of every band of the voice, over the keyboard the carrier plays.", box: [52, 142, 1497, 332] },
+      { title: "Carrier", body: "What talks: the synth <strong>following the voice</strong>, a chord, noise for whispers, an external input or MIDI notes; with wave and octave.", box: [52, 502, 490, 251] },
+      { title: "Key and harmony", body: "The key and scale the carrier snaps to, and what it plays: one note, octaves, fifths, a triad, sevenths or wide.", box: [564, 502, 470, 238] },
+      { title: "Filter bank", body: "8 to 32 bands. <strong>Freeze</strong> holds the vowel while the carrier plays on.", box: [1059, 502, 487, 206] },
+      { title: "Sound", body: "Ensemble, glide and breath; brightness, attack, release and sibilance for clear words; formant shift, width, mix and output.", box: [52, 773, 1497, 225] },
+      { title: "Presets", body: "20 starting points.", box: [1027, 22, 518, 94] },
     ],
   },
 };

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DUCKott: three-band compressor for Audiotool, playable in your browser</title>
+  <meta name="description" content="DUCKott by dquerg: A three-band compressor that brings loud parts down and quiet parts up, from light glue to a thick, even, heavily compressed sound." />
+  <link rel="canonical" href="https://audiotool.github.io/a-plugins/duckott/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="a-plugins" />
+  <meta property="og:title" content="DUCKott: three-band compressor for Audiotool, playable in your browser" />
+  <meta property="og:description" content="DUCKott by dquerg: A three-band compressor that brings loud parts down and quiet parts up, from light glue to a thick, even, heavily compressed sound." />
+  <meta property="og:url" content="https://audiotool.github.io/a-plugins/duckott/" />
+  <meta property="og:image" content="https://audiotool.github.io/a-plugins/media/covers/duckott.webp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#121116" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css?v=9dbb53b5" />
+  <link rel="stylesheet" href="../a-plugins.css?v=6366ebdc" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DUCKott","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser (Audiotool)","description":"A three-band compressor that brings loud parts down and quiet parts up, from light glue to a thick, even, heavily compressed sound.","url":"https://audiotool.github.io/a-plugins/duckott/","image":"https://audiotool.github.io/a-plugins/media/covers/duckott.webp","author":{"@type":"Person","name":"dquerg","url":"https://www.audiotool.com/user/dquerg"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"en"}</script>
+  <script type="module">if (location.protocol === "https:") import("https://cdn.audiotool.com/website-assets/cookie-banner/latest/cookie-banner.js").then((m) => m.banner()).catch(() => {});</script>
+  <link rel="stylesheet" href="../play/player.css?v=9a4fdb58" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-start">
+      <a class="brand" href="../" data-spa aria-label="a-plugins: start"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z"/></svg><img class="brand-word" src="../media/a-plugins-wordmark.png" alt="" width="89" height="20" /></a>
+      <nav class="nav-menus" aria-label="Plugins">
+        <details class="nav-menu">
+        <summary>Instruments</summary>
+        <div class="nav-menu-list">
+          <a href="../quack/" data-spa><img src="../media/covers/quack.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Quack</b><span>Hybrid synth</span></span></a>
+          <a href="../wt/" data-spa><img src="../media/covers/wt.webp" alt="" width="28" height="28" loading="lazy" /><span><b>WT</b><span>Wavetable synth</span></span></a>
+          <a href="../cascade/" data-spa><img src="../media/covers/cascade.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Cascade</b><span>Polyphonic analog-style synth</span></span></a>
+          <a href="../model-d/" data-spa><img src="../media/covers/model-d.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Model D</b><span>Monophonic analog synth</span></span></a>
+          <a href="../opal/" data-spa><img src="../media/covers/opal.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Opal</b><span>Six-operator FM synth</span></span></a>
+          <a href="../larynx/" data-spa><img src="../media/covers/larynx.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Larynx</b><span>Vocal tract synth</span></span></a>
+          <a href="../vollbruch/" data-spa><img src="../media/covers/vollbruch.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Vollbruch</b><span>Modular synth rack</span></span></a>
+          <a href="../lmdrum/" data-spa><img src="../media/covers/lmdrum.webp" alt="" width="28" height="28" loading="lazy" /><span><b>LM-Drum</b><span>Vintage drum machine</span></span></a>
+          <a href="../sid/" data-spa><img src="../media/covers/sid.webp" alt="" width="28" height="28" loading="lazy" /><span><b>SID 6581</b><span>8-bit chip synth</span></span></a>
+          <a href="../reese/" data-spa><img src="../media/covers/reese.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Reese</b><span>Mono bass synth</span></span></a>
+          <a href="../nyan/" data-spa><img src="../media/covers/nyan.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Nyan Vocalist</b><span>Vocal synth</span></span></a>
+          <a href="../bd8/" data-spa><img src="../media/covers/bd8.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Bass Drum 8</b><span>Kick and sub generator</span></span></a>
+          <a href="../caticom/" data-spa><img src="../media/covers/caticom.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Caticom</b><span>Chiptune synth</span></span></a>
+          <a href="../aurora/" data-spa><img src="../media/covers/aurora.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Aurora</b><span>String ensemble synth</span></span></a>
+        </div>
+      </details>
+        <details class="nav-menu">
+        <summary>Effects</summary>
+        <div class="nav-menu-list">
+          <a href="../teeth/" data-spa><img src="../media/covers/teeth.webp" alt="" width="28" height="28" loading="lazy" /><span><b>TEETH</b><span>Comb, flanger and phaser filter</span></span></a>
+          <a href="../bside/" data-spa><img src="../media/covers/bside.webp" alt="" width="28" height="28" loading="lazy" /><span><b>B-SIDE</b><span>Vinyl simulator</span></span></a>
+          <a href="../xystereo/" data-spa><img src="../media/covers/xystereo.webp" alt="" width="28" height="28" loading="lazy" /><span><b>XY Stereo</b><span>Stereo tool with XY oscilloscope</span></span></a>
+          <a href="../tape/" data-spa><img src="../media/covers/tape.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Tape</b><span>Tape machine</span></span></a>
+          <a href="../hum/" data-spa><img src="../media/covers/hum.webp" alt="" width="28" height="28" loading="lazy" /><span><b>HUM</b><span>Mix pet</span></span></a>
+          <a href="../atlas/" data-spa><img src="../media/covers/atlas.webp" alt="" width="28" height="28" loading="lazy" /><span><b>a-Atlas</b><span>Spectral gate</span></span></a>
+          <a href="../dome/" data-spa><img src="../media/covers/dome.webp" alt="" width="28" height="28" loading="lazy" /><span><b>DOME</b><span>Confined reverb</span></span></a>
+          <a href="../cents/" data-spa><img src="../media/covers/cents.webp" alt="" width="28" height="28" loading="lazy" /><span><b>CENTS</b><span>Chord tuner</span></span></a>
+          <a href="../duckott/" data-spa aria-current="page"><img src="../media/covers/duckott.webp" alt="" width="28" height="28" loading="lazy" /><span><b>DUCKott</b><span>Three-band compressor</span></span></a>
+          <a href="../nitida-fx/" data-spa><img src="../media/covers/nitida-fx.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Nitida FX</b><span>Effect rack</span></span></a>
+          <a href="../tape-echo/" data-spa><img src="../media/covers/tape-echo.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Tape Echo</b><span>Tape echo</span></span></a>
+          <a href="../vocoder/" data-spa><img src="../media/covers/vocoder.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Vocoder</b><span>Channel vocoder</span></span></a>
+          <a href="../rhythm-wah/" data-spa><img src="../media/covers/rhythm-wah.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Rhythm Wah</b><span>Wah</span></span></a>
+        </div>
+      </details>
+      </nav>
+    </div>
+    <p class="nav-device"><img src="../media/covers/duckott.webp" alt="" width="22" height="22" /><span>DUCKott</span></p>
+    <p class="nav-claim">Try here. Open in Audiotool.</p>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <div id="page-head" hidden></div>
+      <section class="player" id="play" aria-label="DUCKott" data-device="duckott" data-base="../play/" data-build="9a4fdb58" data-version="502dddf4-d050-4409-8ff9-26184c7e0a09" data-keys="off" data-size="780x800" data-max-height="640" data-loops="drums,mix,bass" data-loop-base="../media/loops/" data-plugin="92b4ecdf-e60e-40fd-ba57-ead6d1eaa132" data-name="DUCKott" data-login-origins="http://127.0.0.1" data-strings="{&quot;octave&quot;:&quot;Octave&quot;,&quot;tempo&quot;:&quot;Tempo&quot;,&quot;loop&quot;:&quot;Loops&quot;,&quot;play&quot;:&quot;Play loop&quot;,&quot;stop&quot;:&quot;Stop&quot;,&quot;loops&quot;:{&quot;drums&quot;:&quot;Drum loop&quot;,&quot;bass&quot;:&quot;Bass line&quot;,&quot;keys&quot;:&quot;Electric piano&quot;,&quot;pad&quot;:&quot;Wide pad&quot;,&quot;pluck&quot;:&quot;Plucked arpeggio&quot;,&quot;voice&quot;:&quot;Synth voice&quot;,&quot;speech&quot;:&quot;Spoken vocal&quot;,&quot;mix&quot;:&quot;Full mix&quot;},&quot;midi_label&quot;:&quot;MIDI input&quot;,&quot;midi_connect&quot;:&quot;MIDI connect&quot;,&quot;midi_all&quot;:&quot;All MIDI inputs&quot;,&quot;midi_none&quot;:&quot;No MIDI keyboard found&quot;,&quot;midi_denied&quot;:&quot;MIDI access was not allowed. You can still play with the computer keyboard, mouse or touch.&quot;,&quot;midi_unsupported&quot;:&quot;This browser has no MIDI support (Safari, for example). For a MIDI keyboard use Chrome, Edge or Firefox; the computer keyboard, mouse and touch work everywhere.&quot;,&quot;panic&quot;:&quot;Notes off&quot;,&quot;keys_label&quot;:&quot;On-screen keyboard&quot;,&quot;error_browser&quot;:&quot;This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.&quot;,&quot;error_load&quot;:&quot;Loading did not work. Please reload the page and try again.&quot;,&quot;fault&quot;:&quot;The device stopped after an error. Reload the page to start again.&quot;,&quot;loading&quot;:&quot;Loading sound … {pct} %&quot;,&quot;keys_mode&quot;:&quot;Keyboard&quot;,&quot;fullscreen&quot;:&quot;Full screen&quot;,&quot;fullscreen_exit&quot;:&quot;Exit full screen&quot;}">
+        <noscript><p class="player-note">This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.</p></noscript>
+      </section>
+      <div id="device-content">
+      <a class="side-arrow side-prev" href="../cents/" data-spa aria-label="Previous plugin: CENTS" title="CENTS"></a>
+      <a class="side-arrow side-next" href="../nitida-fx/" data-spa aria-label="Next plugin: Nitida FX" title="Nitida FX"></a>
+      <section class="device-intro">
+        <div class="device-intro-text">
+          <p class="eyebrow">Three-band compressor · by dquerg</p>
+          <h1>DUCKott</h1>
+          <p class="lede">A three-band compressor that brings loud parts down and quiet parts up, from light glue to a thick, even, heavily compressed sound.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://www.audiotool.com/studio?template=d77fb48d-7ac2-490c-908d-78d1c9252980" target="_blank" rel="noopener" data-cta="duckott">Open in Audiotool</a>
+            <button type="button" class="btn ghost add-project" data-add>Add to project</button>
+            <a class="btn ghost" href="#tour">Guided tour</a>
+          </div>
+        </div>
+        <a class="stage-device next-device" href="../nitida-fx/" data-spa>
+          <span class="next-label">Next plugin →</span>
+          <span class="stage-device-main"><img src="../media/covers/nitida-fx.webp" alt="" width="56" height="56" loading="lazy" /><span><b>Nitida FX</b><span>Effect rack</span></span></span>
+        </a>
+      </section>
+
+      <section class="tour" id="tour" aria-labelledby="tour-head">
+        <div class="section-head">
+          <h2 id="tour-head">Guided tour</h2>
+        </div>
+        <div class="tourv" data-tour-device="duckott" data-tour-base="../tours/" style="--tourv-ratio: 1242 / 1274"></div>
+      </section>
+
+      <section class="about" aria-labelledby="about-head">
+        <div class="section-head">
+          <h2 id="about-head">About DUCKott</h2>
+        </div>
+        <p>DUCKott splits the sound into three bands and compresses each one in both directions: loud parts come down, quiet parts come up.</p>
+        <p>A little gives light glue; a lot gives the thick, even, in-your-face density of heavy multiband compression. Noise under the floor stays down, so quiet passages do not hiss.</p>
+        <p>Use it on drums and full mixes for weight, on basses for evenness, or on pads and vocals for presence. In the duck family, Ott is the density.</p>
+      </section>
+
+      <section class="facts" aria-labelledby="facts-head">
+        <div class="section-head">
+          <h2 id="facts-head">Specifications</h2>
+        </div>
+        <dl>
+          <div>
+            <dt>Bands</dt>
+            <dd>3</dd>
+          </div>
+          <div>
+            <dt>Compression</dt>
+            <dd>Downward and upward</dd>
+          </div>
+          <div>
+            <dt>Floor</dt>
+            <dd>Keeps noise below the threshold down</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="outro">
+        <div class="hero-actions">
+          <a class="btn ghost" href="#play">Play it again ↑</a>
+          <a class="btn" href="https://www.audiotool.com/studio?template=d77fb48d-7ac2-490c-908d-78d1c9252980" target="_blank" rel="noopener" data-cta="duckott">Open in Audiotool</a>
+        </div>
+      </section>
+      </div>
+
+      <section class="more" aria-label="More plugins">
+        <p>Discover more NXS plugins in Audiotool</p>
+        <a class="btn ghost" href="https://www.audiotool.com/plugins" target="_blank" rel="noopener">Browse plugins</a>
+      </section>
+    </div>
+  </main>
+  <footer class="at-footer">
+    <a class="at-footer-logo" href="https://www.audiotool.com/"><img src="../media/audiotool.svg" alt="Audiotool" width="117" height="18" /></a>
+    <nav class="at-footer-links" aria-label="Footer">
+      <span><a href="https://www.audiotool.com/product">Product</a><a href="https://www.audiotool.com/devices">Devices</a></span>
+      <span><a href="https://www.audiotool.com/privacy">Privacy</a><a href="https://www.audiotool.com/terms">Terms</a><a href="https://www.audiotool.com/contact">Contact</a></span>
+    </nav>
+  </footer>
+  <script src="../play/player.js?v=9a4fdb58" defer></script>
+  <script src="../tour.js?v=a06eed35" defer></script>
+</body>
+</html>

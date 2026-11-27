@@ -1,0 +1,311 @@
+{
+  "device": "fx",
+  "name": "Nitida FX",
+  "source": "Nitida_FX_v34.fmx",
+  "size": {
+    "width": 1242,
+    "height": 838
+  },
+  "intro": "fx/intro.webp",
+  "steps": [
+    {
+      "title": "Nitida FX",
+      "body": "An effect rack for any track. The signal runs through the effect units from top to bottom. Three modulation sources can move one control in every unit. This tour marks one part at a time. Next moves on. Esc leaves.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/0.webp",
+      "hole": {
+        "x": 0.75,
+        "y": 0.55,
+        "w": 11.5,
+        "h": 4.26
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "The display shows the bank and the preset. The arrows step through every preset. A star after the name means you changed something since it was loaded. Loading a preset replaces the whole rack.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/1.webp",
+      "hole": {
+        "x": 29.68,
+        "y": 0.37,
+        "w": 42.46,
+        "h": 5
+      }
+    },
+    {
+      "title": "Preset list",
+      "body": "Click the display to open all presets at a glance, one column per bank; the one in use is red. Click a name to load it and listen; the list stays open so you can try the next one. Double-click loads and closes, and Esc, ✕ or a click outside close it too.",
+      "view": "preset-list",
+      "viewLabel": "Presets",
+      "image": "fx/2.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 4.81,
+        "w": 98.92,
+        "h": 32.58
+      }
+    },
+    {
+      "title": "Preset menu",
+      "body": "The ☰ button opens this menu. Revert drops your changes and reloads the saved preset. Init rack removes every unit and resets the modulation, so you can build a chain from scratch. Input and output gain stay where they are.",
+      "view": "preset-manage",
+      "viewLabel": "Preset menu",
+      "image": "fx/3.webp",
+      "hole": {
+        "x": 65.74,
+        "y": 3.79,
+        "w": 17.65,
+        "h": 9.9
+      }
+    },
+    {
+      "title": "Signal lights",
+      "body": "IN lights while audio arrives at the input. OUT lights when the output gets close to full scale. If OUT stays lit, turn down Output or the units that add level.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/4.webp",
+      "hole": {
+        "x": 89.57,
+        "y": 1.02,
+        "w": 9.6,
+        "h": 3.33
+      }
+    },
+    {
+      "title": "Input",
+      "body": "Gain before the rack. Raise it to drive saturating units harder, lower it if a hot track overloads them. Drag a knob up or down; hold Shift for fine steps; double-click resets it.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/5.webp",
+      "hole": {
+        "x": 0.25,
+        "y": 5.55,
+        "w": 7.49,
+        "h": 11.48
+      }
+    },
+    {
+      "title": "LFO 1",
+      "body": "A slow wave that moves unit controls. The first menu picks the shape: sine, triangle, saw up or down, square, or random steps. The second menu picks Free or a note length at the project tempo. In Free, Rate sets the speed; with a note length, Rate shows that length.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/6.webp",
+      "hole": {
+        "x": 7.24,
+        "y": 5.55,
+        "w": 31.6,
+        "h": 11.48
+      }
+    },
+    {
+      "title": "LFO 2",
+      "body": "A second LFO with the same controls. Use it for a different speed or shape, for example a slow sweep on one unit and a fast wobble on another.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/7.webp",
+      "hole": {
+        "x": 38.34,
+        "y": 5.55,
+        "w": 31.6,
+        "h": 11.48
+      }
+    },
+    {
+      "title": "Envelope follower",
+      "body": "Follows the loudness of the input. Attack sets how fast it rises when the signal gets louder, Release how fast it falls back. Gain scales how far it moves the controls. Use it for effects that react to how hard you play.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/8.webp",
+      "hole": {
+        "x": 69.44,
+        "y": 5.55,
+        "w": 17.98,
+        "h": 11.48
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Dry/Wet blends the untouched input with the whole rack. Output is the final level after the rack. Use it to match the level with the effect switched off.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/9.webp",
+      "hole": {
+        "x": 86.93,
+        "y": 5.55,
+        "w": 12.74,
+        "h": 11.48
+      }
+    },
+    {
+      "title": "The FX rack",
+      "body": "Up to sixteen effect units in series. The signal enters at IN, passes each unit from top to bottom, and leaves at OUT. The counter shows how many slots are in use.",
+      "view": "rack",
+      "viewLabel": "FX rack",
+      "image": "fx/10.webp",
+      "hole": {
+        "x": 1.5,
+        "y": 16.29,
+        "w": 97.42,
+        "h": 5.92
+      }
+    },
+    {
+      "title": "Reset order",
+      "body": "After you have moved units around, this puts them back in slot order, the order their slots were filled. It is greyed out when the chain is already in that order.",
+      "view": "rack",
+      "viewLabel": "FX rack",
+      "image": "fx/11.webp",
+      "hole": {
+        "x": 79.27,
+        "y": 16.84,
+        "w": 8.59,
+        "h": 4.81
+      }
+    },
+    {
+      "title": "Add an effect",
+      "body": "+ ADD FX opens this list. Pick an effect and it joins the end of the chain, with its first unit preset. Greyed entries cannot be added right now: the rack is full, or the four reverbs or four delays are already in use.",
+      "view": "add-menu",
+      "viewLabel": "Add FX",
+      "image": "fx/12.webp",
+      "hole": {
+        "x": 77.64,
+        "y": 20.53,
+        "w": 19.73,
+        "h": 64.74
+      }
+    },
+    {
+      "title": "A rack unit",
+      "body": "Each unit is one effect: its name plate, a display, its knobs, one modulation slot and its mix. If your rack was empty, the tour has loaded the preset Tape Echo so there is something to show. It stays after the tour; × removes a unit, and Init rack in the ☰ menu clears them all.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/13.webp",
+      "hole": {
+        "x": 1.5,
+        "y": 23.88,
+        "w": 95.92,
+        "h": 14.81
+      }
+    },
+    {
+      "title": "Move a unit",
+      "body": "Grab the left ear and drag the unit up or down to change where it sits in the chain. The other units make room. You can also click the ear and use the up and down arrow keys.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/14.webp",
+      "hole": {
+        "x": 1.5,
+        "y": 23.88,
+        "w": 3.25,
+        "h": 14.81
+      }
+    },
+    {
+      "title": "On / bypass",
+      "body": "The light switches the unit on or off. A bypassed unit passes the signal unchanged and keeps its settings. A FULL badge here means all reverb or delay engines are taken by earlier units, so this one passes the signal dry.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/15.webp",
+      "hole": {
+        "x": 4.74,
+        "y": 26.9,
+        "w": 2.12,
+        "h": 3.15
+      }
+    },
+    {
+      "title": "Unit presets",
+      "body": "Starting points for this effect alone. Pick one to set the unit's knobs and mix; the rest of the rack stays as it is. It reads Custom once you turn a knob.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/16.webp",
+      "hole": {
+        "x": 4.74,
+        "y": 31.78,
+        "w": 13.11,
+        "h": 4.26
+      }
+    },
+    {
+      "title": "Unit display",
+      "body": "A picture of what the unit does: a filter curve, delay taps, a reverb tail. It follows the knobs. While audio flows through the rack, it also moves with the effect. When there is no signal it stands still.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/17.webp",
+      "hole": {
+        "x": 17.98,
+        "y": 23.88,
+        "w": 12.74,
+        "h": 14.81
+      }
+    },
+    {
+      "title": "Unit knobs",
+      "body": "The controls of this effect. Hover a knob to see its value. Drag up or down to change it, hold Shift for fine steps, double-click to reset. A marked knob is the one the modulation moves.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/18.webp",
+      "hole": {
+        "x": 30.22,
+        "y": 24.53,
+        "w": 41.71,
+        "h": 13.51
+      }
+    },
+    {
+      "title": "Modulation",
+      "body": "The upper menu picks the source: LFO 1, LFO 2 or the envelope follower. The lower menu picks which control of this unit it moves. AMT sets how far and in which direction. With No mod, the unit stays still.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/19.webp",
+      "hole": {
+        "x": 71.81,
+        "y": 27.49,
+        "w": 17.48,
+        "h": 7.59
+      }
+    },
+    {
+      "title": "Mix",
+      "body": "Blends this unit's effect with the signal that reaches it. Turn it down to use a reverb or distortion as a subtle layer instead of the whole sound.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/20.webp",
+      "hole": {
+        "x": 89.17,
+        "y": 27.02,
+        "w": 5.5,
+        "h": 8.51
+      }
+    },
+    {
+      "title": "Remove a unit",
+      "body": "× takes the unit out of the rack and frees its slot. Its settings are lost, so use the light if you only want to hear the chain without it.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "fx/21.webp",
+      "hole": {
+        "x": 91.92,
+        "y": 24.25,
+        "w": 2.75,
+        "h": 4.07
+      }
+    },
+    {
+      "title": "That's it",
+      "body": "Click ? next to the preset menu to start this tour again at any time.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "fx/22.webp",
+      "hole": {
+        "x": 68.65,
+        "y": 0.37,
+        "w": 3.5,
+        "h": 4.9
+      }
+    }
+  ]
+}

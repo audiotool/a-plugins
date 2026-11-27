@@ -2,9 +2,10 @@
 // bars at 120 BPM in A minor (Am7, Fmaj7, Cmaj7, G6), rendered twice and the second pass kept, so reverb and echo tails
 // run on across the loop point. Written as 16-bit WAV, then AAC (.m4a) with macOS afconvert into site/media/loops/.
 //
-//   node scripts/samples.mjs
+//   node scripts/samples.mjs                 every loop
+//   node scripts/samples.mjs --only=speech   just these (comma-separated)
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LOOPS } from "./data.mjs";
@@ -341,6 +342,26 @@ function voice() {
   return t;
 }
 
+/** A spoken line per bar from macOS speech (say), dry, so a vocoder hears clear words. */
+const LINES = ["Make the synth talk", "every word you say", "turns into sound", "try it right here"];
+function speech() {
+  const t = track();
+  const lines = LINES.map((text, i) => {
+    const wav = join("/tmp", `a-plugins-speech-${i}.wav`);
+    execFileSync("say", ["-v", "Samantha", "-r", "165", "--file-format=WAVE", `--data-format=LEF32@${SR}`, "-o", wav, text]);
+    const buf = readFileSync(wav);
+    rmSync(wav);
+    let at = 12;
+    while (buf.toString("ascii", at, at + 4) !== "data") at += 8 + buf.readUInt32LE(at + 4);
+    const n = buf.readUInt32LE(at + 4) / 4;
+    const x = new Float32Array(n);
+    for (let j = 0; j < n; j++) x[j] = buf.readFloatLE(at + 8 + j * 4);
+    return x;
+  });
+  twice((o) => lines.forEach((x, bar) => add(t, o + bar * BAR + 0.05, x, 1, 0)));
+  return t;
+}
+
 function mix(parts) {
   const t = track();
   for (const [p, g] of parts) for (let i = 0; i < t.L.length; i++) { t.L[i] += p.L[i] * g; t.R[i] += p.R[i] * g; }
@@ -367,9 +388,11 @@ function writeWav(file, t) {
 }
 
 mkdirSync(outDir, { recursive: true });
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const d = drums(), b = bass(), k = keys();
-const rendered = { drums: d, bass: b, keys: k, pad: pad(), pluck: pluck(), voice: voice(), mix: mix([[d, 0.9], [b, 0.8], [k, 0.75]]) };
+const rendered = { drums: d, bass: b, keys: k, pad: pad(), pluck: pluck(), voice: voice(), speech: speech(), mix: mix([[d, 0.9], [b, 0.8], [k, 0.75]]) };
 for (const id of Object.keys(LOOPS)) {
+  if (only && !only.includes(id)) continue;
   const wav = join("/tmp", `a-plugins-loop-${id}.wav`);
   writeWav(wav, rendered[id]);
   const out = join(outDir, `${id}.m4a`);

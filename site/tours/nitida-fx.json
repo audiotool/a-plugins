@@ -1,0 +1,148 @@
+{
+  "device": "nitida-fx",
+  "name": "Nitida FX",
+  "source": "Nitida_FX_v34.fmx",
+  "size": {
+    "width": 1242,
+    "height": 838
+  },
+  "labels": {
+    "back": "← Back",
+    "next": "Next →",
+    "done": "Finish",
+    "end": "End of the tour",
+    "endText": "Open {name} in Audiotool to try it, or start the tour again.",
+    "endTextPlain": "Start the tour again to see it once more.",
+    "restart": "Start again",
+    "open": "Open in Audiotool ↗",
+    "step": "Step {i} of {n}",
+    "steps": "Tour steps"
+  },
+  "steps": [
+    {
+      "title": "Nitida FX",
+      "body": "An <strong>effect rack</strong> for any track in Audiotool. Stack up to <strong>16 effect units</strong> in any order.\nTwo LFOs and an envelope follower bring movement – for a quick colour or deep sound design.",
+      "view": "panel",
+      "viewLabel": "Overview",
+      "image": "nitida-fx/intro.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "The arrows step through the rack presets; click the display for the full list. A preset replaces the <strong>whole rack</strong>.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "nitida-fx/1.webp",
+      "hole": {
+        "x": 29.68,
+        "y": 0.37,
+        "w": 42.46,
+        "h": 5
+      }
+    },
+    {
+      "title": "Modulation sources",
+      "body": "<strong>LFO 1</strong>, <strong>LFO 2</strong> and the <strong>envelope follower</strong> can move one control in every unit, free or in time with the song.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "nitida-fx/6.webp",
+      "hole": {
+        "x": 7.24,
+        "y": 5.55,
+        "w": 31.6,
+        "h": 11.48
+      }
+    },
+    {
+      "title": "Dry/Wet and output",
+      "body": "<strong>Dry/Wet</strong> blends the untouched input with the whole rack. <strong>Output</strong> sets the final level.",
+      "view": "panel",
+      "viewLabel": "Panel",
+      "image": "nitida-fx/9.webp",
+      "hole": {
+        "x": 86.93,
+        "y": 5.55,
+        "w": 12.74,
+        "h": 11.48
+      }
+    },
+    {
+      "title": "The rack",
+      "body": "The signal enters at <strong>IN</strong>, runs through each unit from top to bottom and leaves at <strong>OUT</strong>.",
+      "view": "rack",
+      "viewLabel": "FX rack",
+      "image": "nitida-fx/10.webp",
+      "hole": {
+        "x": 1.5,
+        "y": 16.29,
+        "w": 97.42,
+        "h": 5.92
+      }
+    },
+    {
+      "title": "+ ADD FX",
+      "body": "Pick an effect and it joins the <strong>end of the chain</strong>: distortion, modulation, delay, reverb, EQ, compression and more.",
+      "view": "add-menu",
+      "viewLabel": "Add FX",
+      "image": "nitida-fx/12.webp",
+      "hole": {
+        "x": 77.64,
+        "y": 20.53,
+        "w": 19.73,
+        "h": 64.74
+      }
+    },
+    {
+      "title": "A unit",
+      "body": "Each unit has its name plate, a <strong>display</strong> that follows the knobs, the knobs, one modulation slot and its <strong>mix</strong>.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "nitida-fx/13.webp",
+      "hole": {
+        "x": 1.5,
+        "y": 23.88,
+        "w": 95.92,
+        "h": 14.81
+      }
+    },
+    {
+      "title": "Move a unit",
+      "body": "Grab the <strong>ear</strong> on the left and drag the unit up or down. The others make room.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "nitida-fx/14.webp",
+      "hole": {
+        "x": 1.5,
+        "y": 23.88,
+        "w": 3.25,
+        "h": 14.81
+      }
+    },
+    {
+      "title": "On / bypass",
+      "body": "The <strong>light</strong> switches a unit on or off. Bypassed, it passes the signal unchanged and keeps its settings.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "nitida-fx/15.webp",
+      "hole": {
+        "x": 4.74,
+        "y": 26.9,
+        "w": 2.12,
+        "h": 3.15
+      }
+    },
+    {
+      "title": "Modulation slot",
+      "body": "Pick the <strong>source</strong>, the control it moves and how far with <strong>AMT</strong>.",
+      "view": "unit",
+      "viewLabel": "Rack unit",
+      "image": "nitida-fx/19.webp",
+      "hole": {
+        "x": 71.81,
+        "y": 27.49,
+        "w": 17.48,
+        "h": 7.59
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "device": "vocoder",
+  "name": "Vocoder",
+  "source": "plugins/01f345db-d130-46c9-b728-aa5dc4ce2915 · pluginAssets/2329922a-5873-4775-8642-51760659b730",
+  "size": {
+    "width": 1242,
+    "height": 807
+  },
+  "steps": [
+    {
+      "title": "Vocoder",
+      "body": "A <strong>channel vocoder</strong> that makes a synth talk.\nPlay the spoken loop above the device.",
+      "viewLabel": "Overview",
+      "image": "vocoder/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Bands",
+      "body": "The level of every band of the voice, over the keyboard the carrier plays.",
+      "viewLabel": "Vocoder",
+      "image": "vocoder/1.webp",
+      "hole": {
+        "x": 3.25,
+        "y": 13.65,
+        "w": 93.56,
+        "h": 31.92
+      }
+    },
+    {
+      "title": "Carrier",
+      "body": "What talks: the synth <strong>following the voice</strong>, a chord, noise for whispers, an external input or MIDI notes; with wave and octave.",
+      "viewLabel": "Vocoder",
+      "image": "vocoder/2.webp",
+      "hole": {
+        "x": 3.25,
+        "y": 48.27,
+        "w": 30.63,
+        "h": 24.13
+      }
+    },
+    {
+      "title": "Key and harmony",
+      "body": "The key and scale the carrier snaps to, and what it plays: one note, octaves, fifths, a triad, sevenths or wide.",
+      "viewLabel": "Vocoder",
+      "image": "vocoder/3.webp",
+      "hole": {
+        "x": 35.25,
+        "y": 48.27,
+        "w": 29.38,
+        "h": 22.88
+      }
+    },
+    {
+      "title": "Filter bank",
+      "body": "8 to 32 bands. <strong>Freeze</strong> holds the vowel while the carrier plays on.",
+      "viewLabel": "Vocoder",
+      "image": "vocoder/4.webp",
+      "hole": {
+        "x": 66.19,
+        "y": 48.27,
+        "w": 30.44,
+        "h": 19.81
+      }
+    },
+    {
+      "title": "Sound",
+      "body": "Ensemble, glide and breath; brightness, attack, release and sibilance for clear words; formant shift, width, mix and output.",
+      "viewLabel": "Vocoder",
+      "image": "vocoder/5.webp",
+      "hole": {
+        "x": 3.25,
+        "y": 74.33,
+        "w": 93.56,
+        "h": 21.63
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "20 starting points.",
+      "viewLabel": "Vocoder",
+      "image": "vocoder/6.webp",
+      "hole": {
+        "x": 64.19,
+        "y": 2.12,
+        "w": 32.38,
+        "h": 9.04
+      }
+    }
+  ]
+}

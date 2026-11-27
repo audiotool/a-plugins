@@ -22,5 +22,10 @@
   "pitch-tuner": "6726bf8b-96f5-4f52-a1c3-a97dc5a9ab91",
   "dome": "6aa2b988-9bfb-4e75-b451-5d858e655a5f",
   "cents": "c2866221-d71a-4875-8560-59b2af6894ae",
-  "rhythm-wah": "6991c77c-ec87-4072-b21a-19dab6b68fbb"
+  "rhythm-wah": "6991c77c-ec87-4072-b21a-19dab6b68fbb",
+  "aurora": "acd24b41-b7f7-4e9d-a923-804942b13cc6",
+  "duckott": "d77fb48d-7ac2-490c-908d-78d1c9252980",
+  "nitida-fx": "f2ea3185-4ba5-4688-a9f2-0337b087e36c",
+  "tape-echo": "4ecc77ae-c0e0-4648-82a1-429c6aa1f2ee",
+  "vocoder": "f8384033-ddef-4fdf-a112-640a8fa2ca6d"
 }

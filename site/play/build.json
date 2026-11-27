@@ -1,6 +1,6 @@
 {
   "note": "Written by scripts/build.mjs; do not edit.",
-  "player": "b800f070",
+  "player": "9a4fdb58",
   "devices": {
     "quack": {
       "plugin": "9288d0d4-f7b8-4ed2-b012-d9b358a0435c",
@@ -119,6 +119,15 @@
         800
       ]
     },
+    "aurora": {
+      "plugin": "93956ed3-cb31-4476-aa3b-8bce26513462",
+      "asset": "fe3022e7-e779-4b16-b22c-f1abcacf79ba",
+      "template": "acd24b41-b7f7-4e9d-a923-804942b13cc6",
+      "size": [
+        1600,
+        700
+      ]
+    },
     "teeth": {
       "plugin": "2a97edfe-3106-4976-837a-6bf6aa4004a2",
       "asset": "35c97d41-bc51-4524-ae5d-d98de63b8c0f",
@@ -173,24 +182,6 @@
         800
       ]
     },
-    "noise-remover": {
-      "plugin": "f10948e6-7f03-4be8-b361-25c915c2e414",
-      "asset": "e322f05a-38e5-4caf-8554-0626ea4ef776",
-      "template": "7d186ace-8161-4ada-b2a7-c865a8038507",
-      "size": [
-        1600,
-        800
-      ]
-    },
-    "pitch-tuner": {
-      "plugin": "41f379aa-77bc-43f8-bb64-208a556628aa",
-      "asset": "85d13b41-cf35-4135-85f6-8d0853a7a147",
-      "template": "6726bf8b-96f5-4f52-a1c3-a97dc5a9ab91",
-      "size": [
-        1600,
-        880
-      ]
-    },
     "dome": {
       "plugin": "746186ac-dc73-4f8d-b56b-3a2c0a288733",
       "asset": "dea31019-5527-49ab-88b3-83bf7b118a2d",
@@ -207,6 +198,42 @@
       "size": [
         702,
         420
+      ]
+    },
+    "duckott": {
+      "plugin": "92b4ecdf-e60e-40fd-ba57-ead6d1eaa132",
+      "asset": "502dddf4-d050-4409-8ff9-26184c7e0a09",
+      "template": "d77fb48d-7ac2-490c-908d-78d1c9252980",
+      "size": [
+        780,
+        800
+      ]
+    },
+    "nitida-fx": {
+      "plugin": "1bfd6f9c-10e8-49a2-9af8-efad19b74e3f",
+      "asset": "2aa85b39-f63e-497e-a0c1-59d94ecf6e1d",
+      "template": "f2ea3185-4ba5-4688-a9f2-0337b087e36c",
+      "size": [
+        1242,
+        838
+      ]
+    },
+    "tape-echo": {
+      "plugin": "c62fb4e0-da30-4226-a2c5-c38fc3b56b93",
+      "asset": "ca885b1e-c052-4ab0-a358-d57a9e7d1ca2",
+      "template": "4ecc77ae-c0e0-4648-82a1-429c6aa1f2ee",
+      "size": [
+        1600,
+        582
+      ]
+    },
+    "vocoder": {
+      "plugin": "01f345db-d130-46c9-b728-aa5dc4ce2915",
+      "asset": "2329922a-5873-4775-8642-51760659b730",
+      "template": "f8384033-ddef-4fdf-a112-640a8fa2ca6d",
+      "size": [
+        1600,
+        1040
       ]
     },
     "rhythm-wah": {

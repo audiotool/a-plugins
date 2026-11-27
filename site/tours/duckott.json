@@ -1,0 +1,78 @@
+{
+  "device": "duckott",
+  "name": "DUCKott",
+  "source": "plugins/92b4ecdf-e60e-40fd-ba57-ead6d1eaa132 · pluginAssets/502dddf4-d050-4409-8ff9-26184c7e0a09",
+  "size": {
+    "width": 1242,
+    "height": 1274
+  },
+  "steps": [
+    {
+      "title": "DUCKott",
+      "body": "A <strong>three-band compressor</strong> that works down and up.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "duckott/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Amount",
+      "body": "<strong>Amount</strong> sets how hard it works; time, up and down balance it; input and output set the levels.",
+      "viewLabel": "DUCKott",
+      "image": "duckott/1.webp",
+      "hole": {
+        "x": 2.05,
+        "y": 9,
+        "w": 17.56,
+        "h": 89.13
+      }
+    },
+    {
+      "title": "Three bands",
+      "body": "Low, mid and high, each with where it pushes down (pink) and lifts up (green).",
+      "viewLabel": "DUCKott",
+      "image": "duckott/2.webp",
+      "hole": {
+        "x": 21.79,
+        "y": 9.38,
+        "w": 75.64,
+        "h": 65.13
+      }
+    },
+    {
+      "title": "Per band",
+      "body": "Gain, on and solo for each band.",
+      "viewLabel": "DUCKott",
+      "image": "duckott/3.webp",
+      "hole": {
+        "x": 22.56,
+        "y": 75.75,
+        "w": 68.46,
+        "h": 11.75
+      }
+    },
+    {
+      "title": "Floor and crossovers",
+      "body": "Below the <strong>up floor</strong> nothing is lifted, so noise stays down; the two crossover points split the bands.",
+      "viewLabel": "DUCKott",
+      "image": "duckott/4.webp",
+      "hole": {
+        "x": 22.95,
+        "y": 88.75,
+        "w": 73.21,
+        "h": 7.5
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "Presets, live, look-ahead, clip and bypass.",
+      "viewLabel": "DUCKott",
+      "image": "duckott/5.webp",
+      "hole": {
+        "x": 32.18,
+        "y": 2,
+        "w": 64.36,
+        "h": 5.5
+      }
+    }
+  ]
+}

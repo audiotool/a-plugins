@@ -1,0 +1,78 @@
+{
+  "device": "aurora",
+  "name": "Aurora",
+  "source": "plugins/93956ed3-cb31-4476-aa3b-8bce26513462 · pluginAssets/fe3022e7-e779-4b16-b22c-f1abcacf79ba",
+  "size": {
+    "width": 1242,
+    "height": 543
+  },
+  "steps": [
+    {
+      "title": "Aurora",
+      "body": "A <strong>string ensemble synth</strong> from the late 1970s.\nPlay a chord and let it swell.",
+      "viewLabel": "Overview",
+      "image": "aurora/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "The arrows step through the presets.",
+      "viewLabel": "Aurora",
+      "image": "aurora/1.webp",
+      "hole": {
+        "x": 37.5,
+        "y": 4.57,
+        "w": 31.25,
+        "h": 11.71
+      }
+    },
+    {
+      "title": "Strings",
+      "body": "Faders for <strong>violin, viola and cello</strong>, crescendo and sustain for the swell, tone, and where the cello stops.",
+      "viewLabel": "Aurora",
+      "image": "aurora/2.webp",
+      "hole": {
+        "x": 4.81,
+        "y": 27.57,
+        "w": 50.75,
+        "h": 37.71
+      }
+    },
+    {
+      "title": "Brass",
+      "body": "The brass section with its own envelope, filter and resonance.",
+      "viewLabel": "Aurora",
+      "image": "aurora/3.webp",
+      "hole": {
+        "x": 56.75,
+        "y": 27.57,
+        "w": 38.63,
+        "h": 35.86
+      }
+    },
+    {
+      "title": "Ensemble, phaser, room",
+      "body": "The <strong>ensemble chorus</strong> gives the shimmer; phaser and room add movement and space.",
+      "viewLabel": "Aurora",
+      "image": "aurora/4.webp",
+      "hole": {
+        "x": 4.81,
+        "y": 67.14,
+        "w": 62.38,
+        "h": 24.86
+      }
+    },
+    {
+      "title": "Master",
+      "body": "Vintage ages the sound, from clean to worn tape; velocity, tune and volume.",
+      "viewLabel": "Aurora",
+      "image": "aurora/5.webp",
+      "hole": {
+        "x": 68.44,
+        "y": 67.14,
+        "w": 26.56,
+        "h": 24.86
+      }
+    }
+  ]
+}

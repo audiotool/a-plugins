@@ -26,5 +26,9 @@
   "voice": {
     "name": "samples/9abecc6d-382b-4857-b45a-2a20883ef95a",
     "durationSeconds": 8
+  },
+  "speech": {
+    "name": "samples/91f6f8dd-ee3d-4f3b-ab3f-a0229782ace0",
+    "durationSeconds": 8
   }
 }
