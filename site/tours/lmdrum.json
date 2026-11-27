@@ -1,0 +1,66 @@
+{
+  "device": "lmdrum",
+  "name": "LM-Drum",
+  "source": "plugins/1ef89c3d-e835-47d5-bff4-2393be7aee00 · pluginAssets/61828ed4-2f3e-4dca-a72b-6fa69684a1b6",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "LM-Drum",
+      "body": "A <strong>vintage drum machine</strong> with sixteen pads.\nPlay them with the keys below: kick on C, snare on D, hats on F sharp and A sharp.",
+      "viewLabel": "Overview",
+      "image": "lmdrum/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Pads",
+      "body": "Click a pad to hear it and select it. Each shows its MIDI note.",
+      "viewLabel": "LM-Drum",
+      "image": "lmdrum/1.webp",
+      "hole": {
+        "x": 2.14,
+        "y": 9.4,
+        "w": 62.5,
+        "h": 84.64
+      }
+    },
+    {
+      "title": "Selected voice",
+      "body": "Level, pan, tune and decay of the selected pad. <strong>Learn</strong> puts it on any key.",
+      "viewLabel": "LM-Drum",
+      "image": "lmdrum/2.webp",
+      "hole": {
+        "x": 66.25,
+        "y": 9.4,
+        "w": 31.43,
+        "h": 38.1
+      }
+    },
+    {
+      "title": "Master",
+      "body": "Overall level, how much velocity matters, and <strong>crunch</strong> for lo-fi grit.",
+      "viewLabel": "LM-Drum",
+      "image": "lmdrum/3.webp",
+      "hole": {
+        "x": 66.25,
+        "y": 49.52,
+        "w": 31.43,
+        "h": 18.81
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "Step through the kits.",
+      "viewLabel": "LM-Drum",
+      "image": "lmdrum/4.webp",
+      "hole": {
+        "x": 66.25,
+        "y": 70.71,
+        "w": 31.43,
+        "h": 12.62
+      }
+    }
+  ]
+}

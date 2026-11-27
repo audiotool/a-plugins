@@ -1,0 +1,66 @@
+{
+  "device": "reese",
+  "name": "CHRISTOPHER REESE",
+  "source": "plugins/385f351e-eaab-42c7-b110-560533890a72 · pluginAssets/40f0e502-5643-43bf-984c-7f41222d2519",
+  "size": {
+    "width": 1242,
+    "height": 1242
+  },
+  "steps": [
+    {
+      "title": "CHRISTOPHER REESE",
+      "body": "A <strong>mono bass synth</strong> for Reese basses.\nHold a low note and turn the knobs.",
+      "viewLabel": "Overview",
+      "image": "reese/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "Step through the fourteen presets.",
+      "viewLabel": "CHRISTOPHER REESE",
+      "image": "reese/1.webp",
+      "hole": {
+        "x": 30.15,
+        "y": 23.24,
+        "w": 39.71,
+        "h": 9.12
+      }
+    },
+    {
+      "title": "Eight knobs",
+      "body": "<strong>Detune, sub, cutoff, scream, notch, dirt, squash and motion</strong> shape the whole sound.",
+      "viewLabel": "CHRISTOPHER REESE",
+      "image": "reese/2.webp",
+      "hole": {
+        "x": 8.82,
+        "y": 33.09,
+        "w": 82.35,
+        "h": 45.59
+      }
+    },
+    {
+      "title": "Glide and output",
+      "body": "How fast notes slide into each other, and the output level.",
+      "viewLabel": "CHRISTOPHER REESE",
+      "image": "reese/3.webp",
+      "hole": {
+        "x": 8.09,
+        "y": 78.68,
+        "w": 83.82,
+        "h": 7.35
+      }
+    },
+    {
+      "title": "Settings",
+      "body": "Voices, octave, wobble rate, dirt type, motion effect and legato.",
+      "viewLabel": "CHRISTOPHER REESE",
+      "image": "reese/4.webp",
+      "hole": {
+        "x": 12.5,
+        "y": 91.62,
+        "w": 75,
+        "h": 5.88
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opal: six-operator fm synth for Audiotool, playable in your browser</title>
+  <meta name="description" content="Opal by olosch: A six-operator FM synthesizer in the style of the digital keyboards that defined the 1980s: glassy electric pianos, punchy basses, bells and brass, with 448 voices." />
+  <link rel="canonical" href="https://audiotool.github.io/a-plugins/opal/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="a-plugins" />
+  <meta property="og:title" content="Opal: six-operator fm synth for Audiotool, playable in your browser" />
+  <meta property="og:description" content="Opal by olosch: A six-operator FM synthesizer in the style of the digital keyboards that defined the 1980s: glassy electric pianos, punchy basses, bells and brass, with 448 voices." />
+  <meta property="og:url" content="https://audiotool.github.io/a-plugins/opal/" />
+  <meta property="og:image" content="https://audiotool.github.io/a-plugins/media/covers/opal.webp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css?v=9dbb53b5" />
+  <link rel="stylesheet" href="../a-plugins.css?v=98a6d5fd" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Opal","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser (Audiotool)","description":"A six-operator FM synthesizer in the style of the digital keyboards that defined the 1980s: glassy electric pianos, punchy basses, bells and brass, with 448 voices.","url":"https://audiotool.github.io/a-plugins/opal/","image":"https://audiotool.github.io/a-plugins/media/covers/opal.webp","author":{"@type":"Person","name":"olosch","url":"https://www.audiotool.com/user/olosch"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"en"}</script>
+  <link rel="stylesheet" href="../play/player.css?v=6023ba16" />
+</head>
+<body style="--brand:#b9d36c;--accent:#b9d36c;--brand-ink:#141a08">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="../" aria-label="a-plugins: all plugins"><b>A-PLUGINS</b></a>
+    <nav class="nav-links" aria-label="Plugins">
+      <span class="nav-group" role="group" aria-label="Instruments"><span class="nav-label">Instruments</span><a href="../wt/" data-spa>WT</a><a href="../cascade/" data-spa>Cascade</a><a href="../quack/" data-spa>Quack</a><a href="../brachinski/" data-spa>Brachinski</a><a href="../lmdrum/" data-spa>LM-Drum</a><a href="../opal/" data-spa aria-current="page">Opal</a><a href="../larynx/" data-spa>Larynx</a><a href="../sid/" data-spa>SID 6581</a><a href="../kamphof/" data-spa>Kamphof</a><a href="../reese/" data-spa>Reese</a><a href="../nyan/" data-spa>Nyan Vocalist</a><a href="../vollbruch/" data-spa>Vollbruch</a><a href="../bd8/" data-spa>Bass Drum 8</a><a href="../model-d/" data-spa>Model D</a><a href="../caticom/" data-spa>Caticom</a></span>
+      <span class="nav-group" role="group" aria-label="Effects"><span class="nav-label">Effects</span><a href="../teeth/" data-spa>TEETH</a><a href="../eqgalaxy/" data-spa>EQ Galaxy</a><a href="../bside/" data-spa>B-SIDE</a><a href="../xystereo/" data-spa>XY Stereo</a><a href="../tape/" data-spa>Tape</a><a href="../hum/" data-spa>HUM</a></span>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="player" id="play" aria-label="Opal" data-device="opal" data-base="../play/" data-build="6023ba16" data-version="91e8d8b2-47d6-418b-95a8-4674a507d48f" data-keys="on" data-size="1120x840" data-max-height="700" data-loop-base="../media/loops/" data-plugin="d4811de9-c92f-4c72-a483-369589cab6d6" data-name="Opal" data-login-origins="http://127.0.0.1" data-strings="{&quot;octave&quot;:&quot;Octave&quot;,&quot;tempo&quot;:&quot;Tempo&quot;,&quot;loop&quot;:&quot;Loop&quot;,&quot;play&quot;:&quot;Play&quot;,&quot;stop&quot;:&quot;Stop&quot;,&quot;loops&quot;:{&quot;drums&quot;:&quot;Drum loop&quot;,&quot;bass&quot;:&quot;Bass line&quot;,&quot;keys&quot;:&quot;Electric piano&quot;,&quot;pad&quot;:&quot;Wide pad&quot;,&quot;pluck&quot;:&quot;Plucked arpeggio&quot;,&quot;voice&quot;:&quot;Synth voice&quot;,&quot;mix&quot;:&quot;Full mix&quot;},&quot;midi_label&quot;:&quot;MIDI input&quot;,&quot;midi_connect&quot;:&quot;MIDI connect&quot;,&quot;midi_all&quot;:&quot;All MIDI inputs&quot;,&quot;midi_none&quot;:&quot;No MIDI keyboard found&quot;,&quot;midi_denied&quot;:&quot;MIDI access was not allowed. You can still play with the computer keyboard, mouse or touch.&quot;,&quot;midi_unsupported&quot;:&quot;This browser has no MIDI support (Safari, for example). For a MIDI keyboard use Chrome, Edge or Firefox; the computer keyboard, mouse and touch work everywhere.&quot;,&quot;panic&quot;:&quot;Notes off&quot;,&quot;keys_label&quot;:&quot;On-screen keyboard&quot;,&quot;error_browser&quot;:&quot;This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.&quot;,&quot;error_load&quot;:&quot;Loading did not work. Please reload the page and try again.&quot;,&quot;fault&quot;:&quot;The device stopped after an error. Reload the page to start again.&quot;,&quot;loading&quot;:&quot;Loading sound … {pct} %&quot;,&quot;keys_mode&quot;:&quot;Keyboard&quot;,&quot;fullscreen&quot;:&quot;Full screen&quot;,&quot;fullscreen_exit&quot;:&quot;Exit full screen&quot;}">
+        <noscript><p class="player-note">This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.</p></noscript>
+      </section>
+      <div id="device-content">
+      <section class="device-intro">
+        <p class="eyebrow">Six-operator FM synth · by olosch</p>
+        <h1>Opal</h1>
+        <p class="lede">A six-operator FM synthesizer in the style of the digital keyboards that defined the 1980s: glassy electric pianos, punchy basses, bells and brass, with 448 voices.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://www.audiotool.com/plugin/d4811de9-c92f-4c72-a483-369589cab6d6" target="_blank" rel="noopener" data-cta="opal">Open in Audiotool</a>
+          <a class="btn ghost" href="#tour">Guided tour</a>
+        </div>
+        <p class="account-note">Opens Opal in Audiotool. You need a free Audiotool account to add it to a project.</p>
+        <p class="free">Free in Audiotool, right in your browser. Made by <a href="https://www.audiotool.com/user/olosch" target="_blank" rel="noopener">olosch</a>.</p>
+      </section>
+
+      <section class="tour" id="tour" aria-labelledby="tour-head">
+        <div class="section-head">
+          <h2 id="tour-head">Guided tour</h2>
+        </div>
+        <div class="tourv" data-tour-device="opal" data-tour-base="../tours/" style="--tourv-ratio: 1242 / 932"></div>
+      </section>
+
+      <section class="about" aria-labelledby="about-head">
+        <div class="section-head">
+          <h2 id="about-head">About Opal</h2>
+        </div>
+        <p>Opal is a six-operator FM synthesizer: glassy electric pianos, punchy basses, metallic bells and brass, the sounds of the digital keyboards of the 1980s.</p>
+        <p>Each of the six operators has its own four-stage envelope, level, frequency, detune, velocity and keyboard scaling. A green display and a voice list make browsing 448 voices in fourteen banks easy.</p>
+        <p>Use it for ballads and city pop, bright electric piano chords, slap and synth basses, bells and plucks, or modern FM textures.</p>
+      </section>
+
+      <section class="facts" aria-labelledby="facts-head">
+        <div class="section-head">
+          <h2 id="facts-head">Specifications</h2>
+        </div>
+        <dl>
+          <div>
+            <dt>Voices (presets)</dt>
+            <dd>448 in 14 banks of 32, with search</dd>
+          </div>
+          <div>
+            <dt>Operators</dt>
+            <dd>6, each with a four-stage envelope</dd>
+          </div>
+          <div>
+            <dt>Per operator</dt>
+            <dd>Level, coarse, fine, detune, velocity, keyboard scaling</dd>
+          </div>
+          <div>
+            <dt>Global</dt>
+            <dd>Volume, velocity, algorithm, feedback, transpose, legato</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="outro">
+        <div class="hero-actions">
+          <a class="btn ghost" href="#play">Play it again ↑</a>
+          <a class="btn" href="https://www.audiotool.com/plugin/d4811de9-c92f-4c72-a483-369589cab6d6" target="_blank" rel="noopener" data-cta="opal">Open in Audiotool</a>
+          <a class="btn ghost" href="../">All plugins</a>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>a-plugins: curated NXS plugins for Audiotool, made by the Audiotool community</span>
+      <span class="footer-links">
+        <a href="../">All plugins</a>
+        <a href="https://www.audiotool.com/plugins" target="_blank" rel="noopener">More plugins in Audiotool</a>
+        <a href="https://www.audiotool.com/contact">Imprint</a>
+        <a href="https://www.audiotool.com/privacy">Privacy</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../play/player.js?v=6023ba16" defer></script>
+  <script src="../tour.js?v=a06eed35" defer></script>
+</body>
+</html>

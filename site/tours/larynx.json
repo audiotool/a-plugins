@@ -1,0 +1,90 @@
+{
+  "device": "larynx",
+  "name": "Larynx",
+  "source": "plugins/e35fb751-04c0-4edf-8eb5-628c648cad93 · pluginAssets/7c6a6e5f-54c9-4e63-bdcf-70a2541fb7c0",
+  "size": {
+    "width": 1242,
+    "height": 828
+  },
+  "steps": [
+    {
+      "title": "Larynx",
+      "body": "A <strong>vocal tract synthesizer</strong>: a synthetic voice you shape with your mouse.\nPlay a note and drag the circle at the same time.",
+      "viewLabel": "Overview",
+      "image": "larynx/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The tract",
+      "body": "Drag the <strong>circle</strong> to shape vowels. Drag inside the tract for consonants, or up into the nose for nasals. <strong>Latch</strong> keeps the shape.",
+      "viewLabel": "Larynx",
+      "image": "larynx/1.webp",
+      "hole": {
+        "x": 1.46,
+        "y": 8.44,
+        "w": 59.58,
+        "h": 60
+      }
+    },
+    {
+      "title": "Speak",
+      "body": "Type words or phonemes and Larynx <strong>sings them</strong>. Off, Free, Sync to the beat, or one syllable per Note.",
+      "viewLabel": "Larynx",
+      "image": "larynx/2.webp",
+      "hole": {
+        "x": 62.29,
+        "y": 8.44,
+        "w": 36.25,
+        "h": 60
+      }
+    },
+    {
+      "title": "Glottis",
+      "body": "Tenseness, breath, vibrato and wobble shape the buzz before the mouth.",
+      "viewLabel": "Larynx",
+      "image": "larynx/3.webp",
+      "hole": {
+        "x": 2.08,
+        "y": 70,
+        "w": 48.96,
+        "h": 14.06
+      }
+    },
+    {
+      "title": "Tract controls",
+      "body": "Lips, velum, tract size and fricative noise. <strong>Input</strong> lets another signal excite the tract.",
+      "viewLabel": "Larynx",
+      "image": "larynx/4.webp",
+      "hole": {
+        "x": 51.04,
+        "y": 70,
+        "w": 46.88,
+        "h": 14.06
+      }
+    },
+    {
+      "title": "Voice",
+      "body": "Poly, mono or legato, a choir of several voices with detune and spread, and the envelope.",
+      "viewLabel": "Larynx",
+      "image": "larynx/5.webp",
+      "hole": {
+        "x": 2.08,
+        "y": 84.38,
+        "w": 72.92,
+        "h": 15
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "Ready-made voices to start from.",
+      "viewLabel": "Larynx",
+      "image": "larynx/6.webp",
+      "hole": {
+        "x": 84.17,
+        "y": 2.03,
+        "w": 14.17,
+        "h": 4.38
+      }
+    }
+  ]
+}

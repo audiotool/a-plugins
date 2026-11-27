@@ -1,0 +1,42 @@
+{
+  "device": "bd8",
+  "name": "Bass Drum 8",
+  "source": "plugins/f62f8b57-1e24-4789-b4ac-9a34ca2e9844 · pluginAssets/468b8f86-9ec9-4357-a805-4c4674083fd4",
+  "size": {
+    "width": 1242,
+    "height": 512
+  },
+  "steps": [
+    {
+      "title": "Bass Drum 8",
+      "body": "A <strong>kick and sub generator</strong>.\nPlay it low as a kick, or hold notes for a tuned sub bass.",
+      "viewLabel": "Overview",
+      "image": "bd8/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Sound",
+      "body": "Tune, pitch drop and decay, click, decay, tone, drive and level.",
+      "viewLabel": "Bass Drum 8",
+      "image": "bd8/1.webp",
+      "hole": {
+        "x": 2.92,
+        "y": 20.2,
+        "w": 93.75,
+        "h": 37.78
+      }
+    },
+    {
+      "title": "Factory sounds",
+      "body": "One click for classic boom, long trap sub, punchy club kick and more.",
+      "viewLabel": "Bass Drum 8",
+      "image": "bd8/2.webp",
+      "hole": {
+        "x": 2.92,
+        "y": 63.84,
+        "w": 93.75,
+        "h": 28.48
+      }
+    }
+  ]
+}

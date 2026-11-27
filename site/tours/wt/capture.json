@@ -1,0 +1,350 @@
+{
+  "device": "wt",
+  "name": "Nitida WT",
+  "source": "Nitida_WT_v143.fmx",
+  "size": {
+    "width": 1242,
+    "height": 642
+  },
+  "intro": "wt/intro.webp",
+  "steps": [
+    {
+      "title": "Nitida WT",
+      "body": "A wavetable instrument on six pages. This tour marks one part at a time and says what it is for. Next moves on. Esc leaves. The ? menu also switches the panel between Red (the default) and Colour, where every section has its own colour.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/0.webp",
+      "hole": {
+        "x": 0.34,
+        "y": 0.33,
+        "w": 9.07,
+        "h": 3.54
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "The bank and the patch. The arrows step through every preset. Click the name to see a whole bank at a glance: pick the bank on top, click a preset to load and hear it (the list stays open for the next one), double-click to load and close. Loading a preset replaces the sound. Master level stays where it is, so your monitoring does not jump.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/1.webp",
+      "hole": {
+        "x": 9.41,
+        "y": 0.33,
+        "w": 22.61,
+        "h": 4.12
+      }
+    },
+    {
+      "title": "Pages",
+      "body": "Synth builds the tone. Mod is how notes play and how modulation is routed. Arp turns held notes into a pattern. FX is the effect chain. Keys shows the notes and chords you play. Browse searches the library. The Arp tab lights while the arpeggiator is on.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/2.webp",
+      "hole": {
+        "x": 38.78,
+        "y": 0.33,
+        "w": 53.25,
+        "h": 4.12
+      }
+    },
+    {
+      "title": "Oscillator A",
+      "body": "The main wavetable. Pick a table, sweep WT Pos through its frames, and use Warp to bend the cycle — sync, PWM, folds, or FM from another oscillator. More holds a second warp, a ratio, and a hertz offset. Unison and Detune thicken it. Filter runs it through the filters; Bypass does not. WT / SMP swaps the wavetable for a built-in drum sample: Pitched plays one sample across the keys (C4 is its own pitch), Kit plays a General MIDI drum kit with one sample per key (kick on C2, or moved up to C3 / C4; the KEYS page marks the pads). One Shot plays every hit to the end; Gate stops it with the envelope. Start and End trim the sample, Scan sets speed and direction, LOOP repeats a part of it (forward with crossfade, or ping-pong) until the note-off or forever. All of these can be modulated. The LED switches it off. On the red panel the wave shows the level: grey at 0, a faint red line that turns solid as Level rises, and it glows a little near full level while it moves. An envelope or LFO moving it tints the wave cream.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/3.webp",
+      "hole": {
+        "x": 8.53,
+        "y": 4.12,
+        "w": 27.65,
+        "h": 41.2
+      }
+    },
+    {
+      "title": "Oscillators B and C",
+      "body": "A second and third wavetable in one panel. Click OSC B or OSC C — each LED is its own switch. They have the same table, warp, tuning, and routing as A. Use them for an interval, a detuned double, or a quiet layer underneath.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/4.webp",
+      "hole": {
+        "x": 36.18,
+        "y": 4.12,
+        "w": 27.65,
+        "h": 41.2
+      }
+    },
+    {
+      "title": "Sub",
+      "body": "A plain oscillator for low weight under the wavetables. Shape is the wave, Octave drops it, Pan places it. Filt runs it through the filters; Byp sends it straight past them.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/5.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 8.36,
+        "h": 41.2
+      }
+    },
+    {
+      "title": "Noise",
+      "body": "Air, breath, and noise hits. Type is the colour, from white to vinyl. Track follows the note, Pitch shifts the band. Free runs all the time; Retrig starts the noise again on every note.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/6.webp",
+      "hole": {
+        "x": 91.48,
+        "y": 4.12,
+        "w": 8.36,
+        "h": 41.2
+      }
+    },
+    {
+      "title": "Filters",
+      "body": "Two filters, F1 and F2. Each has a type, cutoff, resonance, drive, and Var — Var’s job changes with the type. Drag the curve to move cutoff, resonance, drive, and mix. Env 2 is how hard envelope 2 opens the filter. Key Trk follows the keyboard. ROUTE chooses Parallel or Serial, the level of each filter, and how much of every source goes to F2 instead of F1.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/7.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 45.32,
+        "w": 76.3,
+        "h": 22.08
+      }
+    },
+    {
+      "title": "Global",
+      "body": "Glide is portamento for the whole instrument. Master is the output level and is not reset when you load a preset. Voice mode is Poly, Mono, or Legato. On hosts that can meter, Clip lights as the output limiter comes in.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/8.webp",
+      "hole": {
+        "x": 88.41,
+        "y": 67.41,
+        "w": 11.42,
+        "h": 32.3
+      }
+    },
+    {
+      "title": "Envelopes",
+      "body": "Envelope 1 always shapes loudness, which is why it reads Amp. Envelopes 2–4 are free: pick a target in the header, or route them in the matrix. Drag the shape, or set Attack, Hold, Decay, Sustain, and Release. The curve knobs bend each stage. A tab lights when that envelope is on and actually routed.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/9.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 67.41,
+        "w": 27.2,
+        "h": 32.3
+      }
+    },
+    {
+      "title": "LFOs",
+      "body": "Ten LFOs. Shape includes Custom, which you draw in the display. Rate is in hertz, or locked to the host with Sync. Choose a target in the header. Rise and Delay fade the movement in after the note starts. Phase offsets it, Smooth rounds the corners. A tab lights when that LFO is on and routed.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/10.webp",
+      "hole": {
+        "x": 27.37,
+        "y": 67.41,
+        "w": 49.11,
+        "h": 32.3
+      }
+    },
+    {
+      "title": "Macros",
+      "body": "Eight knobs for performing a patch. They do nothing until a matrix slot uses a Macro as its source. The link on the right shows how many slots they drive and jumps to the matrix. Put cutoff, warp, and a level on one knob and play it from here.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/11.webp",
+      "hole": {
+        "x": 76.47,
+        "y": 67.41,
+        "w": 11.94,
+        "h": 32.3
+      }
+    },
+    {
+      "title": "Sources, with room",
+      "body": "The same six LFOs and four envelopes as on Synth, with more space to edit. The target menu in each header is the short way to connect one source. A second source, a curve, or a destination the menu does not list belongs in the matrix below.",
+      "view": "mod",
+      "viewLabel": "Mod",
+      "image": "wt/12.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 99.66,
+        "h": 30.98
+      }
+    },
+    {
+      "title": "Play",
+      "body": "What a note does when it arrives. Voice mode and Voices set polyphony. Velocity shapes the response. Bend + and Bend − are the pitch-wheel ranges, up and down. Tune is the master pitch. Glide can run on every note or only legato, in fixed time or scaled to the interval. Det Rnd and Pan Rnd scatter each new voice.",
+      "view": "mod",
+      "viewLabel": "Mod",
+      "image": "wt/13.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 35.1,
+        "w": 99.66,
+        "h": 16.48
+      }
+    },
+    {
+      "title": "Mod matrix",
+      "body": "Up to 64 routes. Pick a source, a destination, and an amount. Curve bends the response away from a straight line. Aux multiplies the whole slot by a second source — an LFO that only opens with velocity, for example. + Add reveals another row. × clears a slot.",
+      "view": "mod",
+      "viewLabel": "Mod",
+      "image": "wt/14.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 51.59,
+        "w": 99.66,
+        "h": 48.12
+      }
+    },
+    {
+      "title": "Zones and keyboard",
+      "body": "Each source — A, B, C, Sub, and Noise — plays only inside its own zone. Drag a coloured bar to move it, its ends to resize it, or empty space for a new range; dragging across the piano sets the selected source. The arrows mean the range goes on beyond the 88 keys. Velocity shows the window of the selected source: drag its edges, or the top corners to fade it in and out. Fold moves notes outside the range by octaves into it. Full resets the source.",
+      "view": "keys",
+      "viewLabel": "Keys",
+      "image": "wt/15.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 99.66,
+        "h": 95.59
+      }
+    },
+    {
+      "title": "Scale, chord, groove, and humanize",
+      "body": "Scale snaps every played note to Key and Scale — Nearest, Down, or Up — and Transpose shifts the result; dots on the keys mark the scale. Chord turns each key into a chord: One Finger plays the chosen Type, Diatonic stacks the current scale. The A B C Sub Noise switches pick which engines play the chord; the others only play the root. The pad under the chord readout sets Complexity (triad up to 13th) and Density (2 to 7 notes); Inversion and Voicing spread it. Hover a key to preview its chord. Swing delays the off-beats; Cut Rnd and Env Rnd vary each note.",
+      "view": "keys",
+      "viewLabel": "Keys",
+      "image": "wt/16.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 7.75,
+        "w": 99.66,
+        "h": 19.78
+      }
+    },
+    {
+      "title": "Micro, Link, and HQ",
+      "body": "Micro opens the cent offsets per pitch class, with Scala and AnaMark import; its LED shows that a tuning is active. Link lets a companion app steer Nitida WT through the lowest notes: four CVs for the matrix, a duck, and a chord that Scale “Link Chord” follows — hover the button for the note map. HQ switches the engine to high quality.",
+      "view": "keys",
+      "viewLabel": "Keys",
+      "image": "wt/17.webp",
+      "hole": {
+        "x": 92.5,
+        "y": 7.91,
+        "w": 7.33,
+        "h": 19.44
+      }
+    },
+    {
+      "title": "Arp on the keyboard",
+      "body": "The basics of the arpeggiator without leaving KEYS: switch it on, pick the Order, the rate, Range, Gate, Latch, and Thru. Engines picks which sources play the arpeggio; the others hold the keys you play, so a pad or bass can sustain under it. Edit opens the ARP page for patterns and the rest.",
+      "view": "keys",
+      "viewLabel": "Keys",
+      "image": "wt/18.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 27.19,
+        "w": 99.66,
+        "h": 13.51
+      }
+    },
+    {
+      "title": "Arpeggiator",
+      "body": "Hold notes and this steps through them. Load a factory pattern, or draw: a column is a step, a row is a held note, the top row is the highest. Click a cell for a note or a rest; Alt-click or right-click ties the step. Drag the bar for velocity, click Oct to shift that step. The header toggles a step between following Order and playing the whole chord. The switch arms the arpeggiator.",
+      "view": "arp",
+      "viewLabel": "Arp",
+      "image": "wt/19.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 99.66,
+        "h": 47.46
+      }
+    },
+    {
+      "title": "Time and direction",
+      "body": "BPM follows the host; Hz runs free. Division, Mult, Trip, and Dot set the grid, and Swing delays the even steps. Transpose repeats the pattern by Shift across extra passes set by Range. Latch holds the chord after you let go. Thru also plays the keys you are holding. Engines picks the sources that play the arpeggio; the others always hold the keys. Gate is how long each step sounds. Chance skips steps at random.",
+      "view": "arp",
+      "viewLabel": "Arp",
+      "image": "wt/20.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 51.59,
+        "w": 99.66,
+        "h": 29.01
+      }
+    },
+    {
+      "title": "Retrigger and velocity",
+      "body": "Retrigger restarts envelopes and LFOs — when the pattern launches, on a chosen note, or on a clock. Velocity replaces the played velocity with its own contour: it falls toward Target over Decay. Switch it off to keep the velocity you played.",
+      "view": "arp",
+      "viewLabel": "Arp",
+      "image": "wt/21.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 80.59,
+        "w": 99.66,
+        "h": 19.12
+      }
+    },
+    {
+      "title": "FX rack",
+      "body": "The chain from the voice to the output. Drag a unit by its handle to reorder it, × removes it, and the LED bypasses it. Distortion, modulation, delay, reverb, EQ, and compression are built in. + ADD FX inserts more: unison, dimension, a filter, chorus, phaser, flanger, and further delays and reverbs. Reset order restores the default sequence.",
+      "view": "fx",
+      "viewLabel": "FX",
+      "image": "wt/22.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 66.67,
+        "h": 95.59
+      }
+    },
+    {
+      "title": "Buses",
+      "body": "Two sends under the rack. The source knobs tap each oscillator, the sub, and noise before the filters. F1 and F2 tap the filter outputs. A bus stays dry until you switch a rack unit from Main to B1 or B2 — that unit then processes the bus at its place in the chain. The chips in the bus title are that path back to the output. BANDS sets the crossovers for units limited to Low, Mid, or High.",
+      "view": "fx",
+      "viewLabel": "FX",
+      "image": "wt/23.webp",
+      "hole": {
+        "x": 66.84,
+        "y": 4.12,
+        "w": 32.99,
+        "h": 95.59
+      }
+    },
+    {
+      "title": "Find a preset",
+      "body": "Narrow the factory library. Pick a bank or a tag. Favourites shows only patches you have starred. Stars stay on this computer — they are not stored in the project.",
+      "view": "browse",
+      "viewLabel": "Browse",
+      "image": "wt/24.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 24.89,
+        "h": 95.59
+      }
+    },
+    {
+      "title": "Load one",
+      "body": "Click a row to load that preset. The star marks a favourite. The count is how many match the filter. Random loads any match. Init returns every parameter to a blank patch, except Master.",
+      "view": "browse",
+      "viewLabel": "Browse",
+      "image": "wt/25.webp",
+      "hole": {
+        "x": 25.07,
+        "y": 4.12,
+        "w": 74.77,
+        "h": 95.59
+      }
+    }
+  ]
+}

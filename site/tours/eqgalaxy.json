@@ -1,0 +1,78 @@
+{
+  "device": "eqgalaxy",
+  "name": "EQ Galaxy Deluxe",
+  "source": "plugins/d55eacb0-4edd-4775-bf54-de19599af308 · pluginAssets/f0dd7bd5-46e1-4d90-b28c-99d5533676a7",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "EQ Galaxy Deluxe",
+      "body": "An <strong>equalizer with 500 bands</strong>.\nPick a loop in the bar below and press Play, then try the curves.",
+      "viewLabel": "Overview",
+      "image": "eqgalaxy/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The spiral",
+      "body": "500 bands, <strong>20 Hz in the middle, 20 kHz at the outer rim</strong>. Turn a knob to boost or cut its band.",
+      "viewLabel": "EQ Galaxy Deluxe",
+      "image": "eqgalaxy/1.webp",
+      "hole": {
+        "x": 12.5,
+        "y": 7.5,
+        "w": 72.5,
+        "h": 81.67
+      }
+    },
+    {
+      "title": "Status",
+      "body": "How many bands are active, and the band you touched last.",
+      "viewLabel": "EQ Galaxy Deluxe",
+      "image": "eqgalaxy/2.webp",
+      "hole": {
+        "x": 23.5,
+        "y": 0.67,
+        "w": 43.75,
+        "h": 6.33
+      }
+    },
+    {
+      "title": "Curves",
+      "body": "Flat, smile, vocal and air in one click; <strong>Inv</strong> turns the curve upside down.",
+      "viewLabel": "EQ Galaxy Deluxe",
+      "image": "eqgalaxy/3.webp",
+      "hole": {
+        "x": 67,
+        "y": 1,
+        "w": 31.5,
+        "h": 6
+      }
+    },
+    {
+      "title": "Graphic EQ",
+      "body": "The whole curve on 200 bands.",
+      "viewLabel": "EQ Galaxy Deluxe",
+      "image": "eqgalaxy/4.webp",
+      "hole": {
+        "x": 1.5,
+        "y": 70.67,
+        "w": 32.25,
+        "h": 17.67
+      }
+    },
+    {
+      "title": "Controls",
+      "body": "Mix, on, input, low cut, high cut, band width and tilt.",
+      "viewLabel": "EQ Galaxy Deluxe",
+      "image": "eqgalaxy/5.webp",
+      "hole": {
+        "x": 0,
+        "y": 90,
+        "w": 100,
+        "h": 10
+      }
+    }
+  ]
+}

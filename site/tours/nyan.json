@@ -1,0 +1,78 @@
+{
+  "device": "nyan",
+  "name": "Nyan Vocalist",
+  "source": "plugins/3432d4eb-116f-4d1f-ab30-2ef7ce1b33c0 · pluginAssets/7a68fb07-e72c-4762-ac4f-a735c7539f27",
+  "size": {
+    "width": 1242,
+    "height": 953
+  },
+  "steps": [
+    {
+      "title": "Nyan Vocalist",
+      "body": "A <strong>vocal synthesizer</strong>.\nPlay a melody: it sings the phrase syllable by syllable.",
+      "viewLabel": "Overview",
+      "image": "nyan/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Sing mode",
+      "body": "Legato glide, polyphonic, or a new syllable on every note.",
+      "viewLabel": "Nyan Vocalist",
+      "image": "nyan/1.webp",
+      "hole": {
+        "x": 44.91,
+        "y": 2.3,
+        "w": 41.26,
+        "h": 4.75
+      }
+    },
+    {
+      "title": "Phrase and phonemes",
+      "body": "Type a phrase or click a phoneme to sing it.",
+      "viewLabel": "Nyan Vocalist",
+      "image": "nyan/2.webp",
+      "hole": {
+        "x": 67.04,
+        "y": 11.48,
+        "w": 31.45,
+        "h": 42.3
+      }
+    },
+    {
+      "title": "Vocal cords and tract",
+      "body": "Tenseness, breath, tract length, nasal resonance, flutter and gain.",
+      "viewLabel": "Nyan Vocalist",
+      "image": "nyan/3.webp",
+      "hole": {
+        "x": 1.51,
+        "y": 57.7,
+        "w": 31.7,
+        "h": 38.36
+      }
+    },
+    {
+      "title": "Glide and vibrato",
+      "body": "How notes slide and vowels morph, vibrato and space.",
+      "viewLabel": "Nyan Vocalist",
+      "image": "nyan/4.webp",
+      "hole": {
+        "x": 34.34,
+        "y": 57.7,
+        "w": 31.7,
+        "h": 38.36
+      }
+    },
+    {
+      "title": "Envelope",
+      "body": "Attack, decay, sustain and release of every note.",
+      "viewLabel": "Nyan Vocalist",
+      "image": "nyan/5.webp",
+      "hole": {
+        "x": 67.3,
+        "y": 57.7,
+        "w": 31.45,
+        "h": 38.36
+      }
+    }
+  ]
+}

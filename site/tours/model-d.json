@@ -1,0 +1,102 @@
+{
+  "device": "model-d",
+  "name": "Model D",
+  "source": "plugins/50cd1780-4e32-4832-a4ec-2885b210f8ae · pluginAssets/f51e3a53-1415-4697-9561-5f813bb6c769",
+  "size": {
+    "width": 1242,
+    "height": 512
+  },
+  "steps": [
+    {
+      "title": "Model D",
+      "body": "A <strong>three-oscillator monosynth</strong>. The panel reads left to right, like the signal: controllers, oscillators, mixer, modifiers, output.",
+      "viewLabel": "Overview",
+      "image": "model-d/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "24 presets: basses, leads, brass and effects. The arrows step through them.",
+      "viewLabel": "Model D",
+      "image": "model-d/1.webp",
+      "hole": {
+        "x": 67.38,
+        "y": 1.21,
+        "w": 27.81,
+        "h": 7.58
+      }
+    },
+    {
+      "title": "Controllers",
+      "body": "Tune and glide, and the LFO: destination, shape, depth and rate, free or synced to the tempo.",
+      "viewLabel": "Model D",
+      "image": "model-d/2.webp",
+      "hole": {
+        "x": 2.94,
+        "y": 10.61,
+        "w": 21,
+        "h": 78.18
+      }
+    },
+    {
+      "title": "Oscillator bank",
+      "body": "Three oscillators, each with range and waveform. Detune 2 and 3 against the first for a fat sound.",
+      "viewLabel": "Model D",
+      "image": "model-d/3.webp",
+      "hole": {
+        "x": 24.88,
+        "y": 10.61,
+        "w": 22,
+        "h": 78.18
+      }
+    },
+    {
+      "title": "Mixer",
+      "body": "The level of each oscillator and of the noise.",
+      "viewLabel": "Model D",
+      "image": "model-d/4.webp",
+      "hole": {
+        "x": 46.88,
+        "y": 10.61,
+        "w": 13.69,
+        "h": 78.18
+      }
+    },
+    {
+      "title": "Filter",
+      "body": "Cutoff, emphasis and how much the contour opens the filter, with its own attack, decay and sustain.",
+      "viewLabel": "Model D",
+      "image": "model-d/5.webp",
+      "hole": {
+        "x": 61.06,
+        "y": 10.61,
+        "w": 25.88,
+        "h": 50.91
+      }
+    },
+    {
+      "title": "Loudness contour",
+      "body": "Attack, decay, sustain and release of the volume.",
+      "viewLabel": "Model D",
+      "image": "model-d/6.webp",
+      "hole": {
+        "x": 61.06,
+        "y": 60.3,
+        "w": 25.88,
+        "h": 28.48
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Master volume.",
+      "viewLabel": "Model D",
+      "image": "model-d/7.webp",
+      "hole": {
+        "x": 87.88,
+        "y": 10.61,
+        "w": 9.25,
+        "h": 49.7
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "device": "sid",
+  "name": "SID 6581 Synth",
+  "source": "plugins/16b5d89c-40cc-4cbc-b07a-ed2fd25c8009 · pluginAssets/03d75512-ab7c-4b96-b5e9-a38acc6bc28b",
+  "size": {
+    "width": 1242,
+    "height": 931
+  },
+  "steps": [
+    {
+      "title": "SID 6581 Synth",
+      "body": "An <strong>8-bit chip synthesizer</strong>.\nPlay a chord: the 50 Hz arpeggiator plays it as a fast chip arpeggio.",
+      "viewLabel": "Overview",
+      "image": "sid/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Mix",
+      "body": "The preset, master volume, detune and stereo spread.",
+      "viewLabel": "SID 6581 Synth",
+      "image": "sid/1.webp",
+      "hole": {
+        "x": 10.22,
+        "y": 15.63,
+        "w": 79.38,
+        "h": 6.5
+      }
+    },
+    {
+      "title": "Chips",
+      "body": "Switch on up to <strong>four chips</strong> for a bigger sound.",
+      "viewLabel": "SID 6581 Synth",
+      "image": "sid/2.webp",
+      "hole": {
+        "x": 10.22,
+        "y": 23,
+        "w": 79.38,
+        "h": 8.88
+      }
+    },
+    {
+      "title": "Oscillator",
+      "body": "Waveform, pulse width, tune and ring modulation.",
+      "viewLabel": "SID 6581 Synth",
+      "image": "sid/3.webp",
+      "hole": {
+        "x": 10.22,
+        "y": 33.25,
+        "w": 20.06,
+        "h": 47.5
+      }
+    },
+    {
+      "title": "Pitch and arpeggio",
+      "body": "Pitch drop for drums, and the arpeggiator with its chord mode.",
+      "viewLabel": "SID 6581 Synth",
+      "image": "sid/4.webp",
+      "hole": {
+        "x": 30.27,
+        "y": 33.25,
+        "w": 19.31,
+        "h": 47.5
+      }
+    },
+    {
+      "title": "Envelope",
+      "body": "Attack, decay, sustain and release.",
+      "viewLabel": "SID 6581 Synth",
+      "image": "sid/5.webp",
+      "hole": {
+        "x": 49.58,
+        "y": 33.25,
+        "w": 19.49,
+        "h": 47.5
+      }
+    },
+    {
+      "title": "Filter",
+      "body": "The chip's filter: low, band or high pass, cutoff and resonance.",
+      "viewLabel": "SID 6581 Synth",
+      "image": "sid/6.webp",
+      "hole": {
+        "x": 69.17,
+        "y": 33.25,
+        "w": 20.52,
+        "h": 47.5
+      }
+    }
+  ]
+}

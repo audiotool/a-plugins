@@ -1,0 +1,66 @@
+{
+  "device": "vollbruch",
+  "name": "VOLLBRUCH",
+  "source": "plugins/dfc64b8a-1214-4a24-890c-efeba9816e60 · pluginAssets/fcfc6c6a-ea3b-4224-9ff4-5752ec45c4c4",
+  "size": {
+    "width": 1242,
+    "height": 989
+  },
+  "steps": [
+    {
+      "title": "VOLLBRUCH",
+      "body": "A <strong>modular synth rack</strong>.\nThe sound browser opens first: click a sound to hear it, double-click to load it.",
+      "viewLabel": "Overview",
+      "image": "vollbruch/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Sounds",
+      "body": "Browse sounds and patterns, undo and redo.",
+      "viewLabel": "VOLLBRUCH",
+      "image": "vollbruch/1.webp",
+      "hole": {
+        "x": 20,
+        "y": 2.71,
+        "w": 48.36,
+        "h": 3.46
+      }
+    },
+    {
+      "title": "Sound modules",
+      "body": "Oscillators, mixer, filter, amp and voice. Drag cables between the sockets.",
+      "viewLabel": "VOLLBRUCH",
+      "image": "vollbruch/2.webp",
+      "hole": {
+        "x": 2.76,
+        "y": 8.01,
+        "w": 94.48,
+        "h": 28.79
+      }
+    },
+    {
+      "title": "Modulation and effects",
+      "body": "Envelope, LFO, modulator, quantizer, the effect chain and the output.",
+      "viewLabel": "VOLLBRUCH",
+      "image": "vollbruch/3.webp",
+      "hole": {
+        "x": 2.76,
+        "y": 38.64,
+        "w": 94.48,
+        "h": 28.25
+      }
+    },
+    {
+      "title": "Sequencer",
+      "body": "Up to 32 steps with arpeggio and a <strong>randomizer</strong> in a chosen scale.",
+      "viewLabel": "VOLLBRUCH",
+      "image": "vollbruch/4.webp",
+      "hole": {
+        "x": 2.76,
+        "y": 69.26,
+        "w": 94.48,
+        "h": 27.6
+      }
+    }
+  ]
+}

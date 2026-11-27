@@ -1,0 +1,114 @@
+{
+  "device": "cascade",
+  "name": "Cascade",
+  "source": "plugins/f38b8e92-b60f-42fd-9cf9-2b89b43cb423 · pluginAssets/573f789a-0cb0-4dee-8c03-0b5db10434f8",
+  "size": {
+    "width": 1242,
+    "height": 759
+  },
+  "steps": [
+    {
+      "title": "Cascade",
+      "body": "A <strong>polyphonic analog-style synthesizer</strong>.\nPlay it with the keys below the device, your computer keyboard or a MIDI keyboard.",
+      "viewLabel": "Overview",
+      "image": "cascade/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "The arrows step through <strong>about a thousand factory sounds</strong>. Click the name to browse them.",
+      "viewLabel": "Cascade",
+      "image": "cascade/1.webp",
+      "hole": {
+        "x": 16.6,
+        "y": 1.59,
+        "w": 26.18,
+        "h": 6.7
+      }
+    },
+    {
+      "title": "Five pages",
+      "body": "<strong>Main</strong> holds the whole synth, <strong>Osc</strong>, <strong>Mod</strong>, <strong>FX</strong> and <strong>Voice</strong> go deeper. The question mark turns on the help mode.",
+      "viewLabel": "Cascade",
+      "image": "cascade/2.webp",
+      "hole": {
+        "x": 71.46,
+        "y": 1.82,
+        "w": 26.39,
+        "h": 6.14
+      }
+    },
+    {
+      "title": "Oscillators",
+      "body": "Three oscillators with five waveforms, tune, width and shape, with sync, ring and noise.",
+      "viewLabel": "Cascade",
+      "image": "cascade/3.webp",
+      "hole": {
+        "x": 0.97,
+        "y": 9.89,
+        "w": 41.04,
+        "h": 43.18
+      }
+    },
+    {
+      "title": "Mixer",
+      "body": "Levels of the three oscillators and the noise, plus color, cross-modulation, feedback and drift.",
+      "viewLabel": "Cascade",
+      "image": "cascade/4.webp",
+      "hole": {
+        "x": 42.78,
+        "y": 9.89,
+        "w": 13.26,
+        "h": 43.18
+      }
+    },
+    {
+      "title": "Filter",
+      "body": "Pick the <strong>filter model</strong>: ladder, multi, twin, hard or soft, at 12 or 24 dB. Cutoff, resonance, drive, key tracking and envelope, plus a high-pass.",
+      "viewLabel": "Cascade",
+      "image": "cascade/5.webp",
+      "hole": {
+        "x": 56.67,
+        "y": 9.89,
+        "w": 42.22,
+        "h": 43.18
+      }
+    },
+    {
+      "title": "Envelopes",
+      "body": "Separate filter and amp envelopes, each with velocity, key tracking and three curves.",
+      "viewLabel": "Cascade",
+      "image": "cascade/6.webp",
+      "hole": {
+        "x": 0.97,
+        "y": 54.32,
+        "w": 49.65,
+        "h": 43.75
+      }
+    },
+    {
+      "title": "LFOs",
+      "body": "One LFO for pitch, one for the cutoff, with rate, depth and delay, free or synced.",
+      "viewLabel": "Cascade",
+      "image": "cascade/7.webp",
+      "hole": {
+        "x": 51.18,
+        "y": 54.32,
+        "w": 24.24,
+        "h": 43.75
+      }
+    },
+    {
+      "title": "Output and effects",
+      "body": "Volume, pan, glide and voices, mono and arpeggiator, and five effects: chorus, phaser, rotary, plate and delay.",
+      "viewLabel": "Cascade",
+      "image": "cascade/8.webp",
+      "hole": {
+        "x": 76.18,
+        "y": 54.32,
+        "w": 22.71,
+        "h": 43.75
+      }
+    }
+  ]
+}

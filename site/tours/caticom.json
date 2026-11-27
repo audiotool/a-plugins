@@ -1,0 +1,78 @@
+{
+  "device": "caticom",
+  "name": "Caticom",
+  "source": "plugins/2a699cc6-5e61-49d3-84b9-7b8b897421a8 · pluginAssets/ed899c32-1da7-4ef9-962e-e1ad4f8e84d6",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "Caticom",
+      "body": "An <strong>8-voice chiptune synthesizer</strong>.\nPlay a chord: with the arpeggiator on, it plays the notes one after another like an old console.",
+      "viewLabel": "Overview",
+      "image": "caticom/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Chiptune core",
+      "body": "Pulse width, sub square and noise grit make the raw tone. <strong>Arp mode</strong> switches the arpeggiator.",
+      "viewLabel": "Caticom",
+      "image": "caticom/1.webp",
+      "hole": {
+        "x": 2,
+        "y": 24.83,
+        "w": 30.75,
+        "h": 45.5
+      }
+    },
+    {
+      "title": "Growl and width",
+      "body": "Growl drive adds bite, stereo width spreads it, bit depth and downsample crush it.",
+      "viewLabel": "Caticom",
+      "image": "caticom/2.webp",
+      "hole": {
+        "x": 34.63,
+        "y": 24.83,
+        "w": 30.75,
+        "h": 45.5
+      }
+    },
+    {
+      "title": "Filter and output",
+      "body": "Cutoff, resonance, the envelope sweep and master gain.",
+      "viewLabel": "Caticom",
+      "image": "caticom/3.webp",
+      "hole": {
+        "x": 67.13,
+        "y": 24.83,
+        "w": 30.75,
+        "h": 45.5
+      }
+    },
+    {
+      "title": "Envelope",
+      "body": "Attack, decay, sustain and release of every note.",
+      "viewLabel": "Caticom",
+      "image": "caticom/4.webp",
+      "hole": {
+        "x": 2,
+        "y": 70.67,
+        "w": 95.75,
+        "h": 23.83
+      }
+    },
+    {
+      "title": "Oscilloscope",
+      "body": "The waveform as you play.",
+      "viewLabel": "Caticom",
+      "image": "caticom/5.webp",
+      "hole": {
+        "x": 58,
+        "y": 5,
+        "w": 38.13,
+        "h": 16.83
+      }
+    }
+  ]
+}

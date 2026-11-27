@@ -1,0 +1,102 @@
+{
+  "device": "tape",
+  "name": "Tape Saturator",
+  "source": "plugins/d7434deb-0ed6-470d-9150-b0106f910c22 · pluginAssets/de3d4811-860f-47ba-9da1-86af2b8bb610",
+  "size": {
+    "width": 1242,
+    "height": 730
+  },
+  "steps": [
+    {
+      "title": "Tape Saturator",
+      "body": "A <strong>tape machine</strong> for warmth and glue.\nPick a loop in the bar below and press Play, then turn up the drive.",
+      "viewLabel": "Overview",
+      "image": "tape/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "19 presets. The arrows step through them.",
+      "viewLabel": "Tape Saturator",
+      "image": "tape/1.webp",
+      "hole": {
+        "x": 64.25,
+        "y": 2.34,
+        "w": 32.44,
+        "h": 10
+      }
+    },
+    {
+      "title": "The machine",
+      "body": "Reels, the <strong>transfer curve</strong> from input to output, and two VU meters.",
+      "viewLabel": "Tape Saturator",
+      "image": "tape/2.webp",
+      "hole": {
+        "x": 3.13,
+        "y": 15,
+        "w": 93.75,
+        "h": 39.04
+      }
+    },
+    {
+      "title": "Speed",
+      "body": "<strong>7.5 ips</strong> is bassy and soft, <strong>15 ips</strong> the studio standard, <strong>30 ips</strong> clean and open.",
+      "viewLabel": "Tape Saturator",
+      "image": "tape/3.webp",
+      "hole": {
+        "x": 3.13,
+        "y": 55.85,
+        "w": 29.31,
+        "h": 9.36
+      }
+    },
+    {
+      "title": "Formula",
+      "body": "Clean, classic or hot: how much the tape colours and compresses.",
+      "viewLabel": "Tape Saturator",
+      "image": "tape/4.webp",
+      "hole": {
+        "x": 34.19,
+        "y": 55.85,
+        "w": 29.81,
+        "h": 9.36
+      }
+    },
+    {
+      "title": "Meters and level",
+      "body": "VU meters on the record or the output level, and auto gain.",
+      "viewLabel": "Tape Saturator",
+      "image": "tape/5.webp",
+      "hole": {
+        "x": 65.25,
+        "y": 55.85,
+        "w": 31.62,
+        "h": 9.36
+      }
+    },
+    {
+      "title": "Tape and transport",
+      "body": "Drive, bias and head bump shape the tone; wow, flutter and hiss bring the machine to life.",
+      "viewLabel": "Tape Saturator",
+      "image": "tape/6.webp",
+      "hole": {
+        "x": 2.94,
+        "y": 71.49,
+        "w": 71.25,
+        "h": 23.4
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Mix between dry and tape, and the output level.",
+      "viewLabel": "Tape Saturator",
+      "image": "tape/7.webp",
+      "hole": {
+        "x": 75.19,
+        "y": 71.49,
+        "w": 21.5,
+        "h": 23.4
+      }
+    }
+  ]
+}

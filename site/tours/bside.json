@@ -1,0 +1,66 @@
+{
+  "device": "bside",
+  "name": "B-SIDE",
+  "source": "plugins/48d3fc92-794a-4a87-968e-d64de88a2933 · pluginAssets/3223ac5b-3b31-4659-883a-45c81cf78ab3",
+  "size": {
+    "width": 1242,
+    "height": 743
+  },
+  "steps": [
+    {
+      "title": "B-SIDE",
+      "body": "A <strong>vinyl simulator</strong>.\nPick a loop in the bar below and press Play, then grab the record.",
+      "viewLabel": "Overview",
+      "image": "bside/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The record",
+      "body": "Your audio plays off this record. <strong>Grab it to scratch</strong>, up to 2.5 seconds back, and let go.",
+      "viewLabel": "B-SIDE",
+      "image": "bside/1.webp",
+      "hole": {
+        "x": 7.83,
+        "y": 13.1,
+        "w": 48.43,
+        "h": 80.95
+      }
+    },
+    {
+      "title": "Speed",
+      "body": "33, 45 or 78 rpm with the slider; the display shows the speed.",
+      "viewLabel": "B-SIDE",
+      "image": "bside/2.webp",
+      "hole": {
+        "x": 58.4,
+        "y": 4.76,
+        "w": 39.17,
+        "h": 83.33
+      }
+    },
+    {
+      "title": "Mix",
+      "body": "How much record character goes in.",
+      "viewLabel": "B-SIDE",
+      "image": "bside/3.webp",
+      "hole": {
+        "x": 78.06,
+        "y": 33.33,
+        "w": 14.25,
+        "h": 25
+      }
+    },
+    {
+      "title": "Surface and motor",
+      "body": "Crackle, pops and hiss of the surface, rumble, wow and flutter of the motor.",
+      "viewLabel": "B-SIDE",
+      "image": "bside/4.webp",
+      "hole": {
+        "x": 71.94,
+        "y": 62.38,
+        "w": 26.35,
+        "h": 32.14
+      }
+    }
+  ]
+}

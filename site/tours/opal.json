@@ -1,0 +1,78 @@
+{
+  "device": "opal",
+  "name": "Opal",
+  "source": "plugins/d4811de9-c92f-4c72-a483-369589cab6d6 · pluginAssets/91e8d8b2-47d6-418b-95a8-4674a507d48f",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "Opal",
+      "body": "A <strong>six-operator FM synthesizer</strong> with 448 voices.\nClick a voice in the list and play.",
+      "viewLabel": "Overview",
+      "image": "opal/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Display",
+      "body": "The current voice. The arrows step through the list.",
+      "viewLabel": "Opal",
+      "image": "opal/1.webp",
+      "hole": {
+        "x": 43.93,
+        "y": 1.31,
+        "w": 53.93,
+        "h": 13.69
+      }
+    },
+    {
+      "title": "Global controls",
+      "body": "Volume, velocity response, algorithm, feedback, transpose and legato.",
+      "viewLabel": "Opal",
+      "image": "opal/2.webp",
+      "hole": {
+        "x": 1.43,
+        "y": 16.9,
+        "w": 45.89,
+        "h": 14.29
+      }
+    },
+    {
+      "title": "Six operators",
+      "body": "The output level of each operator. Change them to make a voice brighter or softer.",
+      "viewLabel": "Opal",
+      "image": "opal/3.webp",
+      "hole": {
+        "x": 49.29,
+        "y": 16.9,
+        "w": 49.29,
+        "h": 14.29
+      }
+    },
+    {
+      "title": "Banks",
+      "body": "Fourteen banks: keys, organ, bass, brass, strings, plucked, winds, mallets, drums, leads, pads, voices, effects and synths.",
+      "viewLabel": "Opal",
+      "image": "opal/4.webp",
+      "hole": {
+        "x": 0.98,
+        "y": 44.29,
+        "w": 25.89,
+        "h": 45.6
+      }
+    },
+    {
+      "title": "Voices",
+      "body": "Thirty-two voices per bank. Click one to load it, or <strong>search</strong> all 448 by name.",
+      "viewLabel": "Opal",
+      "image": "opal/5.webp",
+      "hole": {
+        "x": 0.98,
+        "y": 37.14,
+        "w": 97.68,
+        "h": 59.52
+      }
+    }
+  ]
+}

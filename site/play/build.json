@@ -1,0 +1,195 @@
+{
+  "note": "Written by scripts/build.mjs; do not edit.",
+  "player": "6023ba16",
+  "devices": {
+    "wt": {
+      "plugin": "1b295528-d472-400d-af02-7e5c01f34f49",
+      "asset": "2c02d7b3-4e0d-4d5e-8027-0767e535d0dc",
+      "template": "7bb31d7a-5776-4cb5-b107-79a2dfb5dcdb",
+      "size": [
+        1600,
+        942
+      ]
+    },
+    "cascade": {
+      "plugin": "f38b8e92-b60f-42fd-9cf9-2b89b43cb423",
+      "asset": "573f789a-0cb0-4dee-8c03-0b5db10434f8",
+      "template": null,
+      "size": [
+        1440,
+        880
+      ]
+    },
+    "quack": {
+      "plugin": "9288d0d4-f7b8-4ed2-b012-d9b358a0435c",
+      "asset": "cc61e91a-e04a-45db-97f4-fb6c87e233c2",
+      "template": null,
+      "size": [
+        1344,
+        800
+      ]
+    },
+    "brachinski": {
+      "plugin": "02638384-1d15-4460-8d15-39b901d2a6db",
+      "asset": "795f531c-f5b3-470b-b95d-b1c7b103adb9",
+      "template": null,
+      "size": [
+        1140,
+        856
+      ]
+    },
+    "lmdrum": {
+      "plugin": "1ef89c3d-e835-47d5-bff4-2393be7aee00",
+      "asset": "61828ed4-2f3e-4dca-a72b-6fa69684a1b6",
+      "template": null,
+      "size": [
+        1120,
+        840
+      ]
+    },
+    "opal": {
+      "plugin": "d4811de9-c92f-4c72-a483-369589cab6d6",
+      "asset": "91e8d8b2-47d6-418b-95a8-4674a507d48f",
+      "template": null,
+      "size": [
+        1120,
+        840
+      ]
+    },
+    "larynx": {
+      "plugin": "e35fb751-04c0-4edf-8eb5-628c648cad93",
+      "asset": "7c6a6e5f-54c9-4e63-bdcf-70a2541fb7c0",
+      "template": null,
+      "size": [
+        960,
+        640
+      ]
+    },
+    "sid": {
+      "plugin": "16b5d89c-40cc-4cbc-b07a-ed2fd25c8009",
+      "asset": "03d75512-ab7c-4b96-b5e9-a38acc6bc28b",
+      "template": null,
+      "size": [
+        1067,
+        800
+      ]
+    },
+    "kamphof": {
+      "plugin": "c8d3f08d-4c07-4c37-aeed-f2bee5661d4b",
+      "asset": "64b9bd5f-a619-470e-ad31-3d177f379917",
+      "template": null,
+      "size": [
+        1600,
+        1240
+      ]
+    },
+    "reese": {
+      "plugin": "385f351e-eaab-42c7-b110-560533890a72",
+      "asset": "40f0e502-5643-43bf-984c-7f41222d2519",
+      "template": null,
+      "size": [
+        680,
+        680
+      ]
+    },
+    "nyan": {
+      "plugin": "3432d4eb-116f-4d1f-ab30-2ef7ce1b33c0",
+      "asset": "7a68fb07-e72c-4762-ac4f-a735c7539f27",
+      "template": null,
+      "size": [
+        1200,
+        800
+      ]
+    },
+    "vollbruch": {
+      "plugin": "dfc64b8a-1214-4a24-890c-efeba9816e60",
+      "asset": "fcfc6c6a-ea3b-4224-9ff4-5752ec45c4c4",
+      "template": null,
+      "size": [
+        1160,
+        924
+      ]
+    },
+    "bd8": {
+      "plugin": "f62f8b57-1e24-4789-b4ac-9a34ca2e9844",
+      "asset": "468b8f86-9ec9-4357-a805-4c4674083fd4",
+      "template": null,
+      "size": [
+        1200,
+        495
+      ]
+    },
+    "model-d": {
+      "plugin": "50cd1780-4e32-4832-a4ec-2885b210f8ae",
+      "asset": "f51e3a53-1415-4697-9561-5f813bb6c769",
+      "template": null,
+      "size": [
+        1600,
+        660
+      ]
+    },
+    "caticom": {
+      "plugin": "2a699cc6-5e61-49d3-84b9-7b8b897421a8",
+      "asset": "ed899c32-1da7-4ef9-962e-e1ad4f8e84d6",
+      "template": null,
+      "size": [
+        1200,
+        800
+      ]
+    },
+    "teeth": {
+      "plugin": "2a97edfe-3106-4976-837a-6bf6aa4004a2",
+      "asset": "35c97d41-bc51-4524-ae5d-d98de63b8c0f",
+      "template": null,
+      "size": [
+        872,
+        554
+      ]
+    },
+    "eqgalaxy": {
+      "plugin": "d55eacb0-4edd-4775-bf54-de19599af308",
+      "asset": "f0dd7bd5-46e1-4d90-b28c-99d5533676a7",
+      "template": null,
+      "size": [
+        1200,
+        800
+      ]
+    },
+    "bside": {
+      "plugin": "48d3fc92-794a-4a87-968e-d64de88a2933",
+      "asset": "3223ac5b-3b31-4659-883a-45c81cf78ab3",
+      "template": null,
+      "size": [
+        702,
+        420
+      ]
+    },
+    "xystereo": {
+      "plugin": "9c8d2c26-9354-404f-916e-a2c3a05efa85",
+      "asset": "4c95ef81-a7eb-4a2b-aaf4-449a1344d0d3",
+      "template": null,
+      "size": [
+        542,
+        542
+      ]
+    },
+    "tape": {
+      "plugin": "d7434deb-0ed6-470d-9150-b0106f910c22",
+      "asset": "de3d4811-860f-47ba-9da1-86af2b8bb610",
+      "template": null,
+      "size": [
+        1600,
+        940
+      ]
+    },
+    "hum": {
+      "plugin": "e9f29a88-5af0-4f56-a3b6-b55ca335ef91",
+      "asset": "a724dd9e-514d-42bb-9343-da1ee699fe42",
+      "template": null,
+      "size": [
+        702,
+        420
+      ]
+    }
+  }
+}

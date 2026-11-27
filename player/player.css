@@ -1,0 +1,57 @@
+/* The playable device at the top of a device page (player/main.js). Colours and type from site/site.css. */
+.player { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; margin: 24px 0 0; background: #000; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+
+.player-fs[hidden] { display: none; }
+.player-status { position: absolute; left: 8px; bottom: 8px; z-index: 3; max-width: calc(100% - 16px); padding: 4px 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--text); background: rgba(0, 0, 0, 0.75); border: 1px solid var(--line-2); border-radius: 3px; pointer-events: none; }
+.player-status[hidden] { display: none; }
+
+.player-stage { position: relative; display: flex; justify-content: center; overflow: hidden; }
+.player-box { position: relative; overflow: hidden; flex: none; }
+.player-frame { position: absolute; left: 0; top: 0; display: block; border: 0; transform-origin: 0 0; background: #000; }
+
+.player-keys { position: relative; margin: 0 auto; user-select: none; -webkit-user-select: none; touch-action: none; height: clamp(46px, 4.5vw, 64px); }
+.player-keys[hidden] { display: none; }
+.pk { position: absolute; top: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; padding-bottom: 5px; cursor: pointer; font-family: var(--mono); font-size: 11px; line-height: 1; }
+.pk.white { height: 100%; background: #ededed; border: 1px solid #0b0b0c; border-radius: 0 0 3px 3px; color: #444; z-index: 1; }
+.pk.black { height: 60%; background: #1b1b1d; border: 1px solid #000; border-radius: 0 0 2px 2px; color: #b5b5b9; z-index: 2; padding-bottom: 4px; }
+.pk.white.on { background: var(--accent); color: #fff; }
+.pk.black.on { background: var(--brand); color: #fff; }
+.pk-kbd { font-weight: 700; }
+.pk-name { font-size: 9px; opacity: 0.65; }
+.pk.black .pk-name { display: none; }
+
+/* The control bar as one more panel of the device: the panel colours, lines and type of the Nitida devices
+   (core/ui/brand.ts), at the size the devices' 7.5 px labels and 16 px buttons have on the page. */
+.player-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 8px 10px; background: #151516; border-top: 1px solid #2c2c2e; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10px; font-weight: 700; color: #a3a3a6; }
+.player-ctl { display: inline-flex; align-items: center; gap: 6px; }
+.player-label { letter-spacing: 0.16em; text-transform: uppercase; color: #d6d6d8; white-space: nowrap; }
+.player-out { min-width: 2.6em; text-align: center; font-size: 11px; letter-spacing: 0.04em; color: #f3f3f3; }
+.player-spacer { flex: 1 1 0; }
+.player-btn,
+.player-step,
+.player-fs,
+.player-select,
+.player-num { height: 22px; font: inherit; letter-spacing: 0.06em; color: #a3a3a6; background: #1c1c1e; border: 1px solid #2c2c2e; border-radius: 3px; }
+.player-btn { padding: 0 9px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.player-step { width: 22px; padding: 0; font-size: 12px; cursor: pointer; }
+.player-fs { display: inline-flex; align-items: center; justify-content: center; width: 26px; padding: 0; cursor: pointer; }
+.player-btn:hover,
+.player-step:hover,
+.player-fs:hover { color: #f3f3f3; border-color: #3d3d40; }
+.player-btn[aria-pressed="true"] { color: #ffffff; background: #d7191f; border-color: #d7191f; }
+.player-select { padding: 0 4px; max-width: 200px; color: #f3f3f3; }
+.player-num { width: 5.2em; padding: 0 6px; letter-spacing: 0; text-align: center; color: #f3f3f3; -moz-appearance: textfield; appearance: textfield; }
+.player-num::-webkit-inner-spin-button,
+.player-num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.player-note { font-weight: 400; letter-spacing: 0; font-family: var(--sans); font-size: 12px; color: #a3a3a6; max-width: 60ch; }
+
+/* Full screen: device and keys alone, the device as large as fits. */
+.player.is-full { display: flex; flex-direction: column; height: 100%; margin: 0; border: 0; border-radius: 0; }
+.player.is-full .player-stage { flex: 1 1 auto; align-items: center; min-height: 0; }
+.player:-webkit-full-screen { width: 100%; height: 100%; }
+
+@media (max-width: 640px) {
+  .player-bar { gap: 8px 12px; }
+  .player-spacer { display: none; }
+  .pk-kbd { display: none; }
+}

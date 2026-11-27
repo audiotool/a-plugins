@@ -1,0 +1,187 @@
+{
+  "device": "wt",
+  "name": "Nitida WT",
+  "source": "Nitida_WT_v143.fmx",
+  "size": {
+    "width": 1242,
+    "height": 642
+  },
+  "labels": {
+    "back": "← Back",
+    "next": "Next →",
+    "done": "Finish",
+    "end": "End of the tour",
+    "endText": "Open {name} in Audiotool to try it, or start the tour again.",
+    "endTextPlain": "Start the tour again to see it once more.",
+    "restart": "Start again",
+    "open": "Open in Audiotool ↗",
+    "step": "Step {i} of {n}",
+    "steps": "Tour steps"
+  },
+  "steps": [
+    {
+      "title": "Nitida WT",
+      "body": "A <strong>wavetable synthesizer</strong> for bass, leads, pads and chords, right in Audiotool.\nStart with <strong>250 factory presets</strong>. Go deeper with three oscillators, a 64-slot mod matrix and an effect rack.",
+      "view": "synth",
+      "viewLabel": "Overview",
+      "image": "wt/intro.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "The arrows step through every preset. Click the <strong>name</strong> to see a whole bank and load a sound with one click.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/1.webp",
+      "hole": {
+        "x": 9.41,
+        "y": 0.33,
+        "w": 22.61,
+        "h": 4.12
+      }
+    },
+    {
+      "title": "Six pages",
+      "body": "<strong>Synth</strong> builds the tone, <strong>Mod</strong> routes the modulation, <strong>Keys</strong> holds zones and chords. <strong>Arp</strong>, <strong>FX</strong> and <strong>Browse</strong> complete the set.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/2.webp",
+      "hole": {
+        "x": 38.78,
+        "y": 0.33,
+        "w": 53.25,
+        "h": 4.12
+      }
+    },
+    {
+      "title": "Oscillators",
+      "body": "Pick a <strong>wavetable</strong>, sweep <strong>WT Pos</strong> and bend the wave with <strong>Warp</strong>. B and C work the same; <strong>WT / SMP</strong> swaps in a built-in sample or drum kit.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/3.webp",
+      "hole": {
+        "x": 8.53,
+        "y": 4.12,
+        "w": 27.65,
+        "h": 41.2
+      }
+    },
+    {
+      "title": "Filters",
+      "body": "Two filters, <strong>F1</strong> and <strong>F2</strong>. Drag the curve for cutoff and resonance; <strong>ROUTE</strong> runs them in parallel or in series.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/7.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 45.32,
+        "w": 76.3,
+        "h": 22.08
+      }
+    },
+    {
+      "title": "LFOs",
+      "body": "<strong>Ten LFOs</strong>, free or in sync with the song. Choose <strong>Custom</strong> and draw your own shape; pick the <strong>target</strong> in the header.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/10.webp",
+      "hole": {
+        "x": 27.37,
+        "y": 67.41,
+        "w": 49.11,
+        "h": 32.3
+      }
+    },
+    {
+      "title": "Macros",
+      "body": "<strong>Eight knobs</strong> for playing a patch. In the matrix, one macro can move cutoff, warp and level at once.",
+      "view": "synth",
+      "viewLabel": "Synth",
+      "image": "wt/11.webp",
+      "hole": {
+        "x": 76.47,
+        "y": 67.41,
+        "w": 11.94,
+        "h": 32.3
+      }
+    },
+    {
+      "title": "Mod matrix",
+      "body": "Up to <strong>64 routes</strong>: a source, a destination and an amount. <strong>Aux</strong> lets a second source scale the route.",
+      "view": "mod",
+      "viewLabel": "Mod",
+      "image": "wt/14.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 51.59,
+        "w": 99.66,
+        "h": 48.12
+      }
+    },
+    {
+      "title": "Key zones",
+      "body": "Every oscillator, the sub and the noise play in their own <strong>zone</strong>. Drag the coloured bars to <strong>split</strong> or <strong>layer</strong> sounds.",
+      "view": "keys",
+      "viewLabel": "Keys",
+      "image": "wt/15.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 99.66,
+        "h": 95.59
+      }
+    },
+    {
+      "title": "Scale and chords",
+      "body": "<strong>Scale</strong> keeps every note in key. <strong>Chord</strong> plays a full chord from one key, or the <strong>diatonic chords</strong> of the song key.",
+      "view": "keys",
+      "viewLabel": "Keys",
+      "image": "wt/16.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 7.75,
+        "w": 99.66,
+        "h": 19.78
+      }
+    },
+    {
+      "title": "Arpeggiator",
+      "body": "Hold notes and the <strong>arpeggiator</strong> steps through them. Load a pattern or <strong>draw</strong> your own: a column is a step, a row a held note.",
+      "view": "arp",
+      "viewLabel": "Arp",
+      "image": "wt/19.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 99.66,
+        "h": 47.46
+      }
+    },
+    {
+      "title": "FX rack",
+      "body": "The <strong>effect chain</strong> from voice to output. Drag a unit to reorder it, the LED bypasses it; <strong>+ ADD FX</strong> adds more.",
+      "view": "fx",
+      "viewLabel": "FX",
+      "image": "wt/22.webp",
+      "hole": {
+        "x": 0.17,
+        "y": 4.12,
+        "w": 66.67,
+        "h": 95.59
+      }
+    },
+    {
+      "title": "Browse",
+      "body": "Filter the library by <strong>bank</strong> or <strong>tag</strong> and click a row to load it. The star marks a <strong>favourite</strong>.",
+      "view": "browse",
+      "viewLabel": "Browse",
+      "image": "wt/25.webp",
+      "hole": {
+        "x": 25.07,
+        "y": 4.12,
+        "w": 74.77,
+        "h": 95.59
+      }
+    }
+  ]
+}

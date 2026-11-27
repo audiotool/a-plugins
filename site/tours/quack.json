@@ -1,0 +1,126 @@
+{
+  "device": "quack",
+  "name": "DUCKquack",
+  "source": "plugins/9288d0d4-f7b8-4ed2-b012-d9b358a0435c · pluginAssets/cc61e91a-e04a-45db-97f4-fb6c87e233c2",
+  "size": {
+    "width": 1242,
+    "height": 739
+  },
+  "steps": [
+    {
+      "title": "DUCKquack",
+      "body": "A <strong>hybrid synthesizer</strong> with three oscillators, a resonator, a filter and five effects.\nPlay it with the keys below the device, your computer keyboard or a MIDI keyboard.",
+      "viewLabel": "Overview",
+      "image": "quack/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "The arrows step through <strong>102 factory sounds</strong>. Click the name to browse them by category or search.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/1.webp",
+      "hole": {
+        "x": 20.83,
+        "y": 2.13,
+        "w": 24.4,
+        "h": 8.25
+      }
+    },
+    {
+      "title": "Four views",
+      "body": "<strong>Sound</strong> builds the tone, <strong>Mod</strong> routes the modulation, <strong>FX</strong> holds the effects and <strong>Presets</strong> the library.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/2.webp",
+      "hole": {
+        "x": 0.52,
+        "y": 14,
+        "w": 5.65,
+        "h": 42.63
+      }
+    },
+    {
+      "title": "Oscillators",
+      "body": "Pick <strong>OSC A, B, C</strong> or noise, then its type: wavetable, harmonic, analog, formant or operator.\nPaint partials straight into the spectrum.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/3.webp",
+      "hole": {
+        "x": 6.62,
+        "y": 12.63,
+        "w": 61.53,
+        "h": 37.75
+      }
+    },
+    {
+      "title": "Table and position",
+      "body": "Choose one of 15 wavetable families and sweep through it with <strong>Position</strong>.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/4.webp",
+      "hole": {
+        "x": 6.62,
+        "y": 52.13,
+        "w": 20.68,
+        "h": 29.25
+      }
+    },
+    {
+      "title": "Spectral shaping",
+      "body": "Tilt, peak, odd and even balance reshape the oscillator's spectrum. Edits crossfade in, so they never click.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/5.webp",
+      "hole": {
+        "x": 28.35,
+        "y": 52.13,
+        "w": 39.81,
+        "h": 29.25
+      }
+    },
+    {
+      "title": "Pitch and unison",
+      "body": "Octave, tuning, level and pan, up to <strong>8 unison voices</strong> with detune and stereo spread, and cross-modulation from another oscillator.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/6.webp",
+      "hole": {
+        "x": 69.05,
+        "y": 12.63,
+        "w": 29.76,
+        "h": 55
+      }
+    },
+    {
+      "title": "Signal chain",
+      "body": "Resonator, filter, drive, squash, chorus, delay and reverb in signal order. A dot switches each one on, the name opens it.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/7.webp",
+      "hole": {
+        "x": 69.05,
+        "y": 68.88,
+        "w": 29.76,
+        "h": 12.63
+      }
+    },
+    {
+      "title": "Macros and modulation",
+      "body": "Four macros and every modulation source as a chip. <strong>Drag a chip onto any knob</strong> to modulate it.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/8.webp",
+      "hole": {
+        "x": 6.62,
+        "y": 83.13,
+        "w": 54.69,
+        "h": 14.75
+      }
+    },
+    {
+      "title": "Play it here",
+      "body": "Pitch bend and mod wheel strips and a two-octave keyboard of its own.",
+      "viewLabel": "DUCKquack",
+      "image": "quack/9.webp",
+      "hole": {
+        "x": 62.5,
+        "y": 83.13,
+        "w": 36.61,
+        "h": 14.75
+      }
+    }
+  ]
+}

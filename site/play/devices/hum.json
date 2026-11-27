@@ -1,0 +1,1 @@
+{"id":"hum","name":"HUM","type":"vst_effect","version":"a724dd9e-514d-42bb-9343-da1ee699fe42","dsp":"hum-a724dd9e.dsp.bin","ui":"hum-a724dd9e.ui.bin","bytes":{"dsp":8149,"ui":21570},"params":[{"id":0,"min":0,"max":5,"default":0,"step":1,"curve":"linear","stepped":true}]}

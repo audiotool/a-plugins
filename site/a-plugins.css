@@ -1,0 +1,60 @@
+/* a-plugins on top of site.css (taken over from the Nitida site). Each device page sets --brand, --accent and
+   --brand-ink on <body> to the device's colour; the start page keeps the red. */
+
+/* Menu: the logo, then every instrument and every effect, in two labelled groups. */
+.nav { align-items: baseline; }
+.nav-links { gap: 8px 22px; align-items: baseline; }
+.nav-group { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
+.nav-group + .nav-group { padding-left: 22px; border-left: 1px solid var(--line-2); }
+.nav-label { color: var(--faint); letter-spacing: 0.16em; }
+.logo b { letter-spacing: 0.08em; }
+
+@media (max-width: 860px) {
+  .nav-links { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-group { flex-wrap: nowrap; white-space: nowrap; }
+}
+
+/* The device grows or shrinks smoothly when another one takes its place. */
+.player-box { transition: height 0.25s ease, width 0.25s ease; }
+.player-loop[hidden] { display: none; }
+.player-play { min-width: 5.4em; }
+
+/* Start page */
+.home-hero h1 { max-width: 16ch; }
+.shelf { margin: 88px 0 0; }
+.shelf .section-head { justify-content: space-between; }
+.shelf .devices { margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.device-meta { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.device .mark { border-radius: 4px; }
+.more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin: 72px 0 0; padding: 28px 30px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); }
+.more h2 { margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 28px; letter-spacing: -0.02em; }
+.more p { margin: 0; color: var(--muted); max-width: 60ch; }
+.shelf-more { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.shelf-more:hover { color: var(--text); }
+
+/* Device pages */
+.about { margin: var(--space) 0 0; max-width: 760px; }
+.about p { margin: 0 0 14px; color: var(--muted); font-size: 18px; line-height: 1.55; }
+.free a { color: var(--accent); }
+
+@media (max-width: 1000px) {
+  .shelf .devices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .shelf .devices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .shelf .devices { grid-template-columns: 1fr; }
+}
+
+/* The tab coming back from Audiotool's sign-in: only a note until the device page moves it on to Studio. */
+.returning body > * {
+  display: none;
+}
+.returning body::before {
+  content: "Opening Audiotool …";
+  display: grid;
+  place-items: center;
+  height: 100vh;
+}

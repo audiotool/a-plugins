@@ -1,0 +1,17 @@
+{
+  "name": "a-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Curated NXS plugins for Audiotool: try every instrument and effect in the browser, open it in Audiotool from its template.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "samples": "node scripts/samples.mjs",
+    "templates": "node scripts/templates.mjs",
+    "serve": "python3 -m http.server 8095 --bind 127.0.0.1 --directory site"
+  },
+  "devDependencies": {
+    "@audiotool/nexus": "0.0.20",
+    "esbuild": "^0.25.12"
+  }
+}

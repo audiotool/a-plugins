@@ -1,0 +1,66 @@
+{
+  "device": "xystereo",
+  "name": "XY Stereo",
+  "source": "plugins/9c8d2c26-9354-404f-916e-a2c3a05efa85 · pluginAssets/4c95ef81-a7eb-4a2b-aaf4-449a1344d0d3",
+  "size": {
+    "width": 1084,
+    "height": 1084
+  },
+  "steps": [
+    {
+      "title": "XY Stereo",
+      "body": "A <strong>stereo tool with an XY oscilloscope</strong>.\nPick a loop in the bar below and press Play, then change the width.",
+      "viewLabel": "Overview",
+      "image": "xystereo/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Left and right",
+      "body": "Input gain and delay of each channel. A few milliseconds of delay make a sound wider.",
+      "viewLabel": "XY Stereo",
+      "image": "xystereo/1.webp",
+      "hole": {
+        "x": 5.54,
+        "y": 37.82,
+        "w": 88.93,
+        "h": 24.35
+      }
+    },
+    {
+      "title": "Width",
+      "body": "0 % is mono, 100 % unchanged, 200 % twice as wide. Watch the trail turn from a line into a cloud.",
+      "viewLabel": "XY Stereo",
+      "image": "xystereo/2.webp",
+      "hole": {
+        "x": 40.22,
+        "y": 67.34,
+        "w": 19.56,
+        "h": 19.37
+      }
+    },
+    {
+      "title": "Pan",
+      "body": "Where the sound sits between left and right.",
+      "viewLabel": "XY Stereo",
+      "image": "xystereo/3.webp",
+      "hole": {
+        "x": 40.22,
+        "y": 86.35,
+        "w": 19.56,
+        "h": 8.86
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Output level.",
+      "viewLabel": "XY Stereo",
+      "image": "xystereo/4.webp",
+      "hole": {
+        "x": 40.77,
+        "y": 6.64,
+        "w": 18.45,
+        "h": 17.16
+      }
+    }
+  ]
+}

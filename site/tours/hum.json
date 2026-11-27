@@ -1,0 +1,66 @@
+{
+  "device": "hum",
+  "name": "HUM",
+  "source": "plugins/e9f29a88-5af0-4f56-a3b6-b55ca335ef91 · pluginAssets/a724dd9e-514d-42bb-9343-da1ee699fe42",
+  "size": {
+    "width": 1242,
+    "height": 743
+  },
+  "steps": [
+    {
+      "title": "HUM",
+      "body": "A <strong>pet that lives on your mix</strong>.\nPick a loop in the bar below and press Play: the egg starts to listen.",
+      "viewLabel": "Overview",
+      "image": "hum/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The screen",
+      "body": "Your pet and how it feels about the music right now.",
+      "viewLabel": "HUM",
+      "image": "hum/1.webp",
+      "hole": {
+        "x": 7.12,
+        "y": 12.38,
+        "w": 59.83,
+        "h": 75.24
+      }
+    },
+    {
+      "title": "Status",
+      "body": "Sound, health, mood, age and alerts at the top.",
+      "viewLabel": "HUM",
+      "image": "hum/2.webp",
+      "hole": {
+        "x": 9.4,
+        "y": 15.71,
+        "w": 55.56,
+        "h": 7.14
+      }
+    },
+    {
+      "title": "Actions",
+      "body": "Feed it, pet it, open its checkup, and more along the bottom.",
+      "viewLabel": "HUM",
+      "image": "hum/3.webp",
+      "hole": {
+        "x": 9.4,
+        "y": 72.86,
+        "w": 55.56,
+        "h": 7.14
+      }
+    },
+    {
+      "title": "Buttons",
+      "body": "<strong>A</strong> and <strong>B</strong> choose and confirm, the top button opens the checkup.",
+      "viewLabel": "HUM",
+      "image": "hum/4.webp",
+      "hole": {
+        "x": 73.79,
+        "y": 51.9,
+        "w": 19.94,
+        "h": 34.52
+      }
+    }
+  ]
+}
