@@ -35,7 +35,7 @@ const RPC = "https://rpc.audiotool.com";
 const TOUR_WIDTH = 1242;
 const TOUR_QUALITY = 0.8;
 /** Squarish interfaces would grow taller than a screen at the content's width. */
-const MAX_PLAYER_HEIGHT = 700;
+const MAX_PLAYER_HEIGHT = 640;
 /** Audiotool Studio grants a device at most this width (as player/main.js). */
 const STUDIO_MAX_WIDTH = 1600;
 
@@ -313,32 +313,11 @@ const PLAYER_STRINGS = {
   fullscreen_exit: "Exit full screen",
 };
 
-/** Audiotool's "a" (tribe: src/lib/assets/svg/icons.svg, logo-a) and the a-plugins mark, the "a" with a plug cut out. */
-const LOGO_A = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24m-8.84-17.683a5.685 5.685 0 0 0-5.685 5.685 5.68 5.68 0 0 0 5.685 5.681 5.682 5.682 0 0 0 5.684-5.681 5.685 5.685 0 0 0-5.684-5.685Z";
+/** The a-plugins mark: Audiotool's "a" (tribe: src/lib/assets/svg/icons.svg, logo-a) with a plug cut out. */
 const LOGO_PLUG = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z";
 const svgMark = (cls, d) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
 
-/** Audiotool's main menu (tribe: global-nav-items.ts), with a-plugins as the page it shows. */
-function atNav(up) {
-  const AT = "https://www.audiotool.com";
-  const items = [["Music", "/music"], ["Browse", "/music/browse"], ["Charts", "/music/charts"], ["a-radio", "/music/radio"], ["a-plugins", null], ["Artists", "/artists"], ["Blog", "/blog"]];
-  const links = items
-    .map(([label, path]) => (path ? `<a href="${AT}${path}">${label}</a>` : `<a href="${up || "./"}" data-spa aria-current="page">${label}</a>`))
-    .join("\n      ");
-  return `<header class="at-nav">
-    <a class="at-home" href="${AT}/" aria-label="Audiotool">
-      ${svgMark("at-logo", LOGO_A)}
-      <span class="at-divider" aria-hidden="true"></span>
-      <span class="at-tagline">Multiplayer<br />music platform</span>
-    </a>
-    <nav class="at-nav-items" aria-label="Audiotool">
-      ${links}
-    </nav>
-    <a class="at-btn" href="${AT}/projects">Studio</a>
-  </header>`;
-}
-
-/** The a-plugins bar (as a-radio's): the mark, then the instruments and the effects as two dropdowns. Their links switch the device in place. */
+/** The header: the mark, the instruments and the effects as two dropdowns (their links switch the device in place), the claim. */
 function nav(current, up) {
   const menu = (label, ids) => `<details class="nav-menu">
         <summary>${label}</summary>
@@ -353,7 +332,7 @@ ${ids
       ${menu("Instruments", INSTRUMENTS)}
       ${menu("Effects", EFFECTS)}
     </nav>
-    <p class="nav-count">${INSTRUMENTS.length} instruments · ${EFFECTS.length} effects</p>`;
+    <p class="nav-claim">${esc(CLAIM)}</p>`;
 }
 
 /** Audiotool's cookie banner (tribe: src/lib/analytics/init-cookie-banner.ts). Without `manual` it loads Google Tag
@@ -398,7 +377,7 @@ function footer(up) {
   </footer>`;
 }
 
-const HOME_TITLE = "Try them here. Open them in Audiotool.";
+const CLAIM = "Try here. Open in Audiotool.";
 const HOME_LEDE = "Curated instruments and effects for Audiotool. Play here, open it in Audiotool, take your sound into the session.";
 
 /** The device after this one (instruments, then effects, then round again), as the card beside the title. */
@@ -409,6 +388,15 @@ function nextCard(id, up) {
           <span class="next-label">Next plugin →</span>
           <span class="stage-device-main"><img src="${up}media/covers/${n}.webp" alt="" width="56" height="56" loading="lazy" /><span><b>${esc(d.name)}</b><span>${esc(d.kind)}</span></span></span>
         </a>`;
+}
+
+/** Quiet arrows at the window's edges to the device before and after this one (a-plugins.css shows them only where
+ * they fit beside the page). */
+function sideArrows(id, up) {
+  const at = (step) => ids[(ids.indexOf(id) + step + ids.length) % ids.length];
+  const arrow = (cls, n, label) => `<a class="side-arrow ${cls}" href="${up}${n}/" data-spa aria-label="${label}: ${esc(DEVICES[n].name)}" title="${esc(DEVICES[n].name)}"></a>`;
+  return `${arrow("side-prev", at(-1), "Previous plugin")}
+      ${arrow("side-next", at(1), "Next plugin")}`;
 }
 
 /** A device page; `home` makes the start page: the first instrument with the site's headline above it. */
@@ -443,27 +431,22 @@ function devicePage(id, info, home = false) {
   const ld = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: d.name, applicationCategory: "MultimediaApplication", operatingSystem: "Web browser (Audiotool)", description: d.lede, url, image: `${ORIGIN}/${info.cover}`, author: { "@type": "Person", name: d.author, url: userUrl(d) }, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, inLanguage: "en" };
   // Audiotool's sign-in returns to the start page with ?code; the page that opened the tab reads it and moves the tab on.
   const returning = home ? `\n  <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>` : "";
-  const pageHead = home
-    ? `<section id="page-head" class="home-head">
-        <p class="home-title">${esc(HOME_TITLE)}</p>
-        <p class="lede">${esc(HOME_LEDE)}</p>
-      </section>`
-    : `<div id="page-head" hidden></div>`;
+  const pageHead = `<div id="page-head" hidden></div>`;
   const open = `<a class="btn" href="${openUrl(id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>`;
   return `${head({ title, description, url, image: `${ORIGIN}/${info.cover}`, ld, up, extra: `\n  <link rel="stylesheet" href="${up}play/player.css?v=${versions.player}" />${returning}` })}
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  ${atNav(up)}
+  <header class="nav">
+    ${nav(id, up)}
+  </header>
   <main id="main">
     <div class="wrap">
-      <header class="nav">
-        ${nav(id, up)}
-      </header>
       ${pageHead}
       <section ${playerAttrs}>
         <noscript><p class="player-note">${esc(PLAYER_STRINGS.error_browser)}</p></noscript>
       </section>
       <div id="device-content">
+      ${sideArrows(id, up)}
       <section class="device-intro">
         <div class="device-intro-text">
           <p class="eyebrow">${esc(d.kind)} · by ${esc(d.author)}</p>

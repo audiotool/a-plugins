@@ -58,38 +58,14 @@
 }
 
 body { font-size: 16px; }
-.wrap { max-width: 1240px; padding: 0 24px; }
+.wrap { max-width: 1080px; padding: 0 24px; }
 
-/* Audiotool's main menu (tribe: navigation/global-nav.svelte). */
-.at-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 48px; height: 54px; padding: 0 24px; background: var(--color-gray-20); }
-.at-nav a { text-decoration: none; }
-.at-home { --home-print: var(--color-gray-110); display: flex; align-items: center; gap: 18px; color: var(--home-print); }
-.at-home:hover,
-.at-home:focus-visible { --home-print: var(--color-brand-150); }
-.at-logo { width: 22px; height: 22px; }
-.at-divider { width: 1px; height: 30px; background: var(--color-gray-90); }
-.at-tagline { padding-top: 2px; font-family: "ES Build", "Lexend Deca", system-ui, sans-serif; font-size: 12px; font-weight: 800; line-height: 1; letter-spacing: 0.015rem; text-transform: uppercase; user-select: none; }
-.at-nav-items { display: flex; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.at-nav-items a { flex: none; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 4px; font-size: 13px; font-weight: 500; color: var(--color-gray-120); transition: color 50ms; }
-.at-nav-items a:hover { color: var(--color-gray-150); }
-.at-nav-items a[aria-current="page"] { color: var(--base-print-key); }
-.at-btn { flex: none; display: inline-flex; align-items: center; height: 30px; margin-left: auto; padding: 0 14px; border-radius: 999px; background: var(--color-brand-130); color: var(--color-gray-30); font-size: 13px; font-weight: 500; }
-.at-btn:hover { background: var(--color-brand-140); }
-@media (max-width: 1200px) {
-  .at-nav { gap: 18px; }
-  .at-divider, .at-tagline { display: none; }
-}
-@media (max-width: 640px) {
-  .at-nav { padding: 0 12px; gap: 8px; }
-  .at-nav-items a { padding: 0 8px; }
-}
-
-/* The a-plugins bar (as a-radio's topbar): the mark, the two dropdowns, the count. */
-.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; max-width: none; margin: 0; padding: 22px 0 0; }
+/* The header (as Audiotool's main menu, tribe: navigation/global-nav.svelte): the mark, the two dropdowns, the claim. */
+.nav { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 24px; max-width: none; min-height: 54px; margin: 0; padding: 8px 24px; background: var(--color-gray-20); }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--color-gray-150); text-decoration: none; }
 .brand-mark { width: 26px; height: 26px; }
 .brand-word { width: auto; height: 20px; }
-.nav-count { margin: 0 0 0 auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.nav-claim { margin: 0; color: var(--color-gray-120); font-size: 14px; font-weight: 500; }
 .nav-menus { display: flex; gap: 6px; }
 .nav-menu { position: relative; }
 .nav-menu summary { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 6px; background: var(--color-gray-60); font-size: 13px; font-weight: 500; color: var(--color-gray-120); cursor: pointer; list-style: none; user-select: none; }
@@ -108,7 +84,7 @@ body { font-size: 16px; }
 .nav-menu-list b { display: block; font-weight: 500; font-size: 14px; line-height: 1.2; }
 .nav-menu-list span span { display: block; color: var(--muted); font-size: 12px; line-height: 1.25; }
 @media (max-width: 560px) {
-  .nav-count { display: none; }
+  .nav-claim { flex-basis: 100%; }
   .nav-menu-list { grid-template-columns: 1fr; }
   .nav-menus .nav-menu:last-child .nav-menu-list { left: auto; right: 0; }
 }
@@ -141,11 +117,6 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 .player-loop-choice:hover,
 .player-loop-choice:focus-visible { background: var(--color-gray-80); color: var(--color-gray-150); }
 .player-loop-choice[aria-pressed="true"] { background: var(--color-gray-80); color: var(--color-gray-150); box-shadow: inset 0 0 0 1px var(--accent); }
-
-/* Start page: the headline above the first instrument. */
-.home-head { padding: 28px 0 0; }
-.home-title { margin: 0; font-weight: 400; font-size: clamp(32px, 4.4vw, 56px); letter-spacing: -0.02em; line-height: 1.05; }
-.home-head .lede { margin-top: 10px; max-width: 60ch; }
 
 /* Every page ends with the way to more plugins. */
 .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 72px 0 0; padding: 18px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
@@ -210,4 +181,17 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
   display: grid;
   place-items: center;
   height: 100vh;
+}
+
+/* Quiet arrows to the previous and next device at the window's edges, only where they fit beside the page. */
+.side-arrow { display: none; position: fixed; top: 50%; z-index: 20; width: 48px; height: 96px; margin-top: -48px; border-radius: 8px; color: var(--color-gray-100); text-decoration: none; transition: color 0.15s, background-color 0.15s; }
+.side-arrow::before { content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+.side-prev { left: 16px; }
+.side-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+.side-next { right: 16px; }
+.side-next::before { transform: translate(-70%, -50%) rotate(45deg); }
+.side-arrow:hover,
+.side-arrow:focus-visible { color: var(--color-gray-150); background: var(--color-gray-50); }
+@media (min-width: 1232px) {
+  .side-arrow { display: block; }
 }

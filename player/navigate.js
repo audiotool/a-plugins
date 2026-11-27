@@ -38,7 +38,7 @@ export function installNavigation(player) {
       const b = doc.head.querySelector(sel);
       if (a && b) for (const attr of ["content", "href"]) if (b.hasAttribute(attr)) a.setAttribute(attr, b.getAttribute(attr));
     }
-    for (const sel of ["header.at-nav", "header.nav", "footer"]) {
+    for (const sel of ["header.nav", "footer"]) {
       const a = document.querySelector(sel);
       const b = doc.querySelector(sel);
       if (a && b) a.replaceWith(document.importNode(b, true));

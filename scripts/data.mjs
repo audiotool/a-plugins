@@ -109,7 +109,7 @@ export const DEVICES = {
     navLabel: "Quack",
     author: "dquerg",
     kind: "Hybrid synth",
-    keys: "off",
+    keys: "on",
     accent: "#ff5a1f",
     start: { click: [[584, 50]] },
     lede: "A hybrid synthesizer: wavetables, drawn harmonics or analog waves that can talk as a vowel or ring as FM, a resonator, and effects on the way out.",

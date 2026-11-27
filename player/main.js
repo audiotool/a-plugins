@@ -134,7 +134,7 @@ function createPlayer(root) {
 
   // --- on-screen keys on or off (remembered per device) -------------------------------------------------------------
   let keysOn = true;
-  const keyModeKey = () => `aplugins.keys.${cfg.device}`;
+  const keyModeKey = () => `aplugins.keyboard.${cfg.device}`;
   function setKeysOn(on, remember) {
     keysOn = on;
     keysEl.hidden = !on;

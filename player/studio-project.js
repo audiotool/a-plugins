@@ -24,8 +24,35 @@ function stateBytes(state) {
   return new TextEncoder().encode(typeof state === "string" ? state : JSON.stringify(state));
 }
 
-/** Swaps the WT device of a project made from the WT template for the plugin; returns the new device's entity id. */
-export async function placeDevice(client, project, plugin, { name, values, state }) {
+/** Left of the effect: room for the audio device that plays the loops into it. */
+const LOOP_PLAYER_OFFSET = 400;
+
+/**
+ * The loops one after the other on one audio track (at 120 BPM), its audio device cabled into the effect instead of
+ * into a mixer channel of its own. `loops` are Audiotool samples: `{ name: "samples/…", durationSeconds }`.
+ */
+function feedLoops(t, effect, loops) {
+  let track = null;
+  let position = 0;
+  for (const loop of loops) {
+    const region = t.insertSample(loop, { sample: { bpm: 120 }, region: { positionTicks: position }, ...(track ? { attachTo: track } : {}) });
+    track ??= t.entities.getEntity(region.fields.track.value.entityId);
+    position += region.fields.region.fields.durationTicks.value;
+  }
+  const player = t.entities.getEntity(track.fields.player.value.entityId);
+  const cable = t.entities.ofTypes("desktopAudioCable").get().find((c) => c.fields.fromSocket.value.entityId === player.id);
+  if (cable) t.removeWithDependencies(t.entities.getEntity(cable.fields.toSocket.value.entityId));
+  t.update(player.fields.positionX, effect.fields.positionX.value - LOOP_PLAYER_OFFSET);
+  t.update(player.fields.positionY, effect.fields.positionY.value);
+  t.update(player.fields.displayName, "Loops");
+  t.create("desktopAudioCable", { fromSocket: player.fields.audioOutput.location, toSocket: effect.fields.audioInput.location });
+}
+
+/**
+ * Swaps the WT device of a project made from the WT template for the plugin; returns the new device's entity id.
+ * An effect gets `loops` (see feedLoops) to work on.
+ */
+export async function placeDevice(client, project, plugin, { name, values, state, loops }) {
   const doc = await client.open(project);
   await doc.start();
   const instrument = plugin.type !== "effect";
@@ -54,6 +81,7 @@ export async function placeDevice(client, project, plugin, { name, values, state
       if (instrument) t.create("noteTrack", { player: device.location, orderAmongTracks: order, ...(groove?.entityId ? { groove: t.entities.getEntity(groove.entityId).location } : {}) });
       t.create("desktopAudioCable", { fromSocket: device.fields.audioOutput.location, toSocket: channel.fields.audioInput.location });
       t.update(channel.fields.displayParameters.fields.displayName, name);
+      if (!instrument && loops?.length) feedLoops(t, device, loops);
       deviceId = device.id;
     });
   } finally {
@@ -113,10 +141,10 @@ export async function recentProjects(client, pageSize = 30) {
 export const projectUrl = (project) => `https://www.audiotool.com/studio?project=${project.split("/")[1]}`;
 
 /** A new project of the signed-in user with the plugin in it; returns the project's name (`projects/{uuid}`). */
-export async function createDeviceProject(client, plugin, { name, values, state, displayName = name }) {
+export async function createDeviceProject(client, plugin, { name, values, state, loops, displayName = name }) {
   const created = await client.projects.createProject({ project: { displayName, projectTemplateName: WT_TEMPLATE, copyAllowed: true } });
   if (created instanceof Error) throw created;
   const project = created.project.name;
-  await placeDevice(client, project, plugin, { name, values, state });
+  await placeDevice(client, project, plugin, { name, values, state, loops });
   return project;
 }
