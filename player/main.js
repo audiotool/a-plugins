@@ -1,7 +1,7 @@
 // The playable device at the top of a device page (site/<id>/index.html, written by scripts/build.mjs): the real
 // device with its own interface as wide as the page's content, on-screen keys below it (on or off) and a control bar,
 // played from them, the computer keyboard or a MIDI keyboard. Effects play a loop through them (three per effect,
-// chosen in the bar). The interface loads at once; the sound (AudioWorklet and the device's wasm) only on the first
+// chosen above the device). The interface loads at once; the sound (AudioWorklet and the device's wasm) only on the first
 // press inside the player, the first key or Play (autoplay rules, download size).
 //
 // The player is built once per page load and only swaps the device: a link to another device page (navigate.js)
@@ -79,9 +79,10 @@ function readConfig(ds) {
 
 function createPlayer(root) {
   const S = JSON.parse(root.dataset.strings);
-  const base = root.dataset.base;
+  // Absolute, so they still hold after navigate.js moved to a page at another depth (the start page is one too).
+  const base = new URL(root.dataset.base, location.href).href;
   const build = root.dataset.build || "";
-  const loopBase = root.dataset.loopBase || "";
+  const loopBase = new URL(root.dataset.loopBase || "", location.href).href;
   const router = new NoteRouter();
 
   // --- markup ---------------------------------------------------------------------------------------------------
@@ -99,14 +100,15 @@ function createPlayer(root) {
   const tempo = el("input", { type: "number", min: "40", max: "240", step: "1", value: "120", class: "player-num", "aria-label": S.tempo });
   const panic = el("button", { type: "button", class: "player-btn", text: S.panic });
   const midiBox = el("div", { class: "player-ctl player-midi" });
-  const loopSelect = el("select", { class: "player-select", "aria-label": S.loop });
-  const loopPlay = el("button", { type: "button", class: "player-btn player-play", "aria-pressed": "false", text: S.play });
-  const loopCtl = el("div", { class: "player-ctl player-loop" }, el("span", { class: "player-label", text: S.loop }), loopSelect, loopPlay);
+  // Effects: the loops above the device, a big Play and one button per loop (a click on a loop plays it).
+  const loopPlay = el("button", { type: "button", class: "player-loop-play player-play", "aria-pressed": "false", text: S.play });
+  const loopChoices = el("div", { class: "player-loop-choices", role: "group", "aria-label": S.loop });
+  const loopCtl = el("div", { class: "player-loops" }, loopPlay, el("span", { class: "player-label", text: S.loop }), loopChoices);
+  let loopId = null;
   const keysToggle = el("button", { type: "button", class: "player-btn player-keys-toggle", "aria-pressed": "false", text: S.keys_mode });
   const bar = el(
     "div",
     { class: "player-bar" },
-    loopCtl,
     el("div", { class: "player-ctl" }, el("span", { class: "player-label", text: S.octave }), down, octave, up),
     el("label", { class: "player-ctl" }, el("span", { class: "player-label", text: S.tempo }), tempo, el("span", { class: "player-label", text: "BPM" })),
     keysToggle,
@@ -116,7 +118,7 @@ function createPlayer(root) {
     fsButton,
   );
   const keysEl = el("div", { class: "player-keys", role: "group", "aria-label": S.keys_label });
-  root.replaceChildren(stage, keysEl, bar);
+  root.replaceChildren(loopCtl, stage, keysEl, bar);
 
   const keyboard = new Keyboard(keysEl, router, (s) => {
     octave.textContent = s.octave;
@@ -310,10 +312,10 @@ function createPlayer(root) {
     loop.playing = true;
     showPlaying();
     await startAudio();
-    const id = loopSelect.value;
+    const id = loopId;
     try {
       const buffer = await loopBuffer(id);
-      if (!loop.playing || loopSelect.value !== id || !cfg.loops) return;
+      if (!loop.playing || loopId !== id || !cfg.loops) return;
       stopSource();
       const src = ctx.createBufferSource();
       src.buffer = buffer;
@@ -334,7 +336,16 @@ function createPlayer(root) {
   }
 
   loopPlay.addEventListener("click", () => (loop.playing ? stopLoop() : playLoop()));
-  loopSelect.addEventListener("change", () => loop.playing && playLoop());
+  function chooseLoop(id) {
+    loopId = id;
+    for (const b of loopChoices.children) b.setAttribute("aria-pressed", String(b.dataset.loop === id));
+  }
+  loopChoices.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-loop]");
+    if (!b) return;
+    chooseLoop(b.dataset.loop);
+    playLoop();
+  });
 
   // --- devices -----------------------------------------------------------------------------------------------------
   const manifests = new Map();
@@ -365,10 +376,11 @@ function createPlayer(root) {
     // Effects: the loop choice of this effect; a running loop goes on if this effect offers it too.
     loopCtl.hidden = !cfg.loops;
     if (cfg.loops) {
-      const current = loopSelect.value;
-      loopSelect.replaceChildren(...cfg.loops.map((id) => el("option", { value: id, text: S.loops[id] ?? id })));
-      if (cfg.loops.includes(current)) loopSelect.value = current;
-      else if (loop.playing) playLoop();
+      const current = loopId;
+      loopChoices.replaceChildren(...cfg.loops.map((id) => el("button", { type: "button", class: "player-loop-choice", "data-loop": id, "aria-pressed": "false", text: S.loops[id] ?? id })));
+      const keep = cfg.loops.includes(current);
+      chooseLoop(keep ? current : cfg.loops[0]);
+      if (!keep && loop.playing) playLoop();
     } else if (loop.playing) stopLoop();
 
     const storedKeys = readLocal(keyModeKey());

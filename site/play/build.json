@@ -1,7 +1,16 @@
 {
   "note": "Written by scripts/build.mjs; do not edit.",
-  "player": "6023ba16",
+  "player": "7c45e515",
   "devices": {
+    "quack": {
+      "plugin": "9288d0d4-f7b8-4ed2-b012-d9b358a0435c",
+      "asset": "cc61e91a-e04a-45db-97f4-fb6c87e233c2",
+      "template": null,
+      "size": [
+        1344,
+        800
+      ]
+    },
     "wt": {
       "plugin": "1b295528-d472-400d-af02-7e5c01f34f49",
       "asset": "2c02d7b3-4e0d-4d5e-8027-0767e535d0dc",
@@ -20,13 +29,13 @@
         880
       ]
     },
-    "quack": {
-      "plugin": "9288d0d4-f7b8-4ed2-b012-d9b358a0435c",
-      "asset": "cc61e91a-e04a-45db-97f4-fb6c87e233c2",
+    "model-d": {
+      "plugin": "50cd1780-4e32-4832-a4ec-2885b210f8ae",
+      "asset": "f51e3a53-1415-4697-9561-5f813bb6c769",
       "template": null,
       "size": [
-        1344,
-        800
+        1600,
+        660
       ]
     },
     "brachinski": {
@@ -117,15 +126,6 @@
       "size": [
         1200,
         495
-      ]
-    },
-    "model-d": {
-      "plugin": "50cd1780-4e32-4832-a4ec-2885b210f8ae",
-      "asset": "f51e3a53-1415-4697-9561-5f813bb6c769",
-      "template": null,
-      "size": [
-        1600,
-        660
       ]
     },
     "caticom": {

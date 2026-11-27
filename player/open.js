@@ -1,7 +1,9 @@
 // The "Open in Audiotool" buttons of a device page (a[data-cta]) take the device as it sounds now: the click opens a
 // tab at once (popup blockers allow only that), loads play/studio.js, which signs in if needed and creates the project,
-// and the tab ends in Studio. Where Audiotool's sign-in can't return to this site (an address not registered for the
-// app, see data-login-origins), the buttons stay plain links to the device's template or plugin page.
+// and the tab ends in Studio. "Add to project" (button[data-add]) opens studio.js's dialog with the visitor's projects.
+// Where Audiotool's sign-in can't return to this site (an address not registered for the app, see
+// data-login-origins), "Open in Audiotool" stays a plain link to the device's template or plugin page and "Add to
+// project" stays hidden (it shows with the class can-login on <html>).
 
 /** Origins (scheme and host, any port) that Audiotool's sign-in may return to. */
 function loginAvailable(root) {
@@ -36,6 +38,20 @@ function loadStudio(src) {
 /** `player.snapshot()` gives the shown device's plugin, name, normalized values and custom state. */
 export function installOpen(player) {
   const { root } = player;
+  const studioSrc = () => `${new URL(root.dataset.base, location.href).href}studio.js?v=${root.dataset.build || ""}`;
+  const redirectUri = () => new URL("../", new URL(root.dataset.base, location.href)).href;
+  if (loginAvailable(root)) document.documentElement.classList.add("can-login");
+
+  document.addEventListener("click", (e) => {
+    const add = e.target.closest?.("button[data-add]");
+    if (!add || !loginAvailable(root)) return;
+    const device = player.snapshot();
+    if (!device) return;
+    loadStudio(studioSrc())
+      .then((s) => s.addToProject({ ...device, redirectUri: redirectUri() }))
+      .catch((err) => console.warn(err));
+  });
+
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.("a[data-cta]");
     if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -46,10 +62,8 @@ export function installOpen(player) {
     if (!tab) return;
     e.preventDefault();
     waitingPage(tab);
-    const base = new URL(root.dataset.base, location.href);
-    const redirectUri = new URL("../", base).href;
-    loadStudio(`${base.href}studio.js?v=${root.dataset.build || ""}`)
-      .then((s) => s.open({ ...device, tab, redirectUri, fallback: a.href }))
+    loadStudio(studioSrc())
+      .then((s) => s.open({ ...device, tab, redirectUri: redirectUri(), fallback: a.href }))
       .catch((err) => {
         console.warn(err);
         tab.location.href = a.href;

@@ -1,5 +1,6 @@
-// The site (data: scripts/data.mjs): a start page with every curated instrument and effect, and one page per device
-// that plays the real plugin at the top, then its text, a guided tour and the specifications.
+// The site (data: scripts/data.mjs): one page per device that plays the real plugin at the top, then its text, a
+// guided tour and the specifications, with the next device beside the title; the start page is the first instrument's
+// page under the site's headline. The menu lists every device in two dropdowns.
 //
 //   node scripts/build.mjs
 //
@@ -291,8 +292,8 @@ async function shootTour(page, id, d, size) {
 const PLAYER_STRINGS = {
   octave: "Octave",
   tempo: "Tempo",
-  loop: "Loop",
-  play: "Play",
+  loop: "Loops",
+  play: "Play loop",
   stop: "Stop",
   loops: LOOPS,
   midi_label: "MIDI input",
@@ -312,29 +313,55 @@ const PLAYER_STRINGS = {
   fullscreen_exit: "Exit full screen",
 };
 
-const RED = { accent: "#d7191f", accentText: "#ff5a52", accentInk: "#ffffff" };
+/** Audiotool's "a" (tribe: src/lib/assets/svg/icons.svg, logo-a) and the a-plugins mark, the "a" with a plug cut out. */
+const LOGO_A = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24m-8.84-17.683a5.685 5.685 0 0 0-5.685 5.685 5.68 5.68 0 0 0 5.685 5.681 5.682 5.682 0 0 0 5.684-5.681 5.685 5.685 0 0 0-5.684-5.685Z";
+const LOGO_PLUG = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z";
+const svgMark = (cls, d) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
 
-/** Brand colours of a page: the device's colour for buttons, a readable tint of it for small text. */
-function theme(d) {
-  return `--brand:${d.accent};--accent:${d.accentText ?? d.accent};--brand-ink:${d.accentInk ?? "#1a0b04"}`;
+/** Audiotool's main menu (tribe: global-nav-items.ts), with a-plugins as the page it shows. */
+function atNav(up) {
+  const AT = "https://www.audiotool.com";
+  const items = [["Music", "/music"], ["Browse", "/music/browse"], ["Charts", "/music/charts"], ["a-radio", "/music/radio"], ["a-plugins", null], ["Artists", "/artists"], ["Blog", "/blog"]];
+  const links = items
+    .map(([label, path]) => (path ? `<a href="${AT}${path}">${label}</a>` : `<a href="${up || "./"}" data-spa aria-current="page">${label}</a>`))
+    .join("\n      ");
+  return `<header class="at-nav">
+    <a class="at-home" href="${AT}/" aria-label="Audiotool">
+      ${svgMark("at-logo", LOGO_A)}
+      <span class="at-divider" aria-hidden="true"></span>
+      <span class="at-tagline">Multiplayer<br />music platform</span>
+    </a>
+    <nav class="at-nav-items" aria-label="Audiotool">
+      ${links}
+    </nav>
+    <a class="at-btn" href="${AT}/projects">Studio</a>
+  </header>`;
 }
 
-/** The menu: every device, instruments then effects. On device pages the links switch the device in place. */
-function nav(current, depth) {
-  const up = depth ? "../" : "";
-  const group = (label, ids) =>
-    `<span class="nav-group" role="group" aria-label="${label}"><span class="nav-label">${label}</span>${ids
-      .map((k) => `<a href="${up}${k}/"${depth ? " data-spa" : ""}${k === current ? ' aria-current="page"' : ""}>${esc(DEVICES[k].navLabel)}</a>`)
-      .join("")}</span>`;
-  return `<a class="logo" href="${up || "./"}" aria-label="a-plugins: all plugins"><b>A-PLUGINS</b></a>
-    <nav class="nav-links" aria-label="Plugins">
-      ${group("Instruments", INSTRUMENTS)}
-      ${group("Effects", EFFECTS)}
-    </nav>`;
+/** The a-plugins bar (as a-radio's): the mark, then the instruments and the effects as two dropdowns. Their links switch the device in place. */
+function nav(current, up) {
+  const menu = (label, ids) => `<details class="nav-menu">
+        <summary>${label}</summary>
+        <div class="nav-menu-list">
+${ids
+  .map((k) => `          <a href="${up}${k}/" data-spa${k === current ? ' aria-current="page"' : ""}><img src="${up}media/covers/${k}.webp" alt="" width="28" height="28" loading="lazy" /><span><b>${esc(DEVICES[k].navLabel)}</b><span>${esc(DEVICES[k].kind)}</span></span></a>`)
+  .join("\n")}
+        </div>
+      </details>`;
+  return `<a class="brand" href="${up || "./"}" data-spa aria-label="a-plugins: start">${svgMark("brand-mark", LOGO_PLUG)}<img class="brand-word" src="${up}media/a-plugins-wordmark.png" alt="" width="89" height="20" /></a>
+    <nav class="nav-menus" aria-label="Plugins">
+      ${menu("Instruments", INSTRUMENTS)}
+      ${menu("Effects", EFFECTS)}
+    </nav>
+    <p class="nav-count">${INSTRUMENTS.length} instruments · ${EFFECTS.length} effects</p>`;
 }
 
-function head({ title, description, url, image, extra = "", ld, depth }) {
-  const up = depth ? "../" : "";
+/** Audiotool's cookie banner (tribe: src/lib/analytics/init-cookie-banner.ts). Without `manual` it loads Google Tag
+ * Manager itself and sends a custom_page_view for the page and for every history.pushState, so switching devices in
+ * place counts too. Only on https, so local builds stay out of the numbers. */
+const ANALYTICS = `<script type="module">if (location.protocol === "https:") import("https://cdn.audiotool.com/website-assets/cookie-banner/latest/cookie-banner.js").then((m) => m.banner()).catch(() => {});</script>`;
+
+function head({ title, description, url, image, extra = "", ld, up }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -350,87 +377,114 @@ function head({ title, description, url, image, extra = "", ld, depth }) {
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${esc(image)}" />
   <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="theme-color" content="#121116" />
   <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="${up}site.css?v=${versions.css}" />
   <link rel="stylesheet" href="${up}a-plugins.css?v=${versions.own}" />
-  <script type="application/ld+json">${JSON.stringify(ld)}</script>${extra}
+  <script type="application/ld+json">${JSON.stringify(ld)}</script>
+  ${ANALYTICS}${extra}
 </head>`;
 }
 
-function footer(depth) {
-  const up = depth ? "../" : "";
-  return `<footer>
-    <div class="wrap">
-      <span>a-plugins: curated NXS plugins for Audiotool, made by the Audiotool community</span>
-      <span class="footer-links">
-        <a href="${up || "./"}">All plugins</a>
-        <a href="${MORE_PLUGINS_URL}" target="_blank" rel="noopener">More plugins in Audiotool</a>
-        <a href="https://www.audiotool.com/contact">Imprint</a>
-        <a href="https://www.audiotool.com/privacy">Privacy</a>
-      </span>
-    </div>
+/** Audiotool's footer (tribe: global-footer.svelte). */
+function footer(up) {
+  const AT = "https://www.audiotool.com";
+  return `<footer class="at-footer">
+    <a class="at-footer-logo" href="${AT}/"><img src="${up}media/audiotool.svg" alt="Audiotool" width="117" height="18" /></a>
+    <nav class="at-footer-links" aria-label="Footer">
+      <span><a href="${AT}/product">Product</a><a href="${AT}/devices">Devices</a></span>
+      <span><a href="${AT}/privacy">Privacy</a><a href="${AT}/terms">Terms</a><a href="${AT}/contact">Contact</a></span>
+    </nav>
   </footer>`;
 }
 
-function devicePage(id, info) {
+const HOME_TITLE = "Try them here. Open them in Audiotool.";
+const HOME_LEDE = "Curated instruments and effects for Audiotool. Play here, open it in Audiotool, take your sound into the session.";
+
+/** The device after this one (instruments, then effects, then round again), as the card beside the title. */
+function nextCard(id, up) {
+  const n = ids[(ids.indexOf(id) + 1) % ids.length];
+  const d = DEVICES[n];
+  return `<a class="stage-device next-device" href="${up}${n}/" data-spa>
+          <span class="next-label">Next plugin →</span>
+          <span class="stage-device-main"><img src="${up}media/covers/${n}.webp" alt="" width="56" height="56" loading="lazy" /><span><b>${esc(d.name)}</b><span>${esc(d.kind)}</span></span></span>
+        </a>`;
+}
+
+/** A device page; `home` makes the start page: the first instrument with the site's headline above it. */
+function devicePage(id, info, home = false) {
   const d = DEVICES[id];
-  const url = `${ORIGIN}/${id}/`;
+  const up = home ? "" : "../";
+  const url = home ? `${ORIGIN}/` : `${ORIGIN}/${id}/`;
   const fx = isEffect(id);
   const template = templateOf(id);
-  const description = `${d.name} by ${d.author}: ${d.lede}`;
-  const title = `${d.name}: ${d.kind.toLowerCase()} for Audiotool, playable in your browser`;
+  const description = home ? HOME_LEDE : `${d.name} by ${d.author}: ${d.lede}`;
+  const title = home ? "a-plugins: curated NXS plugins for Audiotool, playable in your browser" : `${d.name}: ${d.kind.toLowerCase()} for Audiotool, playable in your browser`;
   const [w, h] = info.size;
   const crop = d.crop ?? info.manifest.crop;
   const playerAttrs = [
     `class="player" id="play" aria-label="${esc(d.name)}"`,
-    `data-device="${id}" data-base="../play/" data-build="${versions.player}" data-version="${esc(info.manifest.version)}"`,
+    `data-device="${id}" data-base="${up}play/" data-build="${versions.player}" data-version="${esc(info.manifest.version)}"`,
     `data-keys="${d.keys}" data-size="${w}x${h}" data-max-height="${MAX_PLAYER_HEIGHT}"`,
     d.octave ? `data-octave="${d.octave}"` : "",
     crop ? `data-crop="${crop.join(",")}"` : "",
     fx ? `data-loops="${d.loops.join(",")}"` : "",
-    `data-loop-base="../media/loops/"`,
+    `data-loop-base="${up}media/loops/"`,
     `data-plugin="${d.plugin}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"`,
     `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
   ].filter(Boolean).join(" ");
   const specs = d.specs.map(([k, v]) => `          <div>\n            <dt>${esc(k)}</dt>\n            <dd>${esc(v)}</dd>\n          </div>`).join("\n");
   const about = d.about.map((p) => `        <p>${esc(p)}</p>`).join("\n");
   const note = liveLogin
-    ? `Opens a new track in Audiotool with ${esc(d.name)} on the desktop, set just like here, so you can go on with the sound you made. You need a free Audiotool account.`
+    ? `Open in Audiotool starts a new track with ${esc(d.name)} set just like here. Add to project puts it into one of yours. You need a free Audiotool account.`
     : template
       ? `Opens a new track in Audiotool with ${esc(d.name)} on the desktop. You need a free Audiotool account.`
       : `Opens ${esc(d.name)} in Audiotool. You need a free Audiotool account to add it to a project.`;
-  const tryNote = fx ? "Play one of three loops through it right here, or turn on the keyboard. " : "";
   const ld = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: d.name, applicationCategory: "MultimediaApplication", operatingSystem: "Web browser (Audiotool)", description: d.lede, url, image: `${ORIGIN}/${info.cover}`, author: { "@type": "Person", name: d.author, url: userUrl(d) }, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, inLanguage: "en" };
-  return `${head({ title, description, url, image: `${ORIGIN}/${info.cover}`, ld, depth: 1, extra: `\n  <link rel="stylesheet" href="../play/player.css?v=${versions.player}" />` })}
-<body style="${theme(d)}">
+  // Audiotool's sign-in returns to the start page with ?code; the page that opened the tab reads it and moves the tab on.
+  const returning = home ? `\n  <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>` : "";
+  const pageHead = home
+    ? `<section id="page-head" class="home-head">
+        <p class="home-title">${esc(HOME_TITLE)}</p>
+        <p class="lede">${esc(HOME_LEDE)}</p>
+      </section>`
+    : `<div id="page-head" hidden></div>`;
+  const open = `<a class="btn" href="${openUrl(id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>`;
+  return `${head({ title, description, url, image: `${ORIGIN}/${info.cover}`, ld, up, extra: `\n  <link rel="stylesheet" href="${up}play/player.css?v=${versions.player}" />${returning}` })}
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
-    ${nav(id, 1)}
-  </header>
+  ${atNav(up)}
   <main id="main">
     <div class="wrap">
+      <header class="nav">
+        ${nav(id, up)}
+      </header>
+      ${pageHead}
       <section ${playerAttrs}>
         <noscript><p class="player-note">${esc(PLAYER_STRINGS.error_browser)}</p></noscript>
       </section>
       <div id="device-content">
       <section class="device-intro">
-        <p class="eyebrow">${esc(d.kind)} · by ${esc(d.author)}</p>
-        <h1>${esc(d.name)}</h1>
-        <p class="lede">${esc(d.lede)}</p>
-        <div class="hero-actions">
-          <a class="btn" href="${openUrl(id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>
-          <a class="btn ghost" href="#tour">Guided tour</a>
+        <div class="device-intro-text">
+          <p class="eyebrow">${esc(d.kind)} · by ${esc(d.author)}</p>
+          <h1>${esc(d.name)}</h1>
+          <p class="lede">${esc(d.lede)}</p>
+          <div class="hero-actions">
+            ${open}
+            <button type="button" class="btn ghost add-project" data-add>Add to project</button>
+            <a class="btn ghost" href="#tour">Guided tour</a>
+          </div>
+          <p class="account-note">${note}</p>
+          <p class="free">Free in Audiotool, right in your browser. Made by <a href="${userUrl(d)}" target="_blank" rel="noopener">${esc(d.author)}</a>.</p>
         </div>
-        <p class="account-note">${tryNote}${note}</p>
-        <p class="free">Free in Audiotool, right in your browser. Made by <a href="${userUrl(d)}" target="_blank" rel="noopener">${esc(d.author)}</a>.</p>
+        ${nextCard(id, up)}
       </section>
 
       <section class="tour" id="tour" aria-labelledby="tour-head">
         <div class="section-head">
           <h2 id="tour-head">Guided tour</h2>
         </div>
-        <div class="tourv" data-tour-device="${id}" data-tour-base="../tours/" style="--tourv-ratio: ${info.tour.ratio}"></div>
+        <div class="tourv" data-tour-device="${id}" data-tour-base="${up}tours/" style="--tourv-ratio: ${info.tour.ratio}"></div>
       </section>
 
       <section class="about" aria-labelledby="about-head">
@@ -452,98 +506,20 @@ ${specs}
       <section class="outro">
         <div class="hero-actions">
           <a class="btn ghost" href="#play">Play it again ↑</a>
-          <a class="btn" href="${openUrl(id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>
-          <a class="btn ghost" href="../">All plugins</a>
+          ${open}
         </div>
       </section>
       </div>
-    </div>
-  </main>
-  ${footer(1)}
-  <script src="../play/player.js?v=${versions.player}" defer></script>
-  <script src="../tour.js?v=${versions.tour}" defer></script>
-</body>
-</html>
-`;
-}
 
-function card(id, infos) {
-  const d = DEVICES[id];
-  return `        <li class="device">
-          <a class="device-main" href="${id}/">
-            <img class="mark" src="${infos[id].cover}" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">${esc(d.kind)} · ${esc(d.author)}</p>
-            <h2>${esc(d.name)}</h2>
-            <p>${esc(d.card)}</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>`;
-}
-
-function startPage(infos) {
-  const url = `${ORIGIN}/`;
-  const lede = "Curated instruments and effects for Audiotool, made by its community. Play each one right here in your browser, then open it in Audiotool in one click.";
-  const all = [...INSTRUMENTS, ...EFFECTS];
-  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "a-plugins", description: lede, url, hasPart: all.map((k) => ({ "@type": "SoftwareApplication", name: DEVICES[k].name, url: `${ORIGIN}/${k}/` })) };
-  const more = `<a class="shelf-more" href="${MORE_PLUGINS_URL}" target="_blank" rel="noopener">More plugins in Audiotool →</a>`;
-  // Audiotool's sign-in returns here with ?code; the device page that opened the tab reads it and moves the tab on.
-  const returning = `\n  <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>`;
-  return `${head({ title: "a-plugins: curated NXS plugins for Audiotool, playable in your browser", description: lede, url, image: `${ORIGIN}/${infos.wt.cover}`, ld, depth: 0, extra: returning })}
-<body style="${theme(RED)}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
-    ${nav(null, 0)}
-  </header>
-  <main id="main">
-    <div class="wrap">
-      <section class="hero home-hero">
-        <p class="eyebrow">NXS plugins for Audiotool</p>
-        <h1>Try them here. Open them in Audiotool.</h1>
-        <p class="lede">${esc(lede)}</p>
-        <div class="hero-actions">
-          <a class="btn" href="#instruments">Instruments</a>
-          <a class="btn ghost" href="#effects">Effects</a>
-        </div>
-      </section>
-
-      <section class="shelf" id="instruments" aria-labelledby="instruments-head">
-        <div class="section-head">
-          <h2 id="instruments-head">Instruments</h2>
-          ${more}
-        </div>
-        <ul class="devices" aria-label="Instruments">
-${INSTRUMENTS.map((k) => card(k, infos)).join("\n")}
-        </ul>
-      </section>
-
-      <section class="shelf" id="effects" aria-labelledby="effects-head">
-        <div class="section-head">
-          <h2 id="effects-head">Effects</h2>
-          ${more}
-        </div>
-        <ul class="devices" aria-label="Effects">
-${EFFECTS.map((k) => card(k, infos)).join("\n")}
-        </ul>
-      </section>
-
-      <section class="more" aria-labelledby="more-head">
-        <div>
-          <h2 id="more-head">More plugins in Audiotool</h2>
-          <p>These are a few favourites. Audiotool has many more NXS plugins by its community, and every one runs right in the studio in your browser.</p>
-        </div>
-        <a class="btn" href="${MORE_PLUGINS_URL}" target="_blank" rel="noopener">Browse all plugins</a>
-      </section>
-
-      <section class="about" aria-labelledby="about-head">
-        <div class="section-head">
-          <h2 id="about-head">How it works</h2>
-        </div>
-        <p>Every page plays the real plugin, the same one Audiotool runs in its studio. Play instruments with the keys under the device, your computer keyboard or a MIDI keyboard; effects play one of three loops through them.</p>
-        <p>Connect your MIDI keyboard once and it stays connected while you move from one plugin to the next. Open in Audiotool starts a new track with the plugin on the desktop, ready to play.</p>
+      <section class="more" aria-label="More plugins">
+        <p>Discover more NXS plugins in Audiotool</p>
+        <a class="btn ghost" href="${MORE_PLUGINS_URL}" target="_blank" rel="noopener">Browse plugins</a>
       </section>
     </div>
   </main>
-  ${footer(0)}
+  ${footer(up)}
+  <script src="${up}play/player.js?v=${versions.player}" defer></script>
+  <script src="${up}tour.js?v=${versions.tour}" defer></script>
 </body>
 </html>
 `;
@@ -627,6 +603,6 @@ for (const id of ids) {
   mkdirSync(join(site, id), { recursive: true });
   writeFileSync(join(site, id, "index.html"), devicePage(id, infos[id]));
 }
-writeFileSync(join(site, "index.html"), startPage(infos));
+writeFileSync(join(site, "index.html"), devicePage(INSTRUMENTS[0], infos[INSTRUMENTS[0]], true));
 const missing = ids.filter((id) => !templateOf(id));
 console.log(`site: player ${versions.player}; ${ids.length} device pages and the start page${missing.length ? `; no template yet (plugin page instead): ${missing.join(", ")}` : ""}`);

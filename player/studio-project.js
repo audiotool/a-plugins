@@ -62,6 +62,56 @@ export async function placeDevice(client, project, plugin, { name, values, state
   return deviceId;
 }
 
+/** Below the top edge of the lowest device on the desktop: taller than any NXS interface, so nothing is covered. */
+const BELOW_LOWEST = 1300;
+
+const highest = (values, fallback) => (values.length ? Math.max(...values) : fallback);
+
+/**
+ * Adds the plugin to an existing project: below everything on the desktop, with its own mixer channel (last strip)
+ * and, for instruments, its own note track (last track). Returns the new device's entity id.
+ */
+export async function addDevice(client, project, plugin, { name, values, state }) {
+  const doc = await client.open(project);
+  await doc.start();
+  const instrument = plugin.type !== "effect";
+  const pluginState = stateBytes(state);
+  let deviceId = null;
+  try {
+    await doc.modify((t) => {
+      const all = t.entities.get();
+      const placed = all.filter((e) => typeof e.fields.positionX?.value === "number" && typeof e.fields.positionY?.value === "number");
+      const strips = all.map((e) => e.fields.displayParameters?.fields?.orderAmongStrips?.value).filter((v) => typeof v === "number");
+      const tracks = all.map((e) => e.fields.orderAmongTracks?.value).filter((v) => typeof v === "number");
+      const groove = t.entities.ofTypes("groove").get()[0];
+      const device = t.createDeviceFromPlugin(plugin, {
+        displayName: name,
+        positionX: placed.length ? Math.min(...placed.map((e) => e.fields.positionX.value)) : 0,
+        positionY: placed.length ? highest(placed.map((e) => e.fields.positionY.value), 0) + BELOW_LOWEST : 0,
+        parameters: parameterSlots(plugin, values),
+        ...(pluginState ? { pluginState } : {}),
+      });
+      const channel = t.create("mixerChannel", { displayParameters: { orderAmongStrips: highest(strips, -1) + 1, displayName: name } });
+      t.create("desktopAudioCable", { fromSocket: device.fields.audioOutput.location, toSocket: channel.fields.audioInput.location });
+      if (instrument) t.create("noteTrack", { player: device.location, orderAmongTracks: highest(tracks, -1) + 1, ...(groove ? { groove: groove.location } : {}) });
+      deviceId = device.id;
+    });
+  } finally {
+    await doc.stop();
+  }
+  return deviceId;
+}
+
+/** The signed-in user's projects, last edited first. */
+export async function recentProjects(client, pageSize = 30) {
+  const res = await client.projects.listProjects({ pageSize, orderBy: "project.update_time desc" });
+  if (res instanceof Error) throw res;
+  return res.projects.map((p) => ({ name: p.name, displayName: p.displayName || "Untitled", updated: p.updateTime ? new Date(Number(p.updateTime.seconds) * 1000) : null }));
+}
+
+/** Studio with an existing project. */
+export const projectUrl = (project) => `https://www.audiotool.com/studio?project=${project.split("/")[1]}`;
+
 /** A new project of the signed-in user with the plugin in it; returns the project's name (`projects/{uuid}`). */
 export async function createDeviceProject(client, plugin, { name, values, state, displayName = name }) {
   const created = await client.projects.createProject({ project: { displayName, projectTemplateName: WT_TEMPLATE, copyAllowed: true } });

@@ -4,277 +4,191 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>a-plugins: curated NXS plugins for Audiotool, playable in your browser</title>
-  <meta name="description" content="Curated instruments and effects for Audiotool, made by its community. Play each one right here in your browser, then open it in Audiotool in one click." />
+  <meta name="description" content="Curated instruments and effects for Audiotool. Play here, open it in Audiotool, take your sound into the session." />
   <link rel="canonical" href="https://audiotool.github.io/a-plugins/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="a-plugins" />
   <meta property="og:title" content="a-plugins: curated NXS plugins for Audiotool, playable in your browser" />
-  <meta property="og:description" content="Curated instruments and effects for Audiotool, made by its community. Play each one right here in your browser, then open it in Audiotool in one click." />
+  <meta property="og:description" content="Curated instruments and effects for Audiotool. Play here, open it in Audiotool, take your sound into the session." />
   <meta property="og:url" content="https://audiotool.github.io/a-plugins/" />
-  <meta property="og:image" content="https://audiotool.github.io/a-plugins/media/covers/wt.webp" />
+  <meta property="og:image" content="https://audiotool.github.io/a-plugins/media/covers/quack.webp" />
   <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="theme-color" content="#121116" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="site.css?v=9dbb53b5" />
-  <link rel="stylesheet" href="a-plugins.css?v=98a6d5fd" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"a-plugins","description":"Curated instruments and effects for Audiotool, made by its community. Play each one right here in your browser, then open it in Audiotool in one click.","url":"https://audiotool.github.io/a-plugins/","hasPart":[{"@type":"SoftwareApplication","name":"Nitida WT","url":"https://audiotool.github.io/a-plugins/wt/"},{"@type":"SoftwareApplication","name":"Cascade","url":"https://audiotool.github.io/a-plugins/cascade/"},{"@type":"SoftwareApplication","name":"DUCKquack","url":"https://audiotool.github.io/a-plugins/quack/"},{"@type":"SoftwareApplication","name":"BRACHINSKI","url":"https://audiotool.github.io/a-plugins/brachinski/"},{"@type":"SoftwareApplication","name":"LM-Drum","url":"https://audiotool.github.io/a-plugins/lmdrum/"},{"@type":"SoftwareApplication","name":"Opal","url":"https://audiotool.github.io/a-plugins/opal/"},{"@type":"SoftwareApplication","name":"Larynx","url":"https://audiotool.github.io/a-plugins/larynx/"},{"@type":"SoftwareApplication","name":"SID 6581 Synth","url":"https://audiotool.github.io/a-plugins/sid/"},{"@type":"SoftwareApplication","name":"KAMPHOF","url":"https://audiotool.github.io/a-plugins/kamphof/"},{"@type":"SoftwareApplication","name":"CHRISTOPHER REESE","url":"https://audiotool.github.io/a-plugins/reese/"},{"@type":"SoftwareApplication","name":"Nyan Vocalist","url":"https://audiotool.github.io/a-plugins/nyan/"},{"@type":"SoftwareApplication","name":"VOLLBRUCH","url":"https://audiotool.github.io/a-plugins/vollbruch/"},{"@type":"SoftwareApplication","name":"Bass Drum 8","url":"https://audiotool.github.io/a-plugins/bd8/"},{"@type":"SoftwareApplication","name":"Model D","url":"https://audiotool.github.io/a-plugins/model-d/"},{"@type":"SoftwareApplication","name":"Caticom","url":"https://audiotool.github.io/a-plugins/caticom/"},{"@type":"SoftwareApplication","name":"TEETH","url":"https://audiotool.github.io/a-plugins/teeth/"},{"@type":"SoftwareApplication","name":"EQ Galaxy Deluxe","url":"https://audiotool.github.io/a-plugins/eqgalaxy/"},{"@type":"SoftwareApplication","name":"B-SIDE","url":"https://audiotool.github.io/a-plugins/bside/"},{"@type":"SoftwareApplication","name":"XY Stereo","url":"https://audiotool.github.io/a-plugins/xystereo/"},{"@type":"SoftwareApplication","name":"Tape Saturator","url":"https://audiotool.github.io/a-plugins/tape/"},{"@type":"SoftwareApplication","name":"HUM","url":"https://audiotool.github.io/a-plugins/hum/"}]}</script>
+  <link rel="stylesheet" href="a-plugins.css?v=2d03dd9a" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DUCKquack","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser (Audiotool)","description":"A hybrid synthesizer: wavetables, drawn harmonics or analog waves that can talk as a vowel or ring as FM, a resonator, and effects on the way out.","url":"https://audiotool.github.io/a-plugins/","image":"https://audiotool.github.io/a-plugins/media/covers/quack.webp","author":{"@type":"Person","name":"dquerg","url":"https://www.audiotool.com/user/dquerg"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"en"}</script>
+  <script type="module">if (location.protocol === "https:") import("https://cdn.audiotool.com/website-assets/cookie-banner/latest/cookie-banner.js").then((m) => m.banner()).catch(() => {});</script>
+  <link rel="stylesheet" href="play/player.css?v=7c45e515" />
   <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>
 </head>
-<body style="--brand:#d7191f;--accent:#ff5a52;--brand-ink:#ffffff">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
-    <a class="logo" href="./" aria-label="a-plugins: all plugins"><b>A-PLUGINS</b></a>
-    <nav class="nav-links" aria-label="Plugins">
-      <span class="nav-group" role="group" aria-label="Instruments"><span class="nav-label">Instruments</span><a href="wt/">WT</a><a href="cascade/">Cascade</a><a href="quack/">Quack</a><a href="brachinski/">Brachinski</a><a href="lmdrum/">LM-Drum</a><a href="opal/">Opal</a><a href="larynx/">Larynx</a><a href="sid/">SID 6581</a><a href="kamphof/">Kamphof</a><a href="reese/">Reese</a><a href="nyan/">Nyan Vocalist</a><a href="vollbruch/">Vollbruch</a><a href="bd8/">Bass Drum 8</a><a href="model-d/">Model D</a><a href="caticom/">Caticom</a></span>
-      <span class="nav-group" role="group" aria-label="Effects"><span class="nav-label">Effects</span><a href="teeth/">TEETH</a><a href="eqgalaxy/">EQ Galaxy</a><a href="bside/">B-SIDE</a><a href="xystereo/">XY Stereo</a><a href="tape/">Tape</a><a href="hum/">HUM</a></span>
+  <header class="at-nav">
+    <a class="at-home" href="https://www.audiotool.com/" aria-label="Audiotool">
+      <svg class="at-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24m-8.84-17.683a5.685 5.685 0 0 0-5.685 5.685 5.68 5.68 0 0 0 5.685 5.681 5.682 5.682 0 0 0 5.684-5.681 5.685 5.685 0 0 0-5.684-5.685Z"/></svg>
+      <span class="at-divider" aria-hidden="true"></span>
+      <span class="at-tagline">Multiplayer<br />music platform</span>
+    </a>
+    <nav class="at-nav-items" aria-label="Audiotool">
+      <a href="https://www.audiotool.com/music">Music</a>
+      <a href="https://www.audiotool.com/music/browse">Browse</a>
+      <a href="https://www.audiotool.com/music/charts">Charts</a>
+      <a href="https://www.audiotool.com/music/radio">a-radio</a>
+      <a href="./" data-spa aria-current="page">a-plugins</a>
+      <a href="https://www.audiotool.com/artists">Artists</a>
+      <a href="https://www.audiotool.com/blog">Blog</a>
     </nav>
+    <a class="at-btn" href="https://www.audiotool.com/projects">Studio</a>
   </header>
   <main id="main">
     <div class="wrap">
-      <section class="hero home-hero">
-        <p class="eyebrow">NXS plugins for Audiotool</p>
-        <h1>Try them here. Open them in Audiotool.</h1>
-        <p class="lede">Curated instruments and effects for Audiotool, made by its community. Play each one right here in your browser, then open it in Audiotool in one click.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#instruments">Instruments</a>
-          <a class="btn ghost" href="#effects">Effects</a>
+      <header class="nav">
+        <a class="brand" href="./" data-spa aria-label="a-plugins: start"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z"/></svg><img class="brand-word" src="media/a-plugins-wordmark.png" alt="" width="89" height="20" /></a>
+    <nav class="nav-menus" aria-label="Plugins">
+      <details class="nav-menu">
+        <summary>Instruments</summary>
+        <div class="nav-menu-list">
+          <a href="quack/" data-spa aria-current="page"><img src="media/covers/quack.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Quack</b><span>Hybrid synth</span></span></a>
+          <a href="wt/" data-spa><img src="media/covers/wt.webp" alt="" width="28" height="28" loading="lazy" /><span><b>WT</b><span>Wavetable synth</span></span></a>
+          <a href="cascade/" data-spa><img src="media/covers/cascade.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Cascade</b><span>Polyphonic analog-style synth</span></span></a>
+          <a href="model-d/" data-spa><img src="media/covers/model-d.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Model D</b><span>Monophonic analog synth</span></span></a>
+          <a href="brachinski/" data-spa><img src="media/covers/brachinski.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Brachinski</b><span>Drum synth</span></span></a>
+          <a href="lmdrum/" data-spa><img src="media/covers/lmdrum.webp" alt="" width="28" height="28" loading="lazy" /><span><b>LM-Drum</b><span>Vintage drum machine</span></span></a>
+          <a href="opal/" data-spa><img src="media/covers/opal.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Opal</b><span>Six-operator FM synth</span></span></a>
+          <a href="larynx/" data-spa><img src="media/covers/larynx.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Larynx</b><span>Vocal tract synth</span></span></a>
+          <a href="sid/" data-spa><img src="media/covers/sid.webp" alt="" width="28" height="28" loading="lazy" /><span><b>SID 6581</b><span>8-bit chip synth</span></span></a>
+          <a href="kamphof/" data-spa><img src="media/covers/kamphof.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Kamphof</b><span>Analog polysynth</span></span></a>
+          <a href="reese/" data-spa><img src="media/covers/reese.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Reese</b><span>Mono bass synth</span></span></a>
+          <a href="nyan/" data-spa><img src="media/covers/nyan.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Nyan Vocalist</b><span>Vocal synth</span></span></a>
+          <a href="vollbruch/" data-spa><img src="media/covers/vollbruch.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Vollbruch</b><span>Modular synth rack</span></span></a>
+          <a href="bd8/" data-spa><img src="media/covers/bd8.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Bass Drum 8</b><span>Kick and sub generator</span></span></a>
+          <a href="caticom/" data-spa><img src="media/covers/caticom.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Caticom</b><span>Chiptune synth</span></span></a>
         </div>
+      </details>
+      <details class="nav-menu">
+        <summary>Effects</summary>
+        <div class="nav-menu-list">
+          <a href="teeth/" data-spa><img src="media/covers/teeth.webp" alt="" width="28" height="28" loading="lazy" /><span><b>TEETH</b><span>Comb, flanger and phaser filter</span></span></a>
+          <a href="eqgalaxy/" data-spa><img src="media/covers/eqgalaxy.webp" alt="" width="28" height="28" loading="lazy" /><span><b>EQ Galaxy</b><span>500-band equalizer</span></span></a>
+          <a href="bside/" data-spa><img src="media/covers/bside.webp" alt="" width="28" height="28" loading="lazy" /><span><b>B-SIDE</b><span>Vinyl simulator</span></span></a>
+          <a href="xystereo/" data-spa><img src="media/covers/xystereo.webp" alt="" width="28" height="28" loading="lazy" /><span><b>XY Stereo</b><span>Stereo tool with XY oscilloscope</span></span></a>
+          <a href="tape/" data-spa><img src="media/covers/tape.webp" alt="" width="28" height="28" loading="lazy" /><span><b>Tape</b><span>Tape machine</span></span></a>
+          <a href="hum/" data-spa><img src="media/covers/hum.webp" alt="" width="28" height="28" loading="lazy" /><span><b>HUM</b><span>Mix pet</span></span></a>
+        </div>
+      </details>
+    </nav>
+    <p class="nav-count">15 instruments · 6 effects</p>
+      </header>
+      <section id="page-head" class="home-head">
+        <p class="home-title">Try them here. Open them in Audiotool.</p>
+        <p class="lede">Curated instruments and effects for Audiotool. Play here, open it in Audiotool, take your sound into the session.</p>
+      </section>
+      <section class="player" id="play" aria-label="DUCKquack" data-device="quack" data-base="play/" data-build="7c45e515" data-version="cc61e91a-e04a-45db-97f4-fb6c87e233c2" data-keys="off" data-size="1344x800" data-max-height="700" data-loop-base="media/loops/" data-plugin="9288d0d4-f7b8-4ed2-b012-d9b358a0435c" data-name="DUCKquack" data-login-origins="http://127.0.0.1" data-strings="{&quot;octave&quot;:&quot;Octave&quot;,&quot;tempo&quot;:&quot;Tempo&quot;,&quot;loop&quot;:&quot;Loops&quot;,&quot;play&quot;:&quot;Play loop&quot;,&quot;stop&quot;:&quot;Stop&quot;,&quot;loops&quot;:{&quot;drums&quot;:&quot;Drum loop&quot;,&quot;bass&quot;:&quot;Bass line&quot;,&quot;keys&quot;:&quot;Electric piano&quot;,&quot;pad&quot;:&quot;Wide pad&quot;,&quot;pluck&quot;:&quot;Plucked arpeggio&quot;,&quot;voice&quot;:&quot;Synth voice&quot;,&quot;mix&quot;:&quot;Full mix&quot;},&quot;midi_label&quot;:&quot;MIDI input&quot;,&quot;midi_connect&quot;:&quot;MIDI connect&quot;,&quot;midi_all&quot;:&quot;All MIDI inputs&quot;,&quot;midi_none&quot;:&quot;No MIDI keyboard found&quot;,&quot;midi_denied&quot;:&quot;MIDI access was not allowed. You can still play with the computer keyboard, mouse or touch.&quot;,&quot;midi_unsupported&quot;:&quot;This browser has no MIDI support (Safari, for example). For a MIDI keyboard use Chrome, Edge or Firefox; the computer keyboard, mouse and touch work everywhere.&quot;,&quot;panic&quot;:&quot;Notes off&quot;,&quot;keys_label&quot;:&quot;On-screen keyboard&quot;,&quot;error_browser&quot;:&quot;This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.&quot;,&quot;error_load&quot;:&quot;Loading did not work. Please reload the page and try again.&quot;,&quot;fault&quot;:&quot;The device stopped after an error. Reload the page to start again.&quot;,&quot;loading&quot;:&quot;Loading sound … {pct} %&quot;,&quot;keys_mode&quot;:&quot;Keyboard&quot;,&quot;fullscreen&quot;:&quot;Full screen&quot;,&quot;fullscreen_exit&quot;:&quot;Exit full screen&quot;}">
+        <noscript><p class="player-note">This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.</p></noscript>
+      </section>
+      <div id="device-content">
+      <section class="device-intro">
+        <div class="device-intro-text">
+          <p class="eyebrow">Hybrid synth · by dquerg</p>
+          <h1>DUCKquack</h1>
+          <p class="lede">A hybrid synthesizer: wavetables, drawn harmonics or analog waves that can talk as a vowel or ring as FM, a resonator, and effects on the way out.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://www.audiotool.com/plugin/9288d0d4-f7b8-4ed2-b012-d9b358a0435c" target="_blank" rel="noopener" data-cta="quack">Open in Audiotool</a>
+            <button type="button" class="btn ghost add-project" data-add>Add to project</button>
+            <a class="btn ghost" href="#tour">Guided tour</a>
+          </div>
+          <p class="account-note">Opens DUCKquack in Audiotool. You need a free Audiotool account to add it to a project.</p>
+          <p class="free">Free in Audiotool, right in your browser. Made by <a href="https://www.audiotool.com/user/dquerg" target="_blank" rel="noopener">dquerg</a>.</p>
+        </div>
+        <a class="stage-device next-device" href="wt/" data-spa>
+          <span class="next-label">Next plugin →</span>
+          <span class="stage-device-main"><img src="media/covers/wt.webp" alt="" width="56" height="56" loading="lazy" /><span><b>Nitida WT</b><span>Wavetable synth</span></span></span>
+        </a>
       </section>
 
-      <section class="shelf" id="instruments" aria-labelledby="instruments-head">
+      <section class="tour" id="tour" aria-labelledby="tour-head">
         <div class="section-head">
-          <h2 id="instruments-head">Instruments</h2>
-          <a class="shelf-more" href="https://www.audiotool.com/plugins" target="_blank" rel="noopener">More plugins in Audiotool →</a>
+          <h2 id="tour-head">Guided tour</h2>
         </div>
-        <ul class="devices" aria-label="Instruments">
-        <li class="device">
-          <a class="device-main" href="wt/">
-            <img class="mark" src="media/covers/wt.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Wavetable synth · andreas</p>
-            <h2>Nitida WT</h2>
-            <p>Three wavetable oscillators, two filters, chords, an arpeggiator and an effect rack.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="cascade/">
-            <img class="mark" src="media/covers/cascade.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Polyphonic analog-style synth · olosch</p>
-            <h2>Cascade</h2>
-            <p>A deep analog-style polysynth with about a thousand factory sounds.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="quack/">
-            <img class="mark" src="media/covers/quack.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Hybrid synth · dquerg</p>
-            <h2>DUCKquack</h2>
-            <p>A hybrid synth with wavetables, drawn harmonics, vowels, FM and a resonator.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="brachinski/">
-            <img class="mark" src="media/covers/brachinski.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Drum synth · sandburgen</p>
-            <h2>BRACHINSKI</h2>
-            <p>A drum machine made of pure synthesis, with a step sequencer and twelve effects.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="lmdrum/">
-            <img class="mark" src="media/covers/lmdrum.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Vintage drum machine · olosch</p>
-            <h2>LM-Drum</h2>
-            <p>Crisp 80s drum sounds on sixteen pads, each with level, pan, tune and decay.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="opal/">
-            <img class="mark" src="media/covers/opal.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Six-operator FM synth · olosch</p>
-            <h2>Opal</h2>
-            <p>Six-operator FM with 448 voices: electric pianos, basses, bells and brass.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="larynx/">
-            <img class="mark" src="media/covers/larynx.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Vocal tract synth · rcnd</p>
-            <h2>Larynx</h2>
-            <p>A synthetic voice: shape vowels with the mouse or type words to sing.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="sid/">
-            <img class="mark" src="media/covers/sid.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">8-bit chip synth · olosch</p>
-            <h2>SID 6581 Synth</h2>
-            <p>The 8-bit home computer chip sound: pulses, saws, noise and its famous filter.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="kamphof/">
-            <img class="mark" src="media/covers/kamphof.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Analog polysynth · sandburgen</p>
-            <h2>KAMPHOF</h2>
-            <p>A warm analog polysynth with a ladder filter, chorus, tape and an arpeggiator.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="reese/">
-            <img class="mark" src="media/covers/reese.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Mono bass synth · sandburgen</p>
-            <h2>CHRISTOPHER REESE</h2>
-            <p>A mono synth for wide, growling Reese basses, with eight big knobs.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="nyan/">
-            <img class="mark" src="media/covers/nyan.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Vocal synth · joa</p>
-            <h2>Nyan Vocalist</h2>
-            <p>A singing vocal synth with phonemes, glide and vibrato, behind a pixel cat.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="vollbruch/">
-            <img class="mark" src="media/covers/vollbruch.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Modular synth rack · sandburgen</p>
-            <h2>VOLLBRUCH</h2>
-            <p>A modular synth rack with cables, a sequencer and a dice randomizer.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="bd8/">
-            <img class="mark" src="media/covers/bd8.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Kick and sub generator · olosch</p>
-            <h2>Bass Drum 8</h2>
-            <p>The famous booming 80s kick, from tight thump to a long, playable sub.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="model-d/">
-            <img class="mark" src="media/covers/model-d.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Monophonic analog synth · olosch</p>
-            <h2>Model D</h2>
-            <p>A three-oscillator monosynth for fat basses and singing leads.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="caticom/">
-            <img class="mark" src="media/covers/caticom.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Chiptune synth · joa</p>
-            <h2>Caticom</h2>
-            <p>An 8-voice chiptune synth with console charm and modern punch.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        </ul>
-      </section>
-
-      <section class="shelf" id="effects" aria-labelledby="effects-head">
-        <div class="section-head">
-          <h2 id="effects-head">Effects</h2>
-          <a class="shelf-more" href="https://www.audiotool.com/plugins" target="_blank" rel="noopener">More plugins in Audiotool →</a>
-        </div>
-        <ul class="devices" aria-label="Effects">
-        <li class="device">
-          <a class="device-main" href="teeth/">
-            <img class="mark" src="media/covers/teeth.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Comb, flanger and phaser filter · fonder</p>
-            <h2>TEETH</h2>
-            <p>A comb, flanger and phaser filter with an envelope and LFO you drag onto any knob.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="eqgalaxy/">
-            <img class="mark" src="media/covers/eqgalaxy.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">500-band equalizer · tmthing2</p>
-            <h2>EQ Galaxy Deluxe</h2>
-            <p>500 bands on a spiral, a 200-band graphic EQ and one-click curves.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="bside/">
-            <img class="mark" src="media/covers/bside.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Vinyl simulator · splact</p>
-            <h2>B-SIDE</h2>
-            <p>A spinning record for your audio, with crackle, pops, wow and scratching.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="xystereo/">
-            <img class="mark" src="media/covers/xystereo.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Stereo tool with XY oscilloscope · kepz</p>
-            <h2>XY Stereo</h2>
-            <p>Level, delay, width and pan, with an XY oscilloscope that draws the stereo image.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="tape/">
-            <img class="mark" src="media/covers/tape.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Tape machine · olosch</p>
-            <h2>Tape Saturator</h2>
-            <p>The warmth and soft compression of analog tape, with three speeds and formulas.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        <li class="device">
-          <a class="device-main" href="hum/">
-            <img class="mark" src="media/covers/hum.webp" alt="" width="600" height="600" loading="lazy" />
-            <p class="device-meta">Mix pet · splact</p>
-            <h2>HUM</h2>
-            <p>A tiny pet that lives on your mix and tells you what is wrong with it.</p>
-            <span class="device-open">Try it</span>
-          </a>
-        </li>
-        </ul>
-      </section>
-
-      <section class="more" aria-labelledby="more-head">
-        <div>
-          <h2 id="more-head">More plugins in Audiotool</h2>
-          <p>These are a few favourites. Audiotool has many more NXS plugins by its community, and every one runs right in the studio in your browser.</p>
-        </div>
-        <a class="btn" href="https://www.audiotool.com/plugins" target="_blank" rel="noopener">Browse all plugins</a>
+        <div class="tourv" data-tour-device="quack" data-tour-base="tours/" style="--tourv-ratio: 1242 / 739"></div>
       </section>
 
       <section class="about" aria-labelledby="about-head">
         <div class="section-head">
-          <h2 id="about-head">How it works</h2>
+          <h2 id="about-head">About DUCKquack</h2>
         </div>
-        <p>Every page plays the real plugin, the same one Audiotool runs in its studio. Play instruments with the keys under the device, your computer keyboard or a MIDI keyboard; effects play one of three loops through them.</p>
-        <p>Connect your MIDI keyboard once and it stays connected while you move from one plugin to the next. Open in Audiotool starts a new track with the plugin on the desktop, ready to play.</p>
+        <p>Each of DUCKquack's three oscillators is a wavetable, a set of 64 drawable partials, an analog wave, a pulsed formant oscillator that sings a vowel, or a two-operator FM pair.</p>
+        <p>A resonator turns the sound into glass, a string, a drum or a pipe, or makes it speak through three formants. A filter with nine types, drive, a three-band squash, chorus, delay and a shimmer reverb sit on the way out.</p>
+        <p>Four envelopes, four LFOs, three step sequencers, two random sources and four macros feed a 64-route modulation matrix: drag a source chip onto any knob.</p>
+      </section>
+
+      <section class="facts" aria-labelledby="facts-head">
+        <div class="section-head">
+          <h2 id="facts-head">Specifications</h2>
+        </div>
+        <dl>
+          <div>
+            <dt>Presets</dt>
+            <dd>102 factory sounds in six categories, with search</dd>
+          </div>
+          <div>
+            <dt>Oscillators</dt>
+            <dd>3 plus noise: wavetable, harmonic, analog, formant or operator</dd>
+          </div>
+          <div>
+            <dt>Unison</dt>
+            <dd>Up to 8 voices per oscillator</dd>
+          </div>
+          <div>
+            <dt>Resonator</dt>
+            <dd>Formant, glass, string or tube, before or after the filter</dd>
+          </div>
+          <div>
+            <dt>Filter</dt>
+            <dd>9 types, including a self-oscillating ladder low-pass</dd>
+          </div>
+          <div>
+            <dt>Modulation</dt>
+            <dd>4 envelopes, 4 LFOs, 3 step sequencers, 2 random sources, 4 macros</dd>
+          </div>
+          <div>
+            <dt>Matrix</dt>
+            <dd>64 routes with four curves</dd>
+          </div>
+          <div>
+            <dt>Polyphony</dt>
+            <dd>Up to 16 voices, mono and legato with glide</dd>
+          </div>
+          <div>
+            <dt>Effects</dt>
+            <dd>Drive, squash, chorus or flanger, delay, reverb with shimmer</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="outro">
+        <div class="hero-actions">
+          <a class="btn ghost" href="#play">Play it again ↑</a>
+          <a class="btn" href="https://www.audiotool.com/plugin/9288d0d4-f7b8-4ed2-b012-d9b358a0435c" target="_blank" rel="noopener" data-cta="quack">Open in Audiotool</a>
+        </div>
+      </section>
+      </div>
+
+      <section class="more" aria-label="More plugins">
+        <p>Discover more NXS plugins in Audiotool</p>
+        <a class="btn ghost" href="https://www.audiotool.com/plugins" target="_blank" rel="noopener">Browse plugins</a>
       </section>
     </div>
   </main>
-  <footer>
-    <div class="wrap">
-      <span>a-plugins: curated NXS plugins for Audiotool, made by the Audiotool community</span>
-      <span class="footer-links">
-        <a href="./">All plugins</a>
-        <a href="https://www.audiotool.com/plugins" target="_blank" rel="noopener">More plugins in Audiotool</a>
-        <a href="https://www.audiotool.com/contact">Imprint</a>
-        <a href="https://www.audiotool.com/privacy">Privacy</a>
-      </span>
-    </div>
+  <footer class="at-footer">
+    <a class="at-footer-logo" href="https://www.audiotool.com/"><img src="media/audiotool.svg" alt="Audiotool" width="117" height="18" /></a>
+    <nav class="at-footer-links" aria-label="Footer">
+      <span><a href="https://www.audiotool.com/product">Product</a><a href="https://www.audiotool.com/devices">Devices</a></span>
+      <span><a href="https://www.audiotool.com/privacy">Privacy</a><a href="https://www.audiotool.com/terms">Terms</a><a href="https://www.audiotool.com/contact">Contact</a></span>
+    </nav>
   </footer>
+  <script src="play/player.js?v=7c45e515" defer></script>
+  <script src="tour.js?v=a06eed35" defer></script>
 </body>
 </html>
