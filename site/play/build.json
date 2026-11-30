@@ -1,6 +1,6 @@
 {
   "note": "Written by scripts/build.mjs; do not edit.",
-  "player": "13b1cf7d",
+  "player": "61683dc7",
   "devices": {
     "quack": {
       "plugin": "9288d0d4-f7b8-4ed2-b012-d9b358a0435c",
@@ -65,7 +65,7 @@
       },
       "tour": {
         "steps": 8,
-        "bytes": 259300,
+        "bytes": 259274,
         "ratio": "1242 / 512"
       }
     },
@@ -150,7 +150,7 @@
       },
       "tour": {
         "steps": 7,
-        "bytes": 307810,
+        "bytes": 307744,
         "ratio": "1242 / 931"
       }
     },
@@ -167,7 +167,7 @@
       },
       "tour": {
         "steps": 5,
-        "bytes": 277406,
+        "bytes": 277684,
         "ratio": "1242 / 1242"
       }
     },
@@ -190,7 +190,7 @@
       },
       "tour": {
         "steps": 6,
-        "bytes": 286912,
+        "bytes": 287046,
         "ratio": "1242 / 953"
       }
     },
@@ -254,7 +254,7 @@
     "heisenberg": {
       "plugin": null,
       "asset": "l9953853",
-      "template": null,
+      "template": "902f7932-653b-4bd3-a952-cf759602f4f0",
       "size": [
         1266,
         800
@@ -271,7 +271,7 @@
     "pulverisateur": {
       "plugin": null,
       "asset": "lfb817df",
-      "template": null,
+      "template": "d9981233-dec4-4ad9-9039-c5bf1e7f408b",
       "size": [
         1450,
         950
@@ -288,7 +288,7 @@
     "space": {
       "plugin": null,
       "asset": "laf4f62c",
-      "template": null,
+      "template": "617acc2a-89bc-4d4e-ba6e-b6ab86cb520c",
       "size": [
         1562,
         950
@@ -305,7 +305,7 @@
     "beatbox8": {
       "plugin": null,
       "asset": "lcfa315a",
-      "template": null,
+      "template": "cdb28a4c-e605-4ed4-86ee-8a4d3abbad52",
       "size": [
         1412,
         812
@@ -332,7 +332,7 @@
       },
       "tour": {
         "steps": 8,
-        "bytes": 183044,
+        "bytes": 183052,
         "ratio": "1242 / 789"
       }
     },
@@ -383,7 +383,7 @@
       },
       "tour": {
         "steps": 8,
-        "bytes": 205294,
+        "bytes": 205270,
         "ratio": "1242 / 730"
       }
     },
@@ -440,7 +440,7 @@
       },
       "tour": {
         "steps": 5,
-        "bytes": 81860,
+        "bytes": 81580,
         "ratio": "1242 / 532"
       }
     },
@@ -554,7 +554,7 @@
     "tonematrix": {
       "plugin": null,
       "asset": "l1957565",
-      "template": null,
+      "template": "d100b086-a701-4dcf-b187-52026e8aa40b",
       "size": [
         758,
         811
@@ -571,7 +571,7 @@
     "beatbox9": {
       "plugin": null,
       "asset": "l2431d19",
-      "template": null,
+      "template": "0c72ca7c-95ea-4e21-b95d-ff1a0c59ea74",
       "size": [
         1406,
         806
@@ -588,7 +588,7 @@
     "bassline": {
       "plugin": null,
       "asset": "lc9eca30",
-      "template": null,
+      "template": "2c54516b-adf9-42fa-95be-7c69d26fbcb8",
       "size": [
         850,
         506
@@ -605,7 +605,7 @@
     "quasar": {
       "plugin": null,
       "asset": "la22bc37",
-      "template": null,
+      "template": "71fbc00f-8535-40a2-9439-40b24679ec03",
       "size": [
         800,
         600
@@ -622,7 +622,7 @@
     "pulsar": {
       "plugin": null,
       "asset": "l5e6f8f1",
-      "template": null,
+      "template": "b3665b37-79b2-4d1b-9c89-31cf56249b34",
       "size": [
         1012,
         550
@@ -639,7 +639,7 @@
     "stompbox": {
       "plugin": null,
       "asset": "l7c3fbc4",
-      "template": null,
+      "template": "cacf1ec5-971d-4ba2-a388-fadc00f21a16",
       "size": [
         360,
         680
@@ -656,7 +656,7 @@
     "gravity": {
       "plugin": null,
       "asset": "l911b9c2",
-      "template": null,
+      "template": "25cb09a5-ef3e-416b-a413-8a725b4a5053",
       "size": [
         800,
         600
@@ -673,7 +673,7 @@
     "quantum": {
       "plugin": null,
       "asset": "l1abca6f",
-      "template": null,
+      "template": "bff8a98d-ba3b-4a35-a126-aa56f2972a91",
       "size": [
         1100,
         700
@@ -690,7 +690,7 @@
     "curve": {
       "plugin": null,
       "asset": "l54359b7",
-      "template": null,
+      "template": "338ffd2c-6c4c-42d7-9558-e61d6ce8d920",
       "size": [
         950,
         600
@@ -707,7 +707,7 @@
     "graphical-eq": {
       "plugin": null,
       "asset": "l20c2e4a",
-      "template": null,
+      "template": "5eca13dc-95a8-4c37-922d-85b9e7fdebc3",
       "size": [
         950,
         600
@@ -724,7 +724,7 @@
     "auto-filter": {
       "plugin": null,
       "asset": "l4076697",
-      "template": null,
+      "template": "c58818a9-c14a-48a5-ba2d-6e31cdd82921",
       "size": [
         600,
         600
@@ -741,7 +741,7 @@
     "waveshaper": {
       "plugin": null,
       "asset": "l8d0768b",
-      "template": null,
+      "template": "20502725-6f95-4215-bd78-ad76515aeefb",
       "size": [
         616,
         800
@@ -758,7 +758,7 @@
     "helmholtz": {
       "plugin": null,
       "asset": "la3b124d",
-      "template": null,
+      "template": "0a379320-6ca5-4a29-8209-b4f0590ff1af",
       "size": [
         870,
         600
@@ -775,7 +775,7 @@
     "exciter": {
       "plugin": null,
       "asset": "lcf24810",
-      "template": null,
+      "template": "425628c4-3852-43c4-b416-cc864370511c",
       "size": [
         250,
         400
@@ -808,7 +808,7 @@
       },
       "tour": {
         "steps": 6,
-        "bytes": 194910,
+        "bytes": 194270,
         "ratio": "1242 / 932"
       }
     },
@@ -983,7 +983,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 57352,
+        "bytes": 58148,
         "ratio": "1242 / 776"
       }
     },
@@ -1204,7 +1204,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 50350,
+        "bytes": 50336,
         "ratio": "1242 / 725"
       }
     },
@@ -1227,7 +1227,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 52150,
+        "bytes": 51556,
         "ratio": "1242 / 932"
       }
     },
@@ -1244,7 +1244,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 54304,
+        "bytes": 54022,
         "ratio": "1242 / 725"
       }
     },
@@ -1386,7 +1386,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 39432,
+        "bytes": 39500,
         "ratio": "1242 / 725"
       }
     },
@@ -1403,7 +1403,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 33584,
+        "bytes": 33522,
         "ratio": "1242 / 1644"
       }
     },
@@ -1637,7 +1637,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 12162,
+        "bytes": 12122,
         "ratio": "1242 / 932"
       }
     },
@@ -1660,7 +1660,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 54512,
+        "bytes": 54510,
         "ratio": "1242 / 932"
       }
     },
@@ -1763,7 +1763,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 55168,
+        "bytes": 55156,
         "ratio": "1242 / 932"
       }
     },
@@ -1877,7 +1877,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 25238,
+        "bytes": 25232,
         "ratio": "1242 / 932"
       }
     },
@@ -1951,7 +1951,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 41082,
+        "bytes": 41112,
         "ratio": "1242 / 621"
       }
     },
@@ -2042,7 +2042,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 34614,
+        "bytes": 34380,
         "ratio": "1242 / 745"
       }
     },

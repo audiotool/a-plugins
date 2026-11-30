@@ -2,6 +2,10 @@
 // (mixer, master, send effects, groove and tempo of a fresh Studio project) with the WT device swapped for the plugin
 // at the same spot, its note track (instruments) and its cable into the mixer channel. Used by the "Open in
 // Audiotool" button (studio.js, with the sound the visitor made) and by scripts/templates.mjs.
+//
+// `source` is a plugin from the registry, or `{ native: id }` for one of Audiotool's own devices (native-device.js):
+// that goes in as the native device, with a pattern track instead of a note track where it plays patterns.
+import { createNative, createPatternTrack } from "./native-device.js";
 
 export const WT_TEMPLATE = "project-templates/7bb31d7a-5776-4cb5-b107-79a2dfb5dcdb";
 
@@ -49,14 +53,29 @@ function feedLoops(t, effect, loops) {
 }
 
 /**
- * Swaps the WT device of a project made from the WT template for the plugin; returns the new device's entity id.
+ * The device in transaction `t` and the track it wants ("notes", "patterns" or null). A plugin takes normalized
+ * `values` by slot, a native device its .fmx's plain values by param id.
+ */
+function createDevice(t, source, { name, positionX, positionY, values, state }) {
+  if (source.native) return createNative(t, source.native, { name, positionX, positionY, values, state });
+  const pluginState = stateBytes(state);
+  const device = t.createDeviceFromPlugin(source, {
+    displayName: name,
+    positionX,
+    positionY,
+    parameters: parameterSlots(source, values),
+    ...(pluginState ? { pluginState } : {}),
+  });
+  return { device, track: source.type !== "effect" ? "notes" : null };
+}
+
+/**
+ * Swaps the WT device of a project made from the WT template for the device; returns the new device's entity id.
  * An effect gets `loops` (see feedLoops) to work on.
  */
-export async function placeDevice(client, project, plugin, { name, values, state, loops }) {
+export async function placeDevice(client, project, source, { name, values, state, loops }) {
   const doc = await client.open(project);
   await doc.start();
-  const instrument = plugin.type !== "effect";
-  const pluginState = stateBytes(state);
   let deviceId = null;
   try {
     await doc.modify((t) => {
@@ -71,17 +90,12 @@ export async function placeDevice(client, project, plugin, { name, values, state
       const positionX = old.fields.positionX.value;
       const positionY = old.fields.positionY.value;
       t.removeWithDependencies(old);
-      const device = t.createDeviceFromPlugin(plugin, {
-        displayName: name,
-        positionX,
-        positionY,
-        parameters: parameterSlots(plugin, values),
-        ...(pluginState ? { pluginState } : {}),
-      });
-      if (instrument) t.create("noteTrack", { player: device.location, orderAmongTracks: order, ...(groove?.entityId ? { groove: t.entities.getEntity(groove.entityId).location } : {}) });
+      const { device, track: wants } = createDevice(t, source, { name, positionX, positionY, values, state });
+      if (wants === "notes") t.create("noteTrack", { player: device.location, orderAmongTracks: order, ...(groove?.entityId ? { groove: t.entities.getEntity(groove.entityId).location } : {}) });
+      if (wants === "patterns") createPatternTrack(t, device, order);
       t.create("desktopAudioCable", { fromSocket: device.fields.audioOutput.location, toSocket: channel.fields.audioInput.location });
       t.update(channel.fields.displayParameters.fields.displayName, name);
-      if (!instrument && loops?.length) feedLoops(t, device, loops);
+      if (!wants && loops?.length) feedLoops(t, device, loops);
       deviceId = device.id;
     });
   } finally {
@@ -96,14 +110,12 @@ const BELOW_LOWEST = 1300;
 const highest = (values, fallback) => (values.length ? Math.max(...values) : fallback);
 
 /**
- * Adds the plugin to an existing project: below everything on the desktop, with its own mixer channel (last strip)
- * and, for instruments, its own note track (last track). Returns the new device's entity id.
+ * Adds the device to an existing project: below everything on the desktop, with its own mixer channel (last strip)
+ * and, for instruments, its own note or pattern track (last track). Returns the new device's entity id.
  */
-export async function addDevice(client, project, plugin, { name, values, state }) {
+export async function addDevice(client, project, source, { name, values, state }) {
   const doc = await client.open(project);
   await doc.start();
-  const instrument = plugin.type !== "effect";
-  const pluginState = stateBytes(state);
   let deviceId = null;
   try {
     await doc.modify((t) => {
@@ -112,16 +124,17 @@ export async function addDevice(client, project, plugin, { name, values, state }
       const strips = all.map((e) => e.fields.displayParameters?.fields?.orderAmongStrips?.value).filter((v) => typeof v === "number");
       const tracks = all.map((e) => e.fields.orderAmongTracks?.value).filter((v) => typeof v === "number");
       const groove = t.entities.ofTypes("groove").get()[0];
-      const device = t.createDeviceFromPlugin(plugin, {
-        displayName: name,
+      const { device, track: wants } = createDevice(t, source, {
+        name,
         positionX: placed.length ? Math.min(...placed.map((e) => e.fields.positionX.value)) : 0,
         positionY: placed.length ? highest(placed.map((e) => e.fields.positionY.value), 0) + BELOW_LOWEST : 0,
-        parameters: parameterSlots(plugin, values),
-        ...(pluginState ? { pluginState } : {}),
+        values,
+        state,
       });
       const channel = t.create("mixerChannel", { displayParameters: { orderAmongStrips: highest(strips, -1) + 1, displayName: name } });
       t.create("desktopAudioCable", { fromSocket: device.fields.audioOutput.location, toSocket: channel.fields.audioInput.location });
-      if (instrument) t.create("noteTrack", { player: device.location, orderAmongTracks: highest(tracks, -1) + 1, ...(groove ? { groove: groove.location } : {}) });
+      if (wants === "notes") t.create("noteTrack", { player: device.location, orderAmongTracks: highest(tracks, -1) + 1, ...(groove ? { groove: groove.location } : {}) });
+      if (wants === "patterns") createPatternTrack(t, device, highest(tracks, -1) + 1);
       deviceId = device.id;
     });
   } finally {
@@ -140,11 +153,11 @@ export async function recentProjects(client, pageSize = 30) {
 /** Studio with an existing project. */
 export const projectUrl = (project) => `https://www.audiotool.com/studio?project=${project.split("/")[1]}`;
 
-/** A new project of the signed-in user with the plugin in it; returns the project's name (`projects/{uuid}`). */
-export async function createDeviceProject(client, plugin, { name, values, state, loops, displayName = name }) {
+/** A new project of the signed-in user with the device in it; returns the project's name (`projects/{uuid}`). */
+export async function createDeviceProject(client, source, { name, values, state, loops, displayName = name }) {
   const created = await client.projects.createProject({ project: { displayName, projectTemplateName: WT_TEMPLATE, copyAllowed: true } });
   if (created instanceof Error) throw created;
   const project = created.project.name;
-  await placeDevice(client, project, plugin, { name, values, state, loops });
+  await placeDevice(client, project, source, { name, values, state, loops });
   return project;
 }

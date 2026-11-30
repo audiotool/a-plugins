@@ -50,7 +50,7 @@ const STUDIO_MAX_WIDTH = 1600;
 const pluginUrl = (d) => `https://www.audiotool.com/plugin/${d.plugin}`;
 const templates = existsSync(join(root, "scripts", "templates.json")) ? JSON.parse(readFileSync(join(root, "scripts", "templates.json"), "utf8")) : {};
 const templateOf = (id) => ALL[id].template ?? templates[id] ?? null;
-// A local device is not in the registry yet: its button opens the studio, where the native device is.
+// Audiotool's own devices (local) have no plugin page: without a template their button opens the studio.
 const openUrl = (id) => (templateOf(id) ? `https://www.audiotool.com/studio?template=${templateOf(id)}` : ALL[id].local ? "https://www.audiotool.com/studio" : pluginUrl(ALL[id]));
 async function rpc(method, body) {
   const res = await fetch(`${RPC}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });

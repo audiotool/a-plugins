@@ -1,7 +1,8 @@
 // One public Audiotool template per device, built like the Nitida WT template: a project with the plugin in place of the
 // WT device (player/studio-project.js), then the template made from that project with the WT template's Studio view:
 // only the desktop open, the device in focus at 100 %. An effect gets its three loops (the ones its page plays) on an
-// audio track, cabled into it; the loops are uploaded once as unlisted samples (scripts/samples.json).
+// audio track, cabled into it; the loops are uploaded once as unlisted samples (scripts/samples.json). Audiotool's own
+// devices go in as the native device, set as their page starts (run scripts/build.mjs first).
 //
 //   node scripts/templates.mjs                 templates for every device without one (scripts/templates.json)
 //   node scripts/templates.mjs --only=cascade  just these (comma-separated); --force makes a new one even if listed
@@ -16,6 +17,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAudiotoolClient } from "@audiotool/nexus";
 import { createDiskWasmLoader, createNodeTransport } from "@audiotool/nexus/node";
+import { denormalize } from "../player/host.js";
 import { placeDevice, WT_TEMPLATE } from "../player/studio-project.js";
 import { DEVICES, LOOPS } from "./data.mjs";
 
@@ -24,6 +26,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const listFile = join(here, "templates.json");
 const samplesFile = join(here, "samples.json");
 const loopsDir = join(here, "..", "site", "media", "loops");
+const devicesDir = join(here, "..", "site", "play", "devices");
 const log = (m) => console.log(`[templates] ${m}`);
 
 const keychain = (service, account) => execFileSync("security", ["find-generic-password", "-s", service, "-a", account, "-w"], { encoding: "utf8" }).trim();
@@ -50,14 +53,17 @@ async function rpc(method, body, bearer) {
   return json;
 }
 
-/** A project from an earlier run that already holds the plugin (a failed template step leaves it behind). */
-async function preparedProject(client, d, plugin) {
+/** A project from an earlier run that already holds the device (a failed template step leaves it behind). */
+async function preparedProject(client, d, source) {
   const found = await client.projects.listProjects({ pageSize: 10, filter: `project.display_name == ${JSON.stringify(`${d.name} · template`)}` });
   if (found instanceof Error) throw found;
+  const holds = source.native
+    ? (e) => e.fields.audioOutput && e.fields.displayName?.value === d.name
+    : (e) => e.entityType === "fmxDevice" && e.fields.pluginAssetName.value === source.assetName;
   for (const p of found.projects) {
     const doc = await client.open(p.name);
     await doc.start();
-    const device = doc.queryEntities.ofTypes("fmxDevice").get().find((e) => e.fields.pluginAssetName.value === plugin.assetName);
+    const device = doc.queryEntities.get().find(holds);
     await doc.stop();
     if (device) return { project: p.name, deviceId: device.id };
   }
@@ -81,16 +87,26 @@ async function loopSample(client, id) {
   return known[id];
 }
 
-/** The project with the plugin in place of the WT device; returns the new device's entity id. */
-async function buildProject(client, d, plugin) {
-  const prepared = await preparedProject(client, d, plugin);
+/**
+ * How Audiotool's own device starts on its page (site/play/devices/<id>.json, written by build.mjs): plain values by
+ * param id and the custom state, as native-device.js takes them.
+ */
+function nativeStart(id) {
+  const m = JSON.parse(readFileSync(join(devicesDir, `${id}.json`), "utf8"));
+  const values = Object.fromEntries(m.params.map((p) => [p.id, m.start?.[p.id] !== undefined ? denormalize(p, m.start[p.id]) : p.default]));
+  return { values, state: m.customState };
+}
+
+/** The project with the device in place of the WT device; returns the new device's entity id. */
+async function buildProject(client, id, d, source) {
+  const prepared = await preparedProject(client, d, source);
   if (prepared) return prepared;
   const created = await client.projects.createProject({ project: { displayName: `${d.name} · template`, projectTemplateName: WT_TEMPLATE } });
   if (created instanceof Error) throw created;
   const project = created.project.name;
   const loops = [];
-  for (const id of d.loops ?? []) loops.push(await loopSample(client, id));
-  const deviceId = await placeDevice(client, project, plugin, { name: d.name, loops });
+  for (const loop of d.loops ?? []) loops.push(await loopSample(client, loop));
+  const deviceId = await placeDevice(client, project, source, { name: d.name, loops, ...(source.native ? nativeStart(id) : {}) });
   return { project, deviceId };
 }
 
@@ -102,21 +118,21 @@ const client = await createAudiotoolClient({ auth: { getToken: async () => `Bear
 const { projectTemplate: wt } = await rpc("audiotool.projecttemplate.v1.ProjectTemplateService/GetProjectTemplate", { name: WT_TEMPLATE });
 
 for (const [id, d] of Object.entries(DEVICES)) {
-  if ((only && !only.includes(id)) || d.local) continue;
+  if (only && !only.includes(id)) continue;
   if (d.template) {
     list[id] = d.template;
     continue;
   }
   if (list[id] && !force) continue;
-  const plugin = await client.plugins.get(`plugins/${d.plugin}`);
-  if (plugin instanceof Error) throw plugin;
-  const { project, deviceId } = await buildProject(client, d, plugin);
+  const source = d.local ? { native: id } : await client.plugins.get(`plugins/${d.plugin}`);
+  if (source instanceof Error) throw source;
+  const { project, deviceId } = await buildProject(client, id, d, source);
   const ui = structuredClone(wt.templateUiState);
   ui.viewState.focusedEntityId = deviceId;
   const { projectTemplate } = await rpc(
     "audiotool.projecttemplate.v1.ProjectTemplateService/CreateProjectTemplate",
     {
-      projectTemplate: { copyOfProjectName: project, displayName: d.name, description: d.kind, usage: "PROJECT_TEMPLATE_USAGE_PUBLIC", tags: ["nxs", "plugin", id], templateUiState: ui },
+      projectTemplate: { copyOfProjectName: project, displayName: d.name, description: d.kind, usage: "PROJECT_TEMPLATE_USAGE_PUBLIC", tags: d.local ? ["device", id] : ["nxs", "plugin", id], templateUiState: ui },
       visualState: { "@type": "type.googleapis.com/google.protobuf.StringValue", value: "{}" },
     },
     bearer,

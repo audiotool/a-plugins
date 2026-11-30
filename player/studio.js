@@ -1,5 +1,6 @@
 // The device as set on the page, into Audiotool (studio-project.js): "Open in Audiotool" makes a new project with it,
 // "Add to project" puts it into one of the visitor's projects, chosen in a dialog. Either ends in Studio in a new tab.
+// Audiotool's own devices go in as the native device, not as their .fmx.
 // Loaded on the first click (open.js), as play/studio.js; it brings the Audiotool SDK.
 //
 // Signing in is OAuth with PKCE (public client, no secret) in a tab: Audiotool's consent screen, then back to the
@@ -126,11 +127,17 @@ function audiotoolClient() {
 
 const isAuthError = (err) => /unauthenticated|401|token/i.test(String(err?.message ?? err));
 
-async function buildProject({ plugin, name, values, state }) {
-  const c = await audiotoolClient();
+/** What studio-project.js places: the plugin from the registry, or the native device. */
+async function sourceOf(c, { plugin, native }) {
+  if (native) return { native };
   const p = await c.plugins.get(`plugins/${plugin}`);
   if (p instanceof Error) throw p;
-  return createDeviceProject(c, p, { name, values, state });
+  return p;
+}
+
+async function buildProject(device) {
+  const c = await audiotoolClient();
+  return createDeviceProject(c, await sourceOf(c, device), device);
 }
 
 /**
@@ -240,9 +247,7 @@ async function addToProject({ redirectUri, ...device }) {
         say(`Adding ${device.name} to ${p.displayName} …`);
         try {
           const c = await audiotoolClient();
-          const plugin = await c.plugins.get(`plugins/${device.plugin}`);
-          if (plugin instanceof Error) throw plugin;
-          await addDevice(c, p.name, plugin, device);
+          await addDevice(c, p.name, await sourceOf(c, device), device);
           if (tab && !tab.closed) tab.location.href = projectUrl(p.name);
           else window.open(projectUrl(p.name), "_blank");
           dialog.close();

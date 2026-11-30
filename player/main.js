@@ -11,6 +11,7 @@
 //          data-size="W×H" data-crop="left,top,right,bottom" data-max-height="px" data-loops="id,id,id" data-octave="36"
 //          data-loop-base="../media/loops/" data-plugin="uuid" data-name="…" data-login-origins="https://…,…"
 //          data-strings="{…}">
+// One of Audiotool's own devices has data-native="id" instead of data-plugin: Studio gets the native device.
 import { denormalize, DeviceHost, fetchDsp, fetchUi } from "./host.js";
 import { Keyboard, keyLabels, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
 import { Midi, midiSupported } from "./midi.js";
@@ -491,10 +492,20 @@ function createPlayer(root) {
   const wake = () => ctx && ctx.state !== "running" && ctx.state !== "closed" && !document.hidden && ctx.resume().catch(() => {});
   for (const type of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) window.addEventListener(type, wake, { capture: true, passive: true });
 
-  /** The shown device as it is set now, for "Open in Audiotool" (open.js); null while it loads. */
+  /**
+   * The shown device as it is set now, for "Open in Audiotool" (open.js); null while it loads. A plugin's values are
+   * normalized, a native device's plain (its fields hold plain values).
+   */
   function snapshot() {
-    if (!shown || !root.dataset.plugin) return null;
-    return { plugin: root.dataset.plugin, name: root.dataset.name || shown.manifest.name, values: Object.fromEntries(shown.normalized), state: shown.customState };
+    if (!shown) return null;
+    const name = root.dataset.name || shown.manifest.name;
+    if (root.dataset.native) {
+      const params = new Map(shown.manifest.params.map((p) => [p.id, p]));
+      const values = Object.fromEntries([...shown.normalized].filter(([id]) => params.has(Number(id))).map(([id, n]) => [id, denormalize(params.get(Number(id)), n)]));
+      return { native: root.dataset.native, name, values, state: shown.customState };
+    }
+    if (!root.dataset.plugin) return null;
+    return { plugin: root.dataset.plugin, name, values: Object.fromEntries(shown.normalized), state: shown.customState };
   }
 
   load(root.dataset);

@@ -205,6 +205,7 @@ ${main}
       isEffect(id) ? `data-loops="${(d.loops ?? ["mix", "drums", "pad"]).join(",")}"` : "",
       `data-loop-base="${up}media/loops/"`,
       d.plugin ? `data-plugin="${d.plugin}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
+      d.local ? `data-native="${id}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
       `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
     ].filter(Boolean).join(" ");
     return `<section ${attrs}>
