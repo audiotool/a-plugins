@@ -553,7 +553,7 @@ export const DEVICES = {
       "The coloured buttons recall the factory sounds in one click. Play it as the kick in a pattern, as a tuned sub bass, or layer it under another kick for weight.",
     ],
     specs: [
-      ["Voices", "Eight"],
+      ["Voices", "One"],
       ["Body", "Tune, decay, pitch drop and pitch decay"],
       ["Attack", "Click"],
       ["Character", "Drive and tone"],
