@@ -1,6 +1,6 @@
 {
   "note": "Written by scripts/build.mjs; do not edit.",
-  "player": "a3db1f51",
+  "player": "13b1cf7d",
   "devices": {
     "quack": {
       "plugin": "9288d0d4-f7b8-4ed2-b012-d9b358a0435c",
@@ -315,18 +315,18 @@
     },
     "bd8": {
       "plugin": "f62f8b57-1e24-4789-b4ac-9a34ca2e9844",
-      "asset": "468b8f86-9ec9-4357-a805-4c4674083fd4",
+      "asset": "da121ad3-1a33-4b64-a524-addf3424074e",
       "template": "49ae1e93-c446-4e9c-a978-2f4b5787f99b",
       "size": [
         1200,
         495
       ],
       "manifest": {
-        "version": "468b8f86-9ec9-4357-a805-4c4674083fd4"
+        "version": "da121ad3-1a33-4b64-a524-addf3424074e"
       },
       "tour": {
         "steps": 3,
-        "bytes": 69488,
+        "bytes": 69848,
         "ratio": "1242 / 512"
       }
     },

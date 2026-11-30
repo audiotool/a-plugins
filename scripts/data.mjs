@@ -553,7 +553,7 @@ export const DEVICES = {
 
   bd8: {
     plugin: "f62f8b57-1e24-4789-b4ac-9a34ca2e9844",
-    asset: "468b8f86-9ec9-4357-a805-4c4674083fd4",
+    asset: "da121ad3-1a33-4b64-a524-addf3424074e",
     name: "Bass Drum 8",
     navLabel: "Bass Drum 8",
     author: "olosch",
@@ -569,7 +569,7 @@ export const DEVICES = {
       "The coloured buttons recall the factory sounds in one click. Play it as the kick in a pattern, as a tuned sub bass, or layer it under another kick for weight.",
     ],
     specs: [
-      ["Voices", "Eight"],
+      ["Voices", "One"],
       ["Body", "Tune, decay, pitch drop and pitch decay"],
       ["Attack", "Click"],
       ["Character", "Drive and tone"],
