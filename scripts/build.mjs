@@ -14,6 +14,8 @@
 //   new project with the device as set on the page (player/studio.js, where the sign-in can return: LOGIN_ORIGINS),
 //   else the device's template (scripts/templates.json, scripts/templates.mjs) or, until it has one, its plugin page.
 //
+// - The sitemap and a 1200×630 share card per device for link previews (scripts/seo.mjs).
+//
 // The loops for the effects come from scripts/samples.mjs. Generated files are committed; hosting needs no build.
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -22,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { build } from "esbuild";
 import { DEVICES, EFFECTS, INSTRUMENTS, LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, MOVED, ORIGIN } from "./data.mjs";
+import { SHARE_SIZE, shareImage, writeSeo } from "./seo.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");
@@ -44,7 +47,15 @@ const pluginUrl = (d) => `https://www.audiotool.com/plugin/${d.plugin}`;
 const userUrl = (d) => `https://www.audiotool.com/user/${d.author}`;
 const templates = existsSync(join(root, "scripts", "templates.json")) ? JSON.parse(readFileSync(join(root, "scripts", "templates.json"), "utf8")) : {};
 const templateOf = (id) => DEVICES[id].template ?? templates[id] ?? null;
-const openUrl = (id) => (templateOf(id) ? `https://www.audiotool.com/studio?template=${templateOf(id)}` : pluginUrl(DEVICES[id]));
+/** Tagged so Audiotool's analytics count visits and signups from this site, per device (player/open.js passes a
+ * visitor's own tags on instead). */
+const UTM = { utm_source: "a-plugins", utm_medium: "referral", utm_campaign: "plugins" };
+const tagged = (href, id) => {
+  const url = new URL(href);
+  for (const [k, v] of Object.entries({ ...UTM, utm_content: id })) url.searchParams.set(k, v);
+  return url.href;
+};
+const openUrl = (id) => tagged(templateOf(id) ? `https://www.audiotool.com/studio?template=${templateOf(id)}` : pluginUrl(DEVICES[id]), id);
 const isEffect = (id) => EFFECTS.includes(id);
 async function rpc(method, body) {
   const res = await fetch(`${RPC}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -356,7 +367,9 @@ function head({ title, description, url, image, extra = "", ld, up }) {
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${esc(image)}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image:width" content="${SHARE_SIZE[0]}" />
+  <meta property="og:image:height" content="${SHARE_SIZE[1]}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#121116" />
   <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="${up}site.css?v=${versions.css}" />
@@ -427,8 +440,8 @@ function devicePage(id, info, home = false) {
   // Audiotool's sign-in returns to the start page with ?code; the page that opened the tab reads it and moves the tab on.
   const returning = home ? `\n  <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>` : "";
   const pageHead = `<div id="page-head" hidden></div>`;
-  const open = `<a class="btn" href="${openUrl(id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>`;
-  return `${head({ title, description, url, image: `${ORIGIN}/${info.cover}`, ld, up, extra: `\n  <link rel="stylesheet" href="${up}play/player.css?v=${versions.player}" />${returning}` })}
+  const open = `<a class="btn" href="${esc(openUrl(id))}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>`;
+  return `${head({ title, description, url, image: `${ORIGIN}/${shareImage(id)}`, ld, up, extra: `\n  <link rel="stylesheet" href="${up}play/player.css?v=${versions.player}" />${returning}` })}
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
@@ -591,5 +604,6 @@ for (const [old, id] of Object.entries(MOVED)) {
 <a href="../${id}/">${esc(DEVICES[id].name)}</a>
 `);
 }
+writeSeo(ids);
 const missing = ids.filter((id) => !templateOf(id));
 console.log(`site: player ${versions.player}; ${ids.length} device pages and the start page${missing.length ? `; no template yet (plugin page instead): ${missing.join(", ")}` : ""}`);

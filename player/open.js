@@ -35,9 +35,43 @@ function loadStudio(src) {
   return studio;
 }
 
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+const UTM_STORE = "a-plugins-utm";
+
+/** The tags of the link the visitor came in by (a post, a newsletter), kept for the tab across in-place switches. */
+function incomingUtm() {
+  const q = new URLSearchParams(location.search);
+  const found = UTM_KEYS.filter((k) => q.get(k)).map((k) => [k, q.get(k)]);
+  try {
+    if (found.length) sessionStorage.setItem(UTM_STORE, JSON.stringify(found));
+    else return JSON.parse(sessionStorage.getItem(UTM_STORE) || "[]");
+  } catch {
+    // no sessionStorage: only this page's tags
+  }
+  return found;
+}
+
+/** The buttons carry the build's tags (source a-plugins, the device as content); a visitor's own tags replace them, so a
+ * signup counts for the post that brought them. The device stays as content unless the link named its own. */
+function forwardUtm() {
+  const utm = incomingUtm();
+  if (!utm.length) return;
+  const retag = (e) => {
+    const a = e.target.closest?.("a[data-cta]");
+    if (!a) return;
+    const url = new URL(a.href);
+    for (const k of UTM_KEYS) if (k !== "utm_content") url.searchParams.delete(k);
+    for (const [k, v] of utm) url.searchParams.set(k, v);
+    a.href = url.href;
+  };
+  // A middle click or the context menu's "open in new tab" opens the link without a click event.
+  for (const type of ["click", "auxclick", "contextmenu"]) document.addEventListener(type, retag, true);
+}
+
 /** `player.snapshot()` gives the shown device's plugin, name, normalized values and custom state. */
 export function installOpen(player) {
   const { root } = player;
+  forwardUtm();
   const studioSrc = () => `${new URL(root.dataset.base, location.href).href}studio.js?v=${root.dataset.build || ""}`;
   const redirectUri = () => new URL("../", new URL(root.dataset.base, location.href)).href;
   if (loginAvailable(root)) document.documentElement.classList.add("can-login");
