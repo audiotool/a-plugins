@@ -107,6 +107,11 @@
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/aurora/0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://audiotool.github.io/a-plugins/quasar/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/quasar/0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://audiotool.github.io/a-plugins/teeth/</loc>
     <lastmod>2026-11-27</lastmod>
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/teeth/0.webp</image:loc></image:image>

@@ -319,6 +319,23 @@
         "ratio": "1242 / 543"
       }
     },
+    "quasar": {
+      "plugin": null,
+      "asset": "la22bc37",
+      "template": null,
+      "size": [
+        800,
+        600
+      ],
+      "manifest": {
+        "version": "la22bc37"
+      },
+      "tour": {
+        "steps": 7,
+        "bytes": 103998,
+        "ratio": "1242 / 932"
+      }
+    },
     "teeth": {
       "plugin": "2a97edfe-3106-4976-837a-6bf6aa4004a2",
       "asset": "35c97d41-bc51-4524-ae5d-d98de63b8c0f",

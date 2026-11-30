@@ -18,7 +18,7 @@ export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["quasar", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -1054,6 +1054,39 @@ export const DEVICES = {
       { title: "Patterns", body: "Eight patterns; right-click one to copy it or paste into it.", box: [40, 54, 334, 40] },
       { title: "Clear and groove", body: "<strong>Clear</strong> empties the pattern; <strong>groove</strong> gives it a shuffle.", box: [376, 55, 334, 40] },
       { title: "The grid", body: "Each column is a step, each row a note of the scale, high at the top.", box: [40, 100, 670, 670] },
+    ],
+  },
+  quasar: {
+    plugin: null,
+    local: "../native-nxs/quasar/quasar.fmx",
+    name: "Quasar",
+    navLabel: "Quasar",
+    author: "Audiotool",
+    kind: "Plate reverb",
+    keys: "off",
+    loops: ["voice", "drums", "pluck"],
+    lede: "Audiotool's own plate reverb: from a tight room on drums to a cathedral or an endless pad, with filters in front and a slow wobble.",
+    card: "A plate reverb from tight rooms to endless pads.",
+    about: [
+      "Quasar is the plate reverb from Audiotool's studio as a plugin. A pre-delay of up to a second, then a low pass and a high pass with 12 to 48 dB slopes shape what goes in.",
+      "Decay sets how long the plate rings, up to endless; damp darkens the tail. Input and tank diffusion turn the reflections from grainy echoes into a smooth wash, and a vibrato moves the tail for chorus-like or seasick spaces.",
+      "Dry and wet levels set the balance, so it works as an insert or as a send.",
+    ],
+    specs: [
+      ["Type", "Stereo plate reverb"],
+      ["Pre-delay", "Up to 1 s"],
+      ["Filters", "Low pass and high pass, 12 to 48 dB"],
+      ["Tail", "Decay, damp, input and tank diffusion"],
+      ["Movement", "Vibrato amount and rate"],
+    ],
+    tour: [
+      { title: "Quasar", body: "A <strong>plate reverb</strong>.\nPick a loop above the device and press Play." },
+      { title: "The tail", body: "<strong>Decay</strong> sets how long the plate rings, pre-delay when it starts, damp how dark it gets.", box: [238, 225, 322, 116] },
+      { title: "Diffusion", body: "Input and tank diffusion: from grainy single echoes to a smooth wash.", box: [64, 48, 193, 129] },
+      { title: "Filters", body: "High pass and low pass in front of the reverb, 12 to 48 dB.", box: [64, 396, 193, 161] },
+      { title: "Vibrato", body: "Moves the tail: a little for chorus-like width, a lot for a seasick wobble.", box: [541, 396, 193, 129] },
+      { title: "Output", body: "Dry and wet levels; dry off makes it a send effect.", box: [541, 48, 193, 129] },
+      { title: "Bypass", body: "Compare with and without the reverb.", box: [341, 441, 119, 45] },
     ],
   },
   heisenberg: {
