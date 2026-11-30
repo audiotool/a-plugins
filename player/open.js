@@ -56,18 +56,16 @@ function incomingUtm() {
 function forwardUtm() {
   const utm = incomingUtm();
   if (!utm.length) return;
-  document.addEventListener(
-    "click",
-    (e) => {
-      const a = e.target.closest?.("a[data-cta]");
-      if (!a) return;
-      const url = new URL(a.href);
-      for (const k of UTM_KEYS) if (k !== "utm_content") url.searchParams.delete(k);
-      for (const [k, v] of utm) url.searchParams.set(k, v);
-      a.href = url.href;
-    },
-    true,
-  );
+  const retag = (e) => {
+    const a = e.target.closest?.("a[data-cta]");
+    if (!a) return;
+    const url = new URL(a.href);
+    for (const k of UTM_KEYS) if (k !== "utm_content") url.searchParams.delete(k);
+    for (const [k, v] of utm) url.searchParams.set(k, v);
+    a.href = url.href;
+  };
+  // A middle click or the context menu's "open in new tab" opens the link without a click event.
+  for (const type of ["click", "auxclick", "contextmenu"]) document.addEventListener(type, retag, true);
 }
 
 /** `player.snapshot()` gives the shown device's plugin, name, normalized values and custom state. */
