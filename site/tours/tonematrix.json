@@ -1,0 +1,54 @@
+{
+  "device": "tonematrix",
+  "name": "Tonematrix",
+  "source": "../native-nxs/tonematrix/tonematrix.fmx · lc28ad7a",
+  "size": {
+    "width": 1242,
+    "height": 1329
+  },
+  "steps": [
+    {
+      "title": "Tonematrix",
+      "body": "A <strong>16 × 16 grid of tones</strong> that plays itself.\nClick cells to switch them on.",
+      "viewLabel": "Overview",
+      "image": "tonematrix/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Patterns",
+      "body": "Eight patterns; right-click one to copy it or paste into it.",
+      "viewLabel": "Tonematrix",
+      "image": "tonematrix/1.webp",
+      "hole": {
+        "x": 5.28,
+        "y": 6.66,
+        "w": 44.06,
+        "h": 4.93
+      }
+    },
+    {
+      "title": "Clear and groove",
+      "body": "<strong>Clear</strong> empties the pattern; <strong>groove</strong> gives it a shuffle.",
+      "viewLabel": "Tonematrix",
+      "image": "tonematrix/2.webp",
+      "hole": {
+        "x": 49.6,
+        "y": 6.78,
+        "w": 44.06,
+        "h": 4.93
+      }
+    },
+    {
+      "title": "The grid",
+      "body": "Each column is a step, each row a note of the scale, high at the top.",
+      "viewLabel": "Tonematrix",
+      "image": "tonematrix/3.webp",
+      "hole": {
+        "x": 5.28,
+        "y": 12.33,
+        "w": 88.39,
+        "h": 82.61
+      }
+    }
+  ]
+}

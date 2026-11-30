@@ -15,7 +15,7 @@
       },
       "tour": {
         "steps": 10,
-        "bytes": 316466,
+        "bytes": 316502,
         "ratio": "1242 / 739"
       }
     },
@@ -33,6 +33,23 @@
       "tour": {
         "steps": 13,
         "ratio": "1242 / 642"
+      }
+    },
+    "tonematrix": {
+      "plugin": null,
+      "asset": "lc28ad7a",
+      "template": null,
+      "size": [
+        758,
+        811
+      ],
+      "manifest": {
+        "version": "lc28ad7a"
+      },
+      "tour": {
+        "steps": 4,
+        "bytes": 57154,
+        "ratio": "1242 / 1329"
       }
     },
     "cascade": {
@@ -65,7 +82,7 @@
       },
       "tour": {
         "steps": 8,
-        "bytes": 259274,
+        "bytes": 259300,
         "ratio": "1242 / 512"
       }
     },
@@ -150,7 +167,7 @@
       },
       "tour": {
         "steps": 7,
-        "bytes": 307862,
+        "bytes": 307810,
         "ratio": "1242 / 931"
       }
     },
@@ -167,7 +184,7 @@
       },
       "tour": {
         "steps": 5,
-        "bytes": 277650,
+        "bytes": 277406,
         "ratio": "1242 / 1242"
       }
     },
@@ -190,7 +207,7 @@
       },
       "tour": {
         "steps": 6,
-        "bytes": 286648,
+        "bytes": 286912,
         "ratio": "1242 / 953"
       }
     },
@@ -264,7 +281,7 @@
       },
       "tour": {
         "steps": 8,
-        "bytes": 183008,
+        "bytes": 183044,
         "ratio": "1242 / 789"
       }
     },
@@ -281,7 +298,7 @@
       },
       "tour": {
         "steps": 5,
-        "bytes": 98102,
+        "bytes": 98116,
         "ratio": "1242 / 743"
       }
     },
@@ -315,7 +332,7 @@
       },
       "tour": {
         "steps": 8,
-        "bytes": 205412,
+        "bytes": 205294,
         "ratio": "1242 / 730"
       }
     },
@@ -332,7 +349,7 @@
       },
       "tour": {
         "steps": 5,
-        "bytes": 81950,
+        "bytes": 82206,
         "ratio": "1242 / 743"
       }
     },
@@ -372,7 +389,7 @@
       },
       "tour": {
         "steps": 5,
-        "bytes": 81758,
+        "bytes": 81860,
         "ratio": "1242 / 532"
       }
     },
@@ -502,7 +519,7 @@
       },
       "tour": {
         "steps": 6,
-        "bytes": 195772,
+        "bytes": 194910,
         "ratio": "1242 / 932"
       }
     },
@@ -515,12 +532,18 @@
         800
       ],
       "manifest": {
-        "version": "ea0f666f-353a-467a-aa95-def189a4fef1"
+        "version": "ea0f666f-353a-467a-aa95-def189a4fef1",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 27370,
-        "ratio": "1242 / 828"
+        "bytes": 43424,
+        "ratio": "1242 / 932"
       }
     },
     "fearful-gain": {
@@ -532,12 +555,18 @@
         800
       ],
       "manifest": {
-        "version": "f3a480e2-8b40-4ef4-b986-169f23804f62"
+        "version": "f3a480e2-8b40-4ef4-b986-169f23804f62",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 6916,
-        "ratio": "1242 / 828"
+        "bytes": 10128,
+        "ratio": "1242 / 932"
       }
     },
     "brachinski": {
@@ -665,7 +694,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 58148,
+        "bytes": 57352,
         "ratio": "1242 / 776"
       }
     },
@@ -899,12 +928,18 @@
         800
       ],
       "manifest": {
-        "version": "d8c8f625-7fa4-4d73-abb6-9e0366d45712"
+        "version": "d8c8f625-7fa4-4d73-abb6-9e0366d45712",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 32504,
-        "ratio": "1242 / 828"
+        "bytes": 52150,
+        "ratio": "1242 / 932"
       }
     },
     "kickass-drum-kit": {
@@ -920,7 +955,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 54640,
+        "bytes": 54304,
         "ratio": "1242 / 725"
       }
     },
@@ -1018,12 +1053,18 @@
         800
       ],
       "manifest": {
-        "version": "8c148e46-c108-433c-8a8a-aece36e38a47"
+        "version": "8c148e46-c108-433c-8a8a-aece36e38a47",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 15994,
-        "ratio": "1242 / 828"
+        "bytes": 23968,
+        "ratio": "1242 / 932"
       }
     },
     "stompinski-ii-v0-2-2": {
@@ -1073,7 +1114,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 33570,
+        "bytes": 33584,
         "ratio": "1242 / 1644"
       }
     },
@@ -1120,12 +1161,18 @@
         800
       ],
       "manifest": {
-        "version": "e6c4abd0-f2fa-43ec-8fee-b49b92f62e17"
+        "version": "e6c4abd0-f2fa-43ec-8fee-b49b92f62e17",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 31498,
-        "ratio": "1242 / 828"
+        "bytes": 47586,
+        "ratio": "1242 / 932"
       }
     },
     "brick-wall-limiter": {
@@ -1154,12 +1201,18 @@
         800
       ],
       "manifest": {
-        "version": "d27fa27c-7682-4589-89c9-437d6d15488d"
+        "version": "d27fa27c-7682-4589-89c9-437d6d15488d",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 10036,
-        "ratio": "1242 / 828"
+        "bytes": 14218,
+        "ratio": "1242 / 932"
       }
     },
     "final-cat-pro": {
@@ -1226,7 +1279,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 155780,
+        "bytes": 155828,
         "ratio": "1242 / 800"
       }
     },
@@ -1239,12 +1292,18 @@
         800
       ],
       "manifest": {
-        "version": "c35cebc2-a9be-4bce-9c44-40d8e533b1ba"
+        "version": "c35cebc2-a9be-4bce-9c44-40d8e533b1ba",
+        "crop": [
+          0,
+          0,
+          0,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 21824,
-        "ratio": "1242 / 828"
+        "bytes": 21016,
+        "ratio": "1242 / 621"
       }
     },
     "nxs-synth": {
@@ -1256,12 +1315,18 @@
         800
       ],
       "manifest": {
-        "version": "42bc21cb-1e91-4624-899f-7e8d2718601a"
+        "version": "42bc21cb-1e91-4624-899f-7e8d2718601a",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 27110,
-        "ratio": "1242 / 828"
+        "bytes": 40178,
+        "ratio": "1242 / 932"
       }
     },
     "paintballs": {
@@ -1273,12 +1338,18 @@
         800
       ],
       "manifest": {
-        "version": "05fdda46-ccbf-4c3b-baae-e0970ea372dd"
+        "version": "05fdda46-ccbf-4c3b-baae-e0970ea372dd",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 9306,
-        "ratio": "1242 / 828"
+        "bytes": 12162,
+        "ratio": "1242 / 932"
       }
     },
     "schimmer": {
@@ -1290,12 +1361,18 @@
         800
       ],
       "manifest": {
-        "version": "2cf9bfe1-ea8b-410d-8db2-8c656e35a0f5"
+        "version": "2cf9bfe1-ea8b-410d-8db2-8c656e35a0f5",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 35908,
-        "ratio": "1242 / 828"
+        "bytes": 54512,
+        "ratio": "1242 / 932"
       }
     },
     "sedere-di-gatto": {
@@ -1324,12 +1401,18 @@
         800
       ],
       "manifest": {
-        "version": "1193d960-a1bf-4e9d-b3c6-7b90bdafe5d1"
+        "version": "1193d960-a1bf-4e9d-b3c6-7b90bdafe5d1",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 7172,
-        "ratio": "1242 / 828"
+        "bytes": 9544,
+        "ratio": "1242 / 932"
       }
     },
     "sinusoidal-waveshaper": {
@@ -1341,12 +1424,18 @@
         800
       ],
       "manifest": {
-        "version": "29a48a5e-84f4-4a63-a2ef-873983911612"
+        "version": "29a48a5e-84f4-4a63-a2ef-873983911612",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 13278,
-        "ratio": "1242 / 828"
+        "bytes": 18862,
+        "ratio": "1242 / 932"
       }
     },
     "snadpad-xy-performance-fx": {
@@ -1375,12 +1464,18 @@
         800
       ],
       "manifest": {
-        "version": "75bd4506-e5ce-4e9d-aad9-038e67052a4a"
+        "version": "75bd4506-e5ce-4e9d-aad9-038e67052a4a",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 36488,
-        "ratio": "1242 / 828"
+        "bytes": 55168,
+        "ratio": "1242 / 932"
       }
     },
     "bassmaschine": {
@@ -1392,12 +1487,18 @@
         800
       ],
       "manifest": {
-        "version": "97430a79-78e5-4cdb-9d2e-e37246ca09eb"
+        "version": "97430a79-78e5-4cdb-9d2e-e37246ca09eb",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 31186,
-        "ratio": "1242 / 828"
+        "bytes": 47588,
+        "ratio": "1242 / 932"
       }
     },
     "de-esser": {
@@ -1477,12 +1578,18 @@
         800
       ],
       "manifest": {
-        "version": "fd391689-b0af-4e41-9963-cc31676cb1a2"
+        "version": "fd391689-b0af-4e41-9963-cc31676cb1a2",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 17844,
-        "ratio": "1242 / 828"
+        "bytes": 25238,
+        "ratio": "1242 / 932"
       }
     },
     "octaver": {
@@ -1528,12 +1635,18 @@
         800
       ],
       "manifest": {
-        "version": "39b21e82-1fef-44ad-943e-f335d2abd8b9"
+        "version": "39b21e82-1fef-44ad-943e-f335d2abd8b9",
+        "crop": [
+          0,
+          0,
+          399,
+          199
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 21858,
-        "ratio": "1242 / 828"
+        "bytes": 32812,
+        "ratio": "1242 / 932"
       }
     },
     "rotary-speaker": {
@@ -1549,7 +1662,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 41194,
+        "bytes": 41082,
         "ratio": "1242 / 621"
       }
     },
@@ -1596,12 +1709,18 @@
         800
       ],
       "manifest": {
-        "version": "d28fc32f-f856-45a9-8063-0e43e7254487"
+        "version": "d28fc32f-f856-45a9-8063-0e43e7254487",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 21430,
-        "ratio": "1242 / 828"
+        "bytes": 30204,
+        "ratio": "1242 / 932"
       }
     },
     "vari-mu": {
@@ -1634,7 +1753,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 34492,
+        "bytes": 34614,
         "ratio": "1242 / 745"
       }
     },
@@ -1647,12 +1766,18 @@
         800
       ],
       "manifest": {
-        "version": "3307690f-e5d7-468e-86ae-da9d54a152bd"
+        "version": "3307690f-e5d7-468e-86ae-da9d54a152bd",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 20544,
-        "ratio": "1242 / 828"
+        "bytes": 30642,
+        "ratio": "1242 / 932"
       }
     },
     "drum-gate": {
@@ -1681,12 +1806,18 @@
         800
       ],
       "manifest": {
-        "version": "33361322-c000-4021-b161-2596fe7590b9"
+        "version": "33361322-c000-4021-b161-2596fe7590b9",
+        "crop": [
+          0,
+          0,
+          394,
+          194
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 28044,
-        "ratio": "1242 / 828"
+        "bytes": 41762,
+        "ratio": "1242 / 934"
       }
     },
     "got-the-spins": {
@@ -1702,7 +1833,7 @@
       },
       "tour": {
         "steps": 1,
-        "bytes": 147244,
+        "bytes": 147546,
         "ratio": "1242 / 800"
       }
     },
@@ -1715,12 +1846,18 @@
         800
       ],
       "manifest": {
-        "version": "28bd1709-5d64-448d-9e51-366f4c2dfd2f"
+        "version": "28bd1709-5d64-448d-9e51-366f4c2dfd2f",
+        "crop": [
+          0,
+          0,
+          400,
+          200
+        ]
       },
       "tour": {
         "steps": 1,
-        "bytes": 20560,
-        "ratio": "1242 / 828"
+        "bytes": 29418,
+        "ratio": "1242 / 932"
       }
     },
     "mf-12-phaser": {

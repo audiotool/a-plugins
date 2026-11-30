@@ -6,6 +6,8 @@
 // asset. A step without a box is the overview. `start` clicks (same pixels) run once in a headless host; the parameter
 // values and custom state the interface sends meanwhile become the page's start sound. `nitida` takes the device and
 // its tour from the Nitida site (Plugin_Test/site) instead: its own build with the start preset and a finished tour.
+// `local` plays an .fmx from disk (a path from the repo root) that is not in the registry yet; `state` is its custom
+// state at the start.
 
 export const ORIGIN = "https://audiotool.github.io/a-plugins";
 /** Origins Audiotool's sign-in may return to (redirect addresses of the app 83100fb3, any port on 127.0.0.1). The
@@ -13,7 +15,7 @@ export const ORIGIN = "https://audiotool.github.io/a-plugins";
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
-export const INSTRUMENTS = ["quack", "nitidawt", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
+export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
 export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
@@ -29,6 +31,13 @@ export const LOOPS = {
   speech: "Spoken vocal",
   mix: "Full mix",
 };
+
+/** The Tonematrix's custom state with its first pattern set: the lit rows of each step (row 0 at the top). */
+function tonematrixState(steps) {
+  let p = "";
+  for (let i = 0; i < 8 * 16; i++) p += (i < 16 ? (steps[i] ?? []).reduce((m, r) => m | (1 << r), 0) : 0).toString(16).padStart(4, "0");
+  return { p, s: 0 };
+}
 
 export const DEVICES = {
   nitidawt: {
@@ -1016,6 +1025,35 @@ export const DEVICES = {
       { title: "Per band", body: "Gain, on and solo for each band.", box: [176, 606, 534, 94] },
       { title: "Floor and crossovers", body: "Below the <strong>up floor</strong> nothing is lifted, so noise stays down; the two crossover points split the bands.", box: [179, 710, 571, 60] },
       { title: "Presets", body: "Presets, live, look-ahead, clip and bypass.", box: [251, 16, 502, 44] },
+    ],
+  },
+  tonematrix: {
+    plugin: null,
+    local: "../native-nxs/tonematrix/tonematrix.fmx",
+    name: "Tonematrix",
+    navLabel: "Tonematrix",
+    author: "Audiotool",
+    kind: "Tone grid sequencer",
+    keys: "on",
+    state: tonematrixState({ 0: [15, 7], 2: [9], 4: [12, 6], 6: [8], 7: [10], 8: [14, 5], 10: [7], 12: [11, 6], 13: [8], 14: [9] }),
+    lede: "Audiotool's own grid of 16 by 16 tones: switch cells on, and the melody plays itself, in tune whatever you draw.",
+    card: "Draw a melody on a 16 × 16 grid; it plays itself, always in tune.",
+    about: [
+      "The Tonematrix is the grid from Audiotool's studio as a plugin: 16 steps across, 16 notes of a pentatonic scale from top to bottom. Each lit cell plays a soft sine bell on its step.",
+      "Click or drag across the grid to draw, and the lit cells ripple as the steps go by. Eight patterns hold eight ideas; groove gives the pattern a shuffle, and clear empties it.",
+      "Copy a pattern with Cmd or Ctrl+C and paste it with Cmd or Ctrl+V, or right-click a pattern button. The keyboard plays the same scale on top.",
+    ],
+    specs: [
+      ["Grid", "16 steps × 16 notes, pentatonic over three octaves"],
+      ["Patterns", "8, with copy and paste"],
+      ["Sound", "Sine bells with random pan"],
+      ["Groove", "Shuffle per pattern"],
+    ],
+    tour: [
+      { title: "Tonematrix", body: "A <strong>16 × 16 grid of tones</strong> that plays itself.\nClick cells to switch them on." },
+      { title: "Patterns", body: "Eight patterns; right-click one to copy it or paste into it.", box: [40, 54, 334, 40] },
+      { title: "Clear and groove", body: "<strong>Clear</strong> empties the pattern; <strong>groove</strong> gives it a shuffle.", box: [376, 55, 334, 40] },
+      { title: "The grid", body: "Each column is a step, each row a note of the scale, high at the top.", box: [40, 100, 670, 670] },
     ],
   },
   "nitida-fx": {

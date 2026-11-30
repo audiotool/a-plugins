@@ -102,7 +102,7 @@ const client = await createAudiotoolClient({ auth: { getToken: async () => `Bear
 const { projectTemplate: wt } = await rpc("audiotool.projecttemplate.v1.ProjectTemplateService/GetProjectTemplate", { name: WT_TEMPLATE });
 
 for (const [id, d] of Object.entries(DEVICES)) {
-  if (only && !only.includes(id)) continue;
+  if ((only && !only.includes(id)) || d.local) continue;
   if (d.template) {
     list[id] = d.template;
     continue;

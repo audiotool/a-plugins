@@ -1,12 +1,15 @@
 // Every device of the site in one list: the curated ones (data.mjs DEVICES, featured in the menus when they are in
 // INSTRUMENTS or EFFECTS) and every other public plugin from the registry snapshot (scripts/catalog.json), whose page
 // text comes from its registry description.
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AUTO, DAY_ONE, DEVICES, EFFECTS, INSTRUMENTS, PACKS, PICKS } from "./data.mjs";
 
-const catalogFile = join(dirname(fileURLToPath(import.meta.url)), "catalog.json");
+const here = dirname(fileURLToPath(import.meta.url));
+export const repoRoot = resolve(here, "..");
+const catalogFile = join(here, "catalog.json");
 export const catalog = existsSync(catalogFile) ? JSON.parse(readFileSync(catalogFile, "utf8")).plugins : [];
 const fromRegistry = new Map(catalog.map((p) => [p.id, p]));
 
@@ -151,6 +154,8 @@ for (const [id, d] of Object.entries(ALL)) {
   d.created = r?.created ?? null;
   d.tags = r?.tags ?? [];
   d.pack = Object.keys(PACKS).find((k) => PACKS[k].ids.includes(id)) ?? null;
+  // A local .fmx is versioned by its content, so a new build of it counts as a new asset.
+  if (d.local) d.asset = `l${createHash("sha1").update(readFileSync(resolve(repoRoot, d.local))).digest("hex").slice(0, 7)}`;
 }
 export const ids = Object.keys(ALL);
 export const isEffect = (id) => ALL[id].type === "effect";

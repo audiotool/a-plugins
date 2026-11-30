@@ -172,7 +172,7 @@ ${main}
 `;
   }
 
-  const likeButton = (id, cls = "like") => `<button type="button" class="${cls}" data-like="${ALL[id].plugin}" data-like-id="${id}" data-likes="${ALL[id].likes}" aria-pressed="false" aria-label="Like ${esc(ALL[id].name)}" title="Like">${HEART}<span class="like-n">${ALL[id].likes || ""}</span></button>`;
+  const likeButton = (id, cls = "like") => `<button type="button" class="${cls}" data-like="${ALL[id].plugin ?? `local:${id}`}" data-like-id="${id}" data-likes="${ALL[id].likes}" aria-pressed="false" aria-label="Like ${esc(ALL[id].name)}" title="Like">${HEART}<span class="like-n">${ALL[id].likes || ""}</span></button>`;
 
   /** A plugin as a card: cover, name, kind and maker, likes. The data attributes let site-ui.js filter and sort. */
   const card = (id, up, { level = 3, note = "" } = {}) => {
@@ -196,7 +196,7 @@ ${main}
       crop ? `data-crop="${crop.join(",")}"` : "",
       isEffect(id) ? `data-loops="${(d.loops ?? ["mix", "drums", "pad"]).join(",")}"` : "",
       `data-loop-base="${up}media/loops/"`,
-      `data-plugin="${d.plugin}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"`,
+      d.plugin ? `data-plugin="${d.plugin}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
       `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
     ].filter(Boolean).join(" ");
     return `<section ${attrs}>

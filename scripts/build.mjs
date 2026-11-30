@@ -49,7 +49,8 @@ const STUDIO_MAX_WIDTH = 1600;
 const pluginUrl = (d) => `https://www.audiotool.com/plugin/${d.plugin}`;
 const templates = existsSync(join(root, "scripts", "templates.json")) ? JSON.parse(readFileSync(join(root, "scripts", "templates.json"), "utf8")) : {};
 const templateOf = (id) => ALL[id].template ?? templates[id] ?? null;
-const openUrl = (id) => (templateOf(id) ? `https://www.audiotool.com/studio?template=${templateOf(id)}` : pluginUrl(ALL[id]));
+// A local device is not in the registry yet: its button opens the studio, where the native device is.
+const openUrl = (id) => (templateOf(id) ? `https://www.audiotool.com/studio?template=${templateOf(id)}` : ALL[id].local ? "https://www.audiotool.com/studio" : pluginUrl(ALL[id]));
 async function rpc(method, body) {
   const res = await fetch(`${RPC}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   if (!res.ok) throw new Error(`${method}: HTTP ${res.status}`);
@@ -58,6 +59,10 @@ async function rpc(method, body) {
 
 /** The plugin as the registry lists it, its cover, and its pinned .fmx (downloaded once; not for Nitida devices). */
 async function fetchPlugin(id, d) {
+  if (d.local) {
+    rmSync(join(coversOut, `${id}.webp`), { force: true });
+    return { cover: `media/covers/${id}.webp`, fmx: JSON.parse(readFileSync(resolve(root, d.local), "utf8")) };
+  }
   const { plugin } = await rpc("audiotool.plugin.v1.PluginService/GetPlugin", { name: `plugins/${d.plugin}` });
   const live = plugin.currentAsset?.split("/")[1];
   if (live !== d.asset) console.warn(`${id}: Audiotool now serves asset ${live}; the page stays on ${d.asset} until the data file pins the new one`);
@@ -101,7 +106,8 @@ function writeDevice(id, d, fmx, start) {
   const manifest = { id, name: fmx.name, type: fmx.type, version: d.asset, dsp: `${stem}.dsp.bin`, ui: `${stem}.ui.bin`, bytes: { dsp: dsp.length, ui: ui.length }, params };
   if (d.crop) manifest.crop = d.crop;
   if (start && Object.keys(start.values).length) manifest.start = start.values;
-  if (start && start.state !== undefined) manifest.customState = start.state;
+  const state = start?.state ?? d.state;
+  if (state !== undefined) manifest.customState = state;
   writeFileSync(join(devicesOut, `${id}.json`), JSON.stringify(manifest));
   return manifest;
 }
@@ -198,6 +204,47 @@ async function openHost(browser, tmp, id, html, manifest, start) {
   return { page, size: [Math.min(w, STUDIO_MAX_WIDTH), h], errors };
 }
 
+/** An interface that draws only part of the size it reports (a fixed layout in the top left, the rest transparent
+ *  page): the crop to the part it draws, or null. */
+async function autoCrop(page, size) {
+  await layoutHost(page, size);
+  await page.evaluate(() => (document.getElementById("c").style.background = "#f0f"));
+  await page.waitForTimeout(300);
+  const png = await page.locator("#c").screenshot({ type: "png" });
+  await page.evaluate(() => (document.getElementById("c").style.background = ""));
+  const box = await page.evaluate(async (b64) => {
+    const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+    const { width: w, height: h } = bmp;
+    const ctx = new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(bmp, 0, 0);
+    const px = ctx.getImageData(0, 0, w, h).data;
+    const at = (x, y) => (y * w + x) * 4;
+    // Only where the page is transparent does the host's magenta show, darkened at most by a shadow; an interface's own
+    // background keeps its margins.
+    const blank = (x, y) => {
+      const i = at(x, y);
+      return px[i + 1] < 40 && px[i] > 90 && Math.abs(px[i] - px[i + 2]) < 24;
+    };
+    for (let y = h - 16; y < h; y++) for (let x = w - 16; x < w; x++) if (!blank(x, y)) return null;
+    let right = 0, bottom = 0, left = w, top = h;
+    for (let y = 0; y < h; y += 2)
+      for (let x = 0; x < w; x += 2)
+        if (!blank(x, y)) {
+          if (x > right) right = x;
+          if (y > bottom) bottom = y;
+          if (x < left) left = x;
+          if (y < top) top = y;
+        }
+    return right > left ? { left, top, right: right + 2, bottom: bottom + 2, w, h } : null;
+  }, png.toString("base64"));
+  if (!box) return null;
+  const k = box.w / size[0];
+  const crop = [box.left, box.top, box.w - box.right, box.h - box.bottom].map((v) => Math.max(0, Math.floor(v / k)));
+  const keptW = size[0] - crop[0] - crop[2];
+  const keptH = size[1] - crop[1] - crop[3];
+  return keptW * keptH < 0.85 * size[0] * size[1] ? crop : null;
+}
+
 /** Sizes the host to the interface (cropped like on the page) and clicks the start clicks; returns the values sent. */
 async function recordStart(page, size, d) {
   await layoutHost(page, size, d.crop);
@@ -287,7 +334,7 @@ async function shootTour(page, id, d, size) {
       hole: hole ? { x: pct(hole.x, cw), y: pct(hole.y, ch), w: pct(hole.w, cw), h: pct(hole.h, ch) } : null,
     });
   }
-  writeFileSync(join(toursOut, `${id}.json`), JSON.stringify({ device: id, name: d.name, source: `plugins/${d.plugin} · pluginAssets/${d.asset}`, size: dims, steps }, null, 2) + "\n");
+  writeFileSync(join(toursOut, `${id}.json`), JSON.stringify({ device: id, name: d.name, source: d.local ? `${d.local} · ${d.asset}` : `plugins/${d.plugin} · pluginAssets/${d.asset}`, size: dims, steps }, null, 2) + "\n");
   return { steps: steps.length, bytes, ratio: `${dims.width} / ${dims.height}` };
 }
 
@@ -407,6 +454,14 @@ if (todo.length) {
       let manifest = writeDevice(id, d, fmx, null);
       let start = null;
       let host = await openHost(browser, tmp, id, html, manifest, null);
+      if (!d.crop) {
+        const crop = await autoCrop(host.page, host.size);
+        if (crop) {
+          d.crop = crop;
+          manifest = writeDevice(id, d, fmx, null);
+          console.log(`${id}: draws ${host.size[0] - crop[0] - crop[2]}×${host.size[1] - crop[1] - crop[3]} of ${host.size.join("×")}, cropped`);
+        }
+      }
       if (d.start) {
         start = await recordStart(host.page, host.size, d);
         await host.page.close();

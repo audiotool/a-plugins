@@ -44,7 +44,7 @@ let whoami = null;
 /** The like on Audiotool too, where the visitor signed in already; a failure leaves the like in this browser. */
 async function syncLike(plugin, on) {
   const token = audiotoolToken();
-  if (!token) return;
+  if (!token || plugin.startsWith("local:")) return;
   try {
     whoami ??= (await rpc("audiotool.auth.v1.AuthService/GetWhoami", {}, token)).whoami.userName;
     const parent = `plugins/${plugin}`;
