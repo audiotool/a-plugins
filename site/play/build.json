@@ -421,6 +421,40 @@
         "ratio": "720 / 1360"
       }
     },
+    "curve": {
+      "plugin": null,
+      "asset": "l54359b7",
+      "template": null,
+      "size": [
+        950,
+        600
+      ],
+      "manifest": {
+        "version": "l54359b7"
+      },
+      "tour": {
+        "steps": 6,
+        "bytes": 84194,
+        "ratio": "1242 / 784"
+      }
+    },
+    "auto-filter": {
+      "plugin": null,
+      "asset": "l4076697",
+      "template": null,
+      "size": [
+        600,
+        600
+      ],
+      "manifest": {
+        "version": "l4076697"
+      },
+      "tour": {
+        "steps": 7,
+        "bytes": 111398,
+        "ratio": "1200 / 1200"
+      }
+    },
     "exciter": {
       "plugin": null,
       "asset": "lcf24810",

@@ -20,7 +20,7 @@ export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "beatbox8", "beatbox9", "bassline", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["quasar", "pulsar", "stompbox", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["quasar", "pulsar", "stompbox", "curve", "auto-filter", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -1187,6 +1187,68 @@ export const DEVICES = {
       { title: "Power", body: "Lifts the band before it is shaped, up to 8 dB.", box: [52, 217, 60, 78] },
       { title: "Mix", body: "From a hint of air to an edgy crunch.", box: [132, 217, 60, 78] },
       { title: "Active", body: "Compare with and without the exciter.", box: [197, 5, 40, 31] },
+    ],
+  },
+  curve: {
+    plugin: null,
+    local: "../native-nxs/curve/curve.fmx",
+    name: "Curve",
+    navLabel: "Curve",
+    author: "Audiotool",
+    kind: "Seven-band equalizer",
+    keys: "off",
+    loops: ["mix", "drums", "voice"],
+    lede: "Audiotool's own equalizer: seven bands you drag right on the curve, with a live spectrum behind them.",
+    card: "Seven bands to drag on the curve, with a live spectrum.",
+    about: [
+      "Curve is the equalizer from Audiotool's studio as a plugin. A low cut and a high cut with up to 48 dB slopes and resonance, two shelves and three peaks: drag a handle to move a band's frequency and gain at once.",
+      "The curve shows the sum of all bands, and the spectrum behind it shows the sound before or after the EQ. Meters and an output gain keep the level in view.",
+    ],
+    specs: [
+      ["Bands", "Low and high cut, two shelves, three peaks"],
+      ["Slopes", "Cuts up to 48 dB per octave, with resonance"],
+      ["Display", "Response curve and spectrum, pre or post"],
+      ["Output", "Gain with level meters"],
+    ],
+    tour: [
+      { title: "Curve", body: "A <strong>seven-band equalizer</strong>.\nPick a loop above the device, press Play and drag the handles." },
+      { title: "The curve", body: "Drag a handle to move its band in <strong>frequency and gain</strong>; the line is the sum of all bands.", box: [11, 11, 775, 402] },
+      { title: "Spectrum", body: "Shows the sound before (pre) or after (post) the EQ.", box: [80, 11, 149, 31] },
+      { title: "Bands", body: "Each band's switch and values: low cut, low shelf, three peaks, high shelf and high cut. Drag a value or double-click to type.", box: [46, 434, 708, 132] },
+      { title: "Output", body: "Level meters and the output gain.", box: [826, 141, 88, 417] },
+      { title: "Bypass", body: "Compare with and without the EQ.", box: [895, 9, 47, 31] },
+    ],
+  },
+  "auto-filter": {
+    plugin: null,
+    local: "../native-nxs/auto-filter/auto-filter.fmx",
+    name: "Auto Filter",
+    navLabel: "Auto Filter",
+    author: "Audiotool",
+    kind: "Envelope filter",
+    keys: "off",
+    loops: ["drums", "bass", "keys"],
+    lede: "Audiotool's own envelope filter: the louder the sound, the further the filter opens, for funky wah, pumping and squelchy basses.",
+    card: "A filter that follows the sound: wah, pumping and squelch.",
+    about: [
+      "Auto Filter is the envelope filter from Audiotool's studio as a plugin. Whenever the sound crosses the threshold, the cutoff moves by the depth you set, shaped by attack, hold and release, and returns when it falls.",
+      "Low pass, high pass, band pass or notch, with resonance up to a squeal. Connect a side chain, and another track drives the filter instead.",
+      "The display shows the moving cutoff over a live spectrum; gain and mix set the output.",
+    ],
+    specs: [
+      ["Type", "Envelope-controlled filter"],
+      ["Modes", "Low pass, high pass, band pass, notch"],
+      ["Envelope", "Threshold, attack, hold, release, depth"],
+      ["Side chain", "Another track can drive the filter"],
+    ],
+    tour: [
+      { title: "Auto Filter", body: "An <strong>envelope filter</strong>.\nPick a loop above the device and press Play." },
+      { title: "Display", body: "The cutoff moving with the sound, over a live spectrum.", box: [12, 12, 577, 283] },
+      { title: "Spectrum", body: "Off, before or after the filter.", box: [395, 12, 145, 27] },
+      { title: "Envelope", body: "Above the <strong>threshold</strong> the filter moves; attack, hold and release shape how.", box: [12, 306, 165, 282] },
+      { title: "Filter", body: "Low pass or high pass, opening or closing; <strong>cutoff</strong>, resonance and how far it moves.", box: [190, 306, 270, 282] },
+      { title: "Output", body: "Gain and the mix of filtered and dry sound.", box: [495, 415, 70, 165] },
+      { title: "Bypass", body: "Compare with and without the filter.", box: [547, 7, 43, 29] },
     ],
   },
   beatbox8: {

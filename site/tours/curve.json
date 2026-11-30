@@ -1,0 +1,78 @@
+{
+  "device": "curve",
+  "name": "Curve",
+  "source": "../native-nxs/curve/curve.fmx · l54359b7",
+  "size": {
+    "width": 1242,
+    "height": 784
+  },
+  "steps": [
+    {
+      "title": "Curve",
+      "body": "A <strong>seven-band equalizer</strong>.\nPick a loop above the device, press Play and drag the handles.",
+      "viewLabel": "Overview",
+      "image": "curve/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The curve",
+      "body": "Drag a handle to move its band in <strong>frequency and gain</strong>; the line is the sum of all bands.",
+      "viewLabel": "Curve",
+      "image": "curve/1.webp",
+      "hole": {
+        "x": 1.16,
+        "y": 1.83,
+        "w": 81.58,
+        "h": 67
+      }
+    },
+    {
+      "title": "Spectrum",
+      "body": "Shows the sound before (pre) or after (post) the EQ.",
+      "viewLabel": "Curve",
+      "image": "curve/2.webp",
+      "hole": {
+        "x": 8.42,
+        "y": 1.83,
+        "w": 15.68,
+        "h": 5.17
+      }
+    },
+    {
+      "title": "Bands",
+      "body": "Each band's switch and values: low cut, low shelf, three peaks, high shelf and high cut. Drag a value or double-click to type.",
+      "viewLabel": "Curve",
+      "image": "curve/3.webp",
+      "hole": {
+        "x": 4.84,
+        "y": 72.33,
+        "w": 74.53,
+        "h": 22
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Level meters and the output gain.",
+      "viewLabel": "Curve",
+      "image": "curve/4.webp",
+      "hole": {
+        "x": 86.95,
+        "y": 23.5,
+        "w": 9.26,
+        "h": 69.5
+      }
+    },
+    {
+      "title": "Bypass",
+      "body": "Compare with and without the EQ.",
+      "viewLabel": "Curve",
+      "image": "curve/5.webp",
+      "hole": {
+        "x": 94.21,
+        "y": 1.5,
+        "w": 4.95,
+        "h": 5.17
+      }
+    }
+  ]
+}

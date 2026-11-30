@@ -1,0 +1,90 @@
+{
+  "device": "auto-filter",
+  "name": "Auto Filter",
+  "source": "../native-nxs/auto-filter/auto-filter.fmx · l4076697",
+  "size": {
+    "width": 1200,
+    "height": 1200
+  },
+  "steps": [
+    {
+      "title": "Auto Filter",
+      "body": "An <strong>envelope filter</strong>.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "auto-filter/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Display",
+      "body": "The cutoff moving with the sound, over a live spectrum.",
+      "viewLabel": "Auto Filter",
+      "image": "auto-filter/1.webp",
+      "hole": {
+        "x": 2,
+        "y": 2,
+        "w": 96.17,
+        "h": 47.17
+      }
+    },
+    {
+      "title": "Spectrum",
+      "body": "Off, before or after the filter.",
+      "viewLabel": "Auto Filter",
+      "image": "auto-filter/2.webp",
+      "hole": {
+        "x": 65.83,
+        "y": 2,
+        "w": 24.17,
+        "h": 4.5
+      }
+    },
+    {
+      "title": "Envelope",
+      "body": "Above the <strong>threshold</strong> the filter moves; attack, hold and release shape how.",
+      "viewLabel": "Auto Filter",
+      "image": "auto-filter/3.webp",
+      "hole": {
+        "x": 2,
+        "y": 51,
+        "w": 27.5,
+        "h": 47
+      }
+    },
+    {
+      "title": "Filter",
+      "body": "Low pass or high pass, opening or closing; <strong>cutoff</strong>, resonance and how far it moves.",
+      "viewLabel": "Auto Filter",
+      "image": "auto-filter/4.webp",
+      "hole": {
+        "x": 31.67,
+        "y": 51,
+        "w": 45,
+        "h": 47
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Gain and the mix of filtered and dry sound.",
+      "viewLabel": "Auto Filter",
+      "image": "auto-filter/5.webp",
+      "hole": {
+        "x": 82.5,
+        "y": 69.17,
+        "w": 11.67,
+        "h": 27.5
+      }
+    },
+    {
+      "title": "Bypass",
+      "body": "Compare with and without the filter.",
+      "viewLabel": "Auto Filter",
+      "image": "auto-filter/6.webp",
+      "hole": {
+        "x": 91.17,
+        "y": 1.17,
+        "w": 7.17,
+        "h": 4.83
+      }
+    }
+  ]
+}
