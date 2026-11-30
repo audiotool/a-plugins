@@ -489,6 +489,40 @@
         "ratio": "1200 / 1200"
       }
     },
+    "waveshaper": {
+      "plugin": null,
+      "asset": "l8d0768b",
+      "template": null,
+      "size": [
+        616,
+        800
+      ],
+      "manifest": {
+        "version": "l8d0768b"
+      },
+      "tour": {
+        "steps": 6,
+        "bytes": 183126,
+        "ratio": "1232 / 1600"
+      }
+    },
+    "helmholtz": {
+      "plugin": null,
+      "asset": "la3b124d",
+      "template": null,
+      "size": [
+        870,
+        600
+      ],
+      "manifest": {
+        "version": "la3b124d"
+      },
+      "tour": {
+        "steps": 6,
+        "bytes": 186894,
+        "ratio": "1242 / 857"
+      }
+    },
     "exciter": {
       "plugin": null,
       "asset": "lcf24810",

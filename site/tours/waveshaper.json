@@ -1,0 +1,78 @@
+{
+  "device": "waveshaper",
+  "name": "Waveshaper",
+  "source": "../native-nxs/waveshaper/waveshaper.fmx · l8d0768b",
+  "size": {
+    "width": 1232,
+    "height": 1600
+  },
+  "steps": [
+    {
+      "title": "Waveshaper",
+      "body": "A <strong>waveshaper</strong>.\nPick a loop above the device, press Play and draw the curve.",
+      "viewLabel": "Overview",
+      "image": "waveshaper/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The curve",
+      "body": "Input left to right, output bottom to top. <strong>Drag points</strong> to bend it; the sine shows the result on a wave.",
+      "viewLabel": "Waveshaper",
+      "image": "waveshaper/1.webp",
+      "hole": {
+        "x": 5.03,
+        "y": 3,
+        "w": 90.1,
+        "h": 70.88
+      }
+    },
+    {
+      "title": "Pre-gain",
+      "body": "How far into the curve the sound reaches.",
+      "viewLabel": "Waveshaper",
+      "image": "waveshaper/2.webp",
+      "hole": {
+        "x": 6.01,
+        "y": 76.5,
+        "w": 11.2,
+        "h": 10.5
+      }
+    },
+    {
+      "title": "Envelope",
+      "body": "Louder sound, or the side chain, pushes the <strong>drive</strong> further; sensitivity, attack and release shape it, invert turns it around.",
+      "viewLabel": "Waveshaper",
+      "image": "waveshaper/3.webp",
+      "hole": {
+        "x": 24.35,
+        "y": 76.5,
+        "w": 50.65,
+        "h": 14.5
+      }
+    },
+    {
+      "title": "Mix",
+      "body": "From the original sound to fully shaped.",
+      "viewLabel": "Waveshaper",
+      "image": "waveshaper/4.webp",
+      "hole": {
+        "x": 80.68,
+        "y": 76.5,
+        "w": 14.12,
+        "h": 13.25
+      }
+    },
+    {
+      "title": "Active",
+      "body": "Compare with and without the waveshaper.",
+      "viewLabel": "Waveshaper",
+      "image": "waveshaper/5.webp",
+      "hole": {
+        "x": 83.6,
+        "y": 93.5,
+        "w": 7.31,
+        "h": 3.63
+      }
+    }
+  ]
+}

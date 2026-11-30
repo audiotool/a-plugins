@@ -20,7 +20,7 @@ export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "beatbox8", "beatbox9", "bassline", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "curve", "graphical-eq", "auto-filter", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "curve", "graphical-eq", "auto-filter", "waveshaper", "helmholtz", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -1158,6 +1158,67 @@ export const DEVICES = {
       { title: "Switch pedals", body: "The arrows, a dot or a click on the name pick one of the <strong>twelve pedals</strong>.", box: [16, 8, 329, 101] },
       { title: "Controls", body: "Each pedal has its own knobs; double-click one to type a value.", box: [32, 114, 297, 204] },
       { title: "Footswitch", body: "Switches the pedal on and off; the light shows it.", box: [45, 473, 271, 173] },
+    ],
+  },
+  waveshaper: {
+    plugin: null,
+    local: "../native-nxs/waveshaper/waveshaper.fmx",
+    name: "Waveshaper",
+    navLabel: "Waveshaper",
+    author: "Audiotool",
+    kind: "Waveshaper",
+    keys: "off",
+    loops: ["drums", "bass", "keys"],
+    lede: "Audiotool's own waveshaper: draw the curve that bends your sound, from warm saturation to hard clipping and wild foldback.",
+    card: "Draw the curve that bends your sound, warm to wild.",
+    about: [
+      "Waveshaper is the distortion from Audiotool's studio as a plugin. The big screen is the transfer curve: input level runs left to right, output bottom to top. Add and drag points to bend it, and the sine behind it shows what happens to a wave.",
+      "Pre-gain sets how far into the curve the sound reaches. An envelope follower can push it further when the sound gets louder, or from a side chain, with its own sensitivity, attack and release; invert turns it around.",
+      "Mix blends the shaped sound with the original, and oversampling keeps the highs clean.",
+    ],
+    specs: [
+      ["Type", "Waveshaping distortion with a drawn curve"],
+      ["Drive", "Pre-gain plus an envelope follower"],
+      ["Side chain", "Can drive the envelope"],
+      ["Output", "Dry/wet mix, oversampling"],
+    ],
+    tour: [
+      { title: "Waveshaper", body: "A <strong>waveshaper</strong>.\nPick a loop above the device, press Play and draw the curve." },
+      { title: "The curve", body: "Input left to right, output bottom to top. <strong>Drag points</strong> to bend it; the sine shows the result on a wave.", box: [31, 24, 555, 567] },
+      { title: "Pre-gain", body: "How far into the curve the sound reaches.", box: [37, 612, 69, 84] },
+      { title: "Envelope", body: "Louder sound, or the side chain, pushes the <strong>drive</strong> further; sensitivity, attack and release shape it, invert turns it around.", box: [150, 612, 312, 116] },
+      { title: "Mix", body: "From the original sound to fully shaped.", box: [497, 612, 87, 106] },
+      { title: "Active", body: "Compare with and without the waveshaper.", box: [515, 748, 45, 29] },
+    ],
+  },
+  helmholtz: {
+    plugin: null,
+    local: "../native-nxs/helmholtz/helmholtz.fmx",
+    name: "Helmholtz",
+    navLabel: "Helmholtz",
+    author: "Audiotool",
+    kind: "Tuned resonator",
+    keys: "off",
+    loops: ["drums", "speech", "pad"],
+    lede: "Audiotool's own resonator: five tuned filters that make any sound ring in the notes you choose, from a chord on your drums to bells and drones.",
+    card: "Five tuned resonators: chords on drums, bells and drones.",
+    about: [
+      "Helmholtz is the resonator from Audiotool's studio as a plugin. Five filters, each tuned to a note, ring along with whatever passes through: drums turn into a chord, noise into tones, a voice into a choir.",
+      "Each filter has its note, a fine tune of up to seven semitones, its own gain and pan, and can be switched off. Decay sets how long they ring, from a short colour to an endless drone; gain and mix set the output.",
+    ],
+    specs: [
+      ["Resonators", "5, tuned to notes"],
+      ["Per filter", "Note, tune ±7 semitones, gain, pan, on/off"],
+      ["Decay", "Short colour to long drone"],
+      ["Output", "Gain and dry/wet mix"],
+    ],
+    tour: [
+      { title: "Helmholtz", body: "<strong>Five tuned resonators</strong>.\nPick a loop above the device and press Play." },
+      { title: "Filters", body: "Switch each of the five resonators on or off.", box: [91, 69, 546, 85] },
+      { title: "Notes", body: "Drag a display up or down to pick the <strong>note</strong> it rings at.", box: [91, 184, 546, 48] },
+      { title: "Tune, gain, pan", body: "Fine tune up to seven semitones, and each filter's level and place in the stereo field.", box: [88, 266, 553, 259] },
+      { title: "Decay and output", body: "<strong>Decay</strong> sets how long they ring; gain and mix set the output.", box: [679, 256, 113, 273] },
+      { title: "Bypass", body: "Compare with and without the resonators.", box: [704, 198, 63, 33] },
     ],
   },
   exciter: {

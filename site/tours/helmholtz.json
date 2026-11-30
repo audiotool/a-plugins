@@ -1,0 +1,78 @@
+{
+  "device": "helmholtz",
+  "name": "Helmholtz",
+  "source": "../native-nxs/helmholtz/helmholtz.fmx · la3b124d",
+  "size": {
+    "width": 1242,
+    "height": 857
+  },
+  "steps": [
+    {
+      "title": "Helmholtz",
+      "body": "<strong>Five tuned resonators</strong>.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "helmholtz/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Filters",
+      "body": "Switch each of the five resonators on or off.",
+      "viewLabel": "Helmholtz",
+      "image": "helmholtz/1.webp",
+      "hole": {
+        "x": 10.46,
+        "y": 11.5,
+        "w": 62.76,
+        "h": 14.17
+      }
+    },
+    {
+      "title": "Notes",
+      "body": "Drag a display up or down to pick the <strong>note</strong> it rings at.",
+      "viewLabel": "Helmholtz",
+      "image": "helmholtz/2.webp",
+      "hole": {
+        "x": 10.46,
+        "y": 30.67,
+        "w": 62.76,
+        "h": 8
+      }
+    },
+    {
+      "title": "Tune, gain, pan",
+      "body": "Fine tune up to seven semitones, and each filter's level and place in the stereo field.",
+      "viewLabel": "Helmholtz",
+      "image": "helmholtz/3.webp",
+      "hole": {
+        "x": 10.11,
+        "y": 44.33,
+        "w": 63.56,
+        "h": 43.17
+      }
+    },
+    {
+      "title": "Decay and output",
+      "body": "<strong>Decay</strong> sets how long they ring; gain and mix set the output.",
+      "viewLabel": "Helmholtz",
+      "image": "helmholtz/4.webp",
+      "hole": {
+        "x": 78.05,
+        "y": 42.67,
+        "w": 12.99,
+        "h": 45.5
+      }
+    },
+    {
+      "title": "Bypass",
+      "body": "Compare with and without the resonators.",
+      "viewLabel": "Helmholtz",
+      "image": "helmholtz/5.webp",
+      "hole": {
+        "x": 80.92,
+        "y": 33,
+        "w": 7.24,
+        "h": 5.5
+      }
+    }
+  ]
+}
