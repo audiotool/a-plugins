@@ -54,7 +54,7 @@ const HEART = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true
 
 const CLAIM = "Try here. Open in Audiotool.";
 export const HOME_TITLE = "Free synths and effects for your browser";
-const HOME_LEDE = "Play free synthesizers, drum machines and effects right in your browser, then open them in Audiotool and make a track. Every plugin here is an NXS plugin from the Audiotool community.";
+const HOME_LEDE = "Play free synthesizers, drum machines and effects right in your browser, then open them in Audiotool and make a track. Every plugin here is an NXS plugin.";
 
 /** Audiotool's cookie banner (tribe: src/lib/analytics/init-cookie-banner.ts). Without `manual` it loads Google Tag
  * Manager itself and sends a custom_page_view for the page and for every history.pushState, so switching devices in
@@ -496,7 +496,7 @@ ${Object.entries(TUTORIALS).map(([k, t]) => `          <a class="learn-card" hre
       up,
       main: `      <section class="catalog">
         <h1>All NXS plugins</h1>
-        <p class="lede">${all.length} free instruments and effects from the Audiotool community. Every one plays right here in your browser and opens in Audiotool with a click.</p>
+        <p class="lede">${all.length} free NXS instruments and effects. Every one plays right here in your browser and opens in Audiotool with a click.</p>
         <div class="catalog-bar">
           ${seg("scope", "Show", [["featured", "Featured"], ["all", "All"], ["liked", "Liked"]])}
           ${seg("type", "Type", [["", "Everything"], ["instrument", "Instruments"], ["effect", "Effects"]])}
