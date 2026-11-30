@@ -20,7 +20,7 @@ export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "beatbox8", "beatbox9", "bassline", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "curve", "graphical-eq", "auto-filter", "waveshaper", "helmholtz", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "quantum", "curve", "graphical-eq", "auto-filter", "waveshaper", "helmholtz", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -1280,6 +1280,38 @@ export const DEVICES = {
       { title: "Timing", body: "Attack and release; switch release to <strong>bpm</strong> to follow the tempo for pumping.", box: [338, 456, 300, 131] },
       { title: "Output", body: "Input and output meters, and the makeup gain.", box: [670, 148, 100, 435] },
       { title: "Bypass", body: "Compare with and without the compressor.", box: [747, 8, 46, 30] },
+    ],
+  },
+  quantum: {
+    plugin: null,
+    local: "../native-nxs/quantum/quantum.fmx",
+    name: "Quantum",
+    navLabel: "Quantum",
+    author: "Audiotool",
+    kind: "Multiband compressor",
+    keys: "off",
+    loops: ["mix", "drums", "voice"],
+    lede: "Audiotool's own four-band compressor: tame the lows, smooth the mids and de-ess the highs, each band on its own, with a live spectrum.",
+    card: "Four bands, each with its own compressor, over a live spectrum.",
+    about: [
+      "Quantum is the multiband compressor from Audiotool's studio as a plugin. Three crossovers split the sound into four bands; drag them on the display. Each band has its own threshold, ratio, knee, attack, release and makeup.",
+      "Bypass, mute or solo any band to hear what it does. Meters show each band's input, output and gain reduction, and the spectrum behind shows the sound before or after.",
+      "Gain and a peak-to-RMS control finish the output: from gentle mastering glue to a dense, loud squash.",
+    ],
+    specs: [
+      ["Bands", "4, with three movable crossovers"],
+      ["Per band", "Threshold, ratio, knee, attack, release, makeup"],
+      ["Monitoring", "Bypass, mute, solo; meters and spectrum"],
+      ["Detector", "Peak to RMS"],
+    ],
+    tour: [
+      { title: "Quantum", body: "A <strong>four-band compressor</strong>.\nPick a loop above the device and press Play." },
+      { title: "Crossovers", body: "Drag the three lines to set where the <strong>bands</strong> split; the spectrum shows the sound behind them.", box: [13, 13, 926, 310] },
+      { title: "Spectrum", body: "Off, before or after the compressor.", box: [84, 13, 146, 27] },
+      { title: "A band", body: "Threshold slider, ratio, knee, attack, release and makeup, with the band's <strong>gain reduction</strong> next to the slider.", box: [25, 339, 221, 336] },
+      { title: "Bypass, mute, solo", body: "Hear each band on its own, or without its compression.", box: [25, 631, 903, 44] },
+      { title: "Output", body: "Input and output meters, gain, and whether it reacts to peaks or the average level.", box: [974, 146, 89, 527] },
+      { title: "Bypass", body: "Compare with and without the compressor.", box: [1043, 11, 48, 29] },
     ],
   },
   curve: {

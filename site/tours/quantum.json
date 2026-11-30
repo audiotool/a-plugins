@@ -1,0 +1,90 @@
+{
+  "device": "quantum",
+  "name": "Quantum",
+  "source": "../native-nxs/quantum/quantum.fmx · l1abca6f",
+  "size": {
+    "width": 1242,
+    "height": 790
+  },
+  "steps": [
+    {
+      "title": "Quantum",
+      "body": "A <strong>four-band compressor</strong>.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "quantum/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Crossovers",
+      "body": "Drag the three lines to set where the <strong>bands</strong> split; the spectrum shows the sound behind them.",
+      "viewLabel": "Quantum",
+      "image": "quantum/1.webp",
+      "hole": {
+        "x": 1.18,
+        "y": 1.86,
+        "w": 84.18,
+        "h": 44.29
+      }
+    },
+    {
+      "title": "Spectrum",
+      "body": "Off, before or after the compressor.",
+      "viewLabel": "Quantum",
+      "image": "quantum/2.webp",
+      "hole": {
+        "x": 7.64,
+        "y": 1.86,
+        "w": 13.27,
+        "h": 3.86
+      }
+    },
+    {
+      "title": "A band",
+      "body": "Threshold slider, ratio, knee, attack, release and makeup, with the band's <strong>gain reduction</strong> next to the slider.",
+      "viewLabel": "Quantum",
+      "image": "quantum/3.webp",
+      "hole": {
+        "x": 2.27,
+        "y": 48.43,
+        "w": 20.09,
+        "h": 48
+      }
+    },
+    {
+      "title": "Bypass, mute, solo",
+      "body": "Hear each band on its own, or without its compression.",
+      "viewLabel": "Quantum",
+      "image": "quantum/4.webp",
+      "hole": {
+        "x": 2.27,
+        "y": 90.14,
+        "w": 82.09,
+        "h": 6.29
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Input and output meters, gain, and whether it reacts to peaks or the average level.",
+      "viewLabel": "Quantum",
+      "image": "quantum/5.webp",
+      "hole": {
+        "x": 88.55,
+        "y": 20.86,
+        "w": 8.09,
+        "h": 75.29
+      }
+    },
+    {
+      "title": "Bypass",
+      "body": "Compare with and without the compressor.",
+      "viewLabel": "Quantum",
+      "image": "quantum/6.webp",
+      "hole": {
+        "x": 94.82,
+        "y": 1.57,
+        "w": 4.36,
+        "h": 4.14
+      }
+    }
+  ]
+}

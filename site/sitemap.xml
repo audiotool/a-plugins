@@ -142,6 +142,11 @@
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/gravity/0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://audiotool.github.io/a-plugins/quantum/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/quantum/0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://audiotool.github.io/a-plugins/curve/</loc>
     <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/curve/0.webp</image:loc></image:image>

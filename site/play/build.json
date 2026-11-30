@@ -438,6 +438,23 @@
         "ratio": "1242 / 932"
       }
     },
+    "quantum": {
+      "plugin": null,
+      "asset": "l1abca6f",
+      "template": null,
+      "size": [
+        1100,
+        700
+      ],
+      "manifest": {
+        "version": "l1abca6f"
+      },
+      "tour": {
+        "steps": 7,
+        "bytes": 164264,
+        "ratio": "1242 / 790"
+      }
+    },
     "curve": {
       "plugin": null,
       "asset": "l54359b7",
