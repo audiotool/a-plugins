@@ -1,0 +1,18 @@
+{
+  "device": "drum-gate",
+  "name": "Drum Gate",
+  "source": "plugins/62efaa91-5d1e-4623-b0f4-267095c71073 · pluginAssets/fc18c618-76f3-4fd9-aabc-4d0f2e0847b1",
+  "size": {
+    "width": 1242,
+    "height": 452
+  },
+  "steps": [
+    {
+      "title": "Drum Gate",
+      "body": "A noise gate built for drums: it opens for the hit and closes before the spill from the rest of the kit gets in.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "drum-gate/0.webp",
+      "hole": null
+    }
+  ]
+}

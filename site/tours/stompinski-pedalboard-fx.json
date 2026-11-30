@@ -1,0 +1,18 @@
+{
+  "device": "stompinski-pedalboard-fx",
+  "name": "STOMPINSKI Pedalboard FX",
+  "source": "plugins/641ac615-2825-4f7a-be37-afe3bee00b0e · pluginAssets/0caed8b7-1288-43e9-a8d4-9ed5077eb6d9",
+  "size": {
+    "width": 1242,
+    "height": 776
+  },
+  "steps": [
+    {
+      "title": "STOMPINSKI Pedalboard FX",
+      "body": "Five stomp boxes in one row, built from the BRACHINSKI effects: ROBO, MOD, RESONATOR, DELAY and IR VERB.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "stompinski-pedalboard-fx/0.webp",
+      "hole": null
+    }
+  ]
+}

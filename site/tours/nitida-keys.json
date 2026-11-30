@@ -1,0 +1,174 @@
+{
+  "device": "nitida-keys",
+  "name": "Nitida Keys",
+  "source": "Nitida_Keys_v50.fmx",
+  "size": {
+    "width": 1242,
+    "height": 466
+  },
+  "labels": {
+    "back": "← Back",
+    "next": "Next →",
+    "done": "Finish",
+    "end": "End of the tour",
+    "endText": "Open {name} in Audiotool to try it, or start the tour again.",
+    "endTextPlain": "Start the tour again to see it once more.",
+    "restart": "Start again",
+    "open": "Open in Audiotool ↗",
+    "step": "Step {i} of {n}",
+    "steps": "Tour steps"
+  },
+  "steps": [
+    {
+      "title": "Nitida Keys",
+      "body": "A <strong>stage piano</strong>: a sampled grand, tine and reed electric pianos and a clav, with chords, an arpeggiator and effects.\nIts display <strong>teaches</strong>: lessons, ear training and theory while you play.",
+      "view": "page",
+      "viewLabel": "Overview",
+      "image": "nitida-keys/intro.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "◂ ▸ step through the presets; click the <strong>name</strong> to see every bank. A star after the name means you changed something.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "nitida-keys/1.webp",
+      "hole": {
+        "x": 14.96,
+        "y": 0.67,
+        "w": 42.13,
+        "h": 8.66
+      }
+    },
+    {
+      "title": "GRAND",
+      "body": "The big tabs choose the <strong>instrument</strong>. GRAND is a recorded grand piano in five types, from concert to felt.\nGrand piano samples: Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0, modified.",
+      "view": "grand",
+      "viewLabel": "Grand",
+      "image": "nitida-keys/2.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 9.33,
+        "w": 44,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "TINE, REED, CLAV",
+      "body": "<strong>TINE</strong> and <strong>REED</strong> are two electric pianos, <strong>CLAV</strong> is plucked strings with pickups. Each has a few knobs for attack and tone.",
+      "view": "tine",
+      "viewLabel": "Tine",
+      "image": "nitida-keys/3.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 9.33,
+        "w": 44,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "LAYER",
+      "body": "Adds a <strong>second instrument</strong> or a soft pad, on top of the first or below a <strong>split</strong> point.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "nitida-keys/6.webp",
+      "hole": {
+        "x": 35.54,
+        "y": 9.33,
+        "w": 8.46,
+        "h": 12.65
+      }
+    },
+    {
+      "title": "CHORD",
+      "body": "<strong>1 FINGER</strong> plays a full chord from one key. <strong>DIATONIC</strong> plays the chords of the song key.",
+      "view": "chord",
+      "viewLabel": "Chord",
+      "image": "nitida-keys/7.webp",
+      "hole": {
+        "x": 31.46,
+        "y": 7.82,
+        "w": 34.37,
+        "h": 32.32
+      }
+    },
+    {
+      "title": "ARP",
+      "body": "The <strong>arpeggiator</strong> plays held notes one after another. <strong>LATCH</strong> keeps it running when you let go.",
+      "view": "arp",
+      "viewLabel": "Arp",
+      "image": "nitida-keys/8.webp",
+      "hole": {
+        "x": 32.09,
+        "y": 7.82,
+        "w": 41.99,
+        "h": 25.65
+      }
+    },
+    {
+      "title": "SLOTS",
+      "body": "<strong>Eight sounds</strong> for a song, saved with the project. One click switches; held notes ring on.",
+      "view": "live",
+      "viewLabel": "Slots",
+      "image": "nitida-keys/10.webp",
+      "hole": {
+        "x": 30.33,
+        "y": 7.82,
+        "w": 60.25,
+        "h": 47.97
+      }
+    },
+    {
+      "title": "LESSONS",
+      "body": "Pick a <strong>lesson</strong> and follow it step by step, on your MIDI keyboard or the key bed. <strong>LISTEN</strong> plays the phrase first.",
+      "view": "lessons",
+      "viewLabel": "Lessons",
+      "image": "nitida-keys/13.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "EAR",
+      "body": "<strong>Ear training</strong>: you hear two notes and name the interval. Score and streak show on top.",
+      "view": "ear",
+      "viewLabel": "Ear",
+      "image": "nitida-keys/14.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "THEORY",
+      "body": "Explains the key you play in: its scale, its chords and the <strong>circle of fifths</strong>. The key bed lights the notes it talks about.",
+      "view": "theory-circle",
+      "viewLabel": "Theory",
+      "image": "nitida-keys/18.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "Effects",
+      "body": "Eight effects from left to right, from compressor to reverb. The LED switches one on, the <strong>name</strong> opens its knobs.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "nitida-keys/20.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 52.64,
+        "w": 99,
+        "h": 10.66
+      }
+    }
+  ]
+}

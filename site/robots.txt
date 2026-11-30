@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://audiotool.github.io/a-plugins/sitemap.xml

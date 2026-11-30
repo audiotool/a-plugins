@@ -1,0 +1,18 @@
+{
+  "device": "mf-12-phaser",
+  "name": "MF-12 Phaser",
+  "source": "plugins/f041d7b7-12d9-4010-ba96-dc55856b6350 · pluginAssets/c4cc41e2-09ac-4456-8c62-7075117268be",
+  "size": {
+    "width": 1242,
+    "height": 452
+  },
+  "steps": [
+    {
+      "title": "MF-12 Phaser",
+      "body": "A twelve-stage analog-style phaser in the tradition of the boutique effect modules of the late 1990s and the classic stompbox phasers before them.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "mf-12-phaser/0.webp",
+      "hole": null
+    }
+  ]
+}

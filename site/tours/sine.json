@@ -1,0 +1,18 @@
+{
+  "device": "sine",
+  "name": "Sine",
+  "source": "plugins/861b2bfd-44b2-4ea4-ba67-3e7784729620 · pluginAssets/f5931d0f-098d-45ac-a309-4bb8c9f8396d",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "Sine",
+      "body": "Everyone has a sine wave but this one is mine. Source code: https://github. com/joa/nxs-plugins/\nPlay a few notes.",
+      "viewLabel": "Overview",
+      "image": "sine/0.webp",
+      "hole": null
+    }
+  ]
+}

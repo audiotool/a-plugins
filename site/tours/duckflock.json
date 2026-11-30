@@ -1,0 +1,18 @@
+{
+  "device": "duckflock",
+  "name": "DUCKflock",
+  "source": "plugins/668e2a3a-cbfb-4b2a-abaa-da1fb1e97b83 · pluginAssets/88e1423f-ef89-46af-8795-aedf9da12f20",
+  "size": {
+    "width": 1242,
+    "height": 868
+  },
+  "steps": [
+    {
+      "title": "DUCKflock",
+      "body": "DUCKflock. Listens to what just played and plays it back as a cloud of grains, in key, and on the beat when you ask.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "duckflock/0.webp",
+      "hole": null
+    }
+  ]
+}

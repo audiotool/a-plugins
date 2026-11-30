@@ -1,0 +1,1 @@
+{"id":"paintballs","name":"Splatter Bounce","type":"vst_effect","version":"05fdda46-ccbf-4c3b-baae-e0970ea372dd","dsp":"paintballs-05fdda46.dsp.bin","ui":"paintballs-05fdda46.ui.bin","bytes":{"dsp":6752,"ui":365748},"params":[{"id":0,"min":0,"max":1,"default":1,"step":1,"curve":"linear","stepped":true}]}

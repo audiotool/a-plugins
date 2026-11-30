@@ -1,0 +1,18 @@
+{
+  "device": "screamfist-snamp",
+  "name": "SCREAMFIST Snamp",
+  "source": "plugins/c6b87449-885a-4b53-8d36-3c52902bc80a · pluginAssets/f0978ecf-6630-4519-87f2-8c6604ccf5be",
+  "size": {
+    "width": 1242,
+    "height": 725
+  },
+  "steps": [
+    {
+      "title": "SCREAMFIST Snamp",
+      "body": "SCREAMFIST is an amp for any signal.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "screamfist-snamp/0.webp",
+      "hole": null
+    }
+  ]
+}

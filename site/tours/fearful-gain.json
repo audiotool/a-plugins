@@ -1,0 +1,18 @@
+{
+  "device": "fearful-gain",
+  "name": "Fearful Gain",
+  "source": "plugins/b419b654-370f-493b-8c2d-337fb563f4b3 · pluginAssets/f3a480e2-8b40-4ef4-b986-169f23804f62",
+  "size": {
+    "width": 1242,
+    "height": 828
+  },
+  "steps": [
+    {
+      "title": "Fearful Gain",
+      "body": "Tiny Gain but it's afraid of you\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "fearful-gain/0.webp",
+      "hole": null
+    }
+  ]
+}

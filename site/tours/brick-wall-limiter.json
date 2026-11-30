@@ -1,0 +1,18 @@
+{
+  "device": "brick-wall-limiter",
+  "name": "Brick Wall Limiter",
+  "source": "plugins/033530a6-0697-489a-a205-d1f81d694949 · pluginAssets/97ddd761-26fb-4db7-b2ed-35dc56d14897",
+  "size": {
+    "width": 1242,
+    "height": 512
+  },
+  "steps": [
+    {
+      "title": "Brick Wall Limiter",
+      "body": "A transparent limiter that sets a ceiling and makes sure nothing ever crosses it.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "brick-wall-limiter/0.webp",
+      "hole": null
+    }
+  ]
+}

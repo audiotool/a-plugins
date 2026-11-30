@@ -1,0 +1,78 @@
+{
+  "device": "brachinski",
+  "name": "BRACHINSKI",
+  "source": "plugins/02638384-1d15-4460-8d15-39b901d2a6db · pluginAssets/795f531c-f5b3-470b-b95d-b1c7b103adb9",
+  "size": {
+    "width": 1242,
+    "height": 933
+  },
+  "steps": [
+    {
+      "title": "BRACHINSKI",
+      "body": "A <strong>drum machine made of pure synthesis</strong>.\nPlay the pads with the keys below: kick on C, the other sounds on the notes around it.",
+      "viewLabel": "Overview",
+      "image": "brachinski/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Pads",
+      "body": "Nine pads, each with its note, mute, choke and effects switch. Click a pad to edit it.",
+      "viewLabel": "BRACHINSKI",
+      "image": "brachinski/1.webp",
+      "hole": {
+        "x": 2.89,
+        "y": 13.67,
+        "w": 32.28,
+        "h": 48.83
+      }
+    },
+    {
+      "title": "Sound editor",
+      "body": "Shape the selected pad: <strong>tune, decay, tone, drive, fold, punch and body</strong>.",
+      "viewLabel": "BRACHINSKI",
+      "image": "brachinski/2.webp",
+      "hole": {
+        "x": 36.32,
+        "y": 13.67,
+        "w": 60.53,
+        "h": 48.83
+      }
+    },
+    {
+      "title": "Sounds, presets, sequencer",
+      "body": "Switch sound sets, load presets, or open the <strong>step sequencer</strong>.",
+      "viewLabel": "BRACHINSKI",
+      "image": "brachinski/3.webp",
+      "hole": {
+        "x": 23.16,
+        "y": 3.5,
+        "w": 41.49,
+        "h": 7.13
+      }
+    },
+    {
+      "title": "Effects",
+      "body": "Add effects to the kit; each pad decides whether it goes through them.",
+      "viewLabel": "BRACHINSKI",
+      "image": "brachinski/4.webp",
+      "hole": {
+        "x": 2.89,
+        "y": 64.37,
+        "w": 94.04,
+        "h": 28.97
+      }
+    },
+    {
+      "title": "Finalizer",
+      "body": "One click for glue, punch, loudness, air, warmth or width on the whole kit.",
+      "viewLabel": "BRACHINSKI",
+      "image": "brachinski/5.webp",
+      "hole": {
+        "x": 3.86,
+        "y": 95.56,
+        "w": 62.54,
+        "h": 3.74
+      }
+    }
+  ]
+}

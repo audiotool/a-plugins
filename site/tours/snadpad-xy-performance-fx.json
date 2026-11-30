@@ -1,0 +1,18 @@
+{
+  "device": "snadpad-xy-performance-fx",
+  "name": "SNADPAD XY Performance FX:",
+  "source": "plugins/7f69ea56-2c6e-47be-b805-605b688378b6 · pluginAssets/4ff85003-7803-4ebf-a534-def9357293e0",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "SNADPAD XY Performance FX:",
+      "body": "An evolutionary XY pad.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "snadpad-xy-performance-fx/0.webp",
+      "hole": null
+    }
+  ]
+}

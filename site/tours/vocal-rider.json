@@ -1,0 +1,18 @@
+{
+  "device": "vocal-rider",
+  "name": "Vocal Rider",
+  "source": "plugins/c7ba0d0c-75cc-4235-9044-25e4306c8f14 · pluginAssets/45c2d651-2149-49d4-8399-7e0ad7ba71db",
+  "size": {
+    "width": 1242,
+    "height": 683
+  },
+  "steps": [
+    {
+      "title": "Vocal Rider",
+      "body": "An automatic level rider that does what an engineer does with a fader: it turns a vocal up when it gets quiet and down when it gets loud, before any compressor touches it.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "vocal-rider/0.webp",
+      "hole": null
+    }
+  ]
+}

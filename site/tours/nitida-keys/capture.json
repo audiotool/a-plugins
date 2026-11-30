@@ -1,0 +1,358 @@
+{
+  "device": "keys",
+  "name": "Nitida Keys",
+  "source": "Nitida_Keys_v50.fmx",
+  "size": {
+    "width": 1242,
+    "height": 466
+  },
+  "intro": "keys/intro.webp",
+  "steps": [
+    {
+      "title": "Nitida Keys",
+      "body": "A stage piano: an acoustic grand in five piano types, a tine e-piano, a reed e-piano and a pickup string keyboard, plus a second layer or split. Morph, eight slots for a song's sounds, chords, an arpeggiator and an effect chain. The display teaches you to play, trains your ear and explains theory.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Presets",
+      "body": "Click the name to see the presets bank by bank over the whole panel: pick a bank on top, click a preset to load and play it, the list stays open for the next one; double-click, Esc or ✕ closes it. ◂ and ▸ step through all presets. ☰ reverts your edits or starts from a plain sound. A star after the name means you changed something.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/1.webp",
+      "hole": {
+        "x": 14.96,
+        "y": 0.67,
+        "w": 42.13,
+        "h": 8.66
+      }
+    },
+    {
+      "title": "GRAND: acoustic piano",
+      "body": "The big tabs choose the instrument. GRAND is a recorded acoustic piano. The type list makes it a concert, studio, upright, felt or vintage piano. FELT makes the hammers softer or harder. DECAY and WIDTH shape the strings, RES lets the free strings ring along, NOISE sets the pedal sounds.",
+      "view": "grand",
+      "viewLabel": "Grand",
+      "image": "keys/2.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 9.33,
+        "w": 44,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "TINE: tine e-piano",
+      "body": "A struck metal tine over a magnetic pickup. EARLY or LATE changes the hammer character. BELL adds the glassy attack, ALIGN and DISTANCE move the pickup for more bark or a rounder tone.",
+      "view": "tine",
+      "viewLabel": "Tine",
+      "image": "keys/3.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 9.33,
+        "w": 44,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "REED: reed e-piano",
+      "body": "A steel reed with an electrostatic pickup. HAMMER and BITE set how hard the attack sounds. GROWL adds the nasal edge when you play hard, OFFSET moves the pickup off centre.",
+      "view": "reed",
+      "viewLabel": "Reed",
+      "image": "keys/4.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 9.33,
+        "w": 44,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "CLAV: pickup strings",
+      "body": "Plucked strings with two pickups, funky and percussive. Choose the pickup and switch the four filters. TIP, MUTE, DECAY and RELEASE shape the pluck and how short the notes are.",
+      "view": "clav",
+      "viewLabel": "Clav",
+      "image": "keys/5.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 9.33,
+        "w": 44,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "LAYER: a second instrument",
+      "body": "LAYER opens the second layer: any instrument or a soft pad, on top of the main one or below a split point. LEVEL and OCT set its balance and octave; in SPLIT, POINT and FADE set where the hands meet and how smoothly.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/6.webp",
+      "hole": {
+        "x": 35.54,
+        "y": 9.33,
+        "w": 8.46,
+        "h": 12.65
+      }
+    },
+    {
+      "title": "CHORD",
+      "body": "The LED turns chords on, the name opens these options. 1 FINGER plays a full chord from one key, DIATONIC plays the chord of the key the host sets. Pick type, voicing and inversion, and use the pad for richer, denser chords.",
+      "view": "chord",
+      "viewLabel": "Chord",
+      "image": "keys/7.webp",
+      "hole": {
+        "x": 31.46,
+        "y": 7.82,
+        "w": 34.37,
+        "h": 32.32
+      }
+    },
+    {
+      "title": "ARP",
+      "body": "The arpeggiator plays held notes one after another. Choose the order, a free rate or sync to the host tempo, the octave range, gate length and swing. LATCH keeps it running when you let go, THRU lets the keys sound too.",
+      "view": "arp",
+      "viewLabel": "Arp",
+      "image": "keys/8.webp",
+      "hole": {
+        "x": 32.09,
+        "y": 7.82,
+        "w": 41.99,
+        "h": 25.65
+      }
+    },
+    {
+      "title": "MORPH",
+      "body": "Morph moves this sound (A) towards a second one (B) while you play. Pick what moves it: the mod wheel, an expression pedal, your touch or MANUAL. Drag a bar to set where a target ends up at B; the row shows before → after. Audiotool sends no wheel or pedal to devices: there choose MANUAL and drag the strip, or automate Mod Wheel.",
+      "view": "morph",
+      "viewLabel": "Morph",
+      "image": "keys/9.webp",
+      "hole": {
+        "x": 22.08,
+        "y": 7.82,
+        "w": 60.25,
+        "h": 65.23
+      }
+    },
+    {
+      "title": "SLOTS",
+      "body": "Eight sounds for a song, saved with the project. Click an empty slot to save the current sound there, click a full one to switch to it; notes you hold or sustain ring on with the old sound. After a change the slot shows edited: SAVE TO keeps it, SAVE AS NEW takes the next empty slot.",
+      "view": "live",
+      "viewLabel": "Slots",
+      "image": "keys/10.webp",
+      "hole": {
+        "x": 30.33,
+        "y": 7.82,
+        "w": 60.25,
+        "h": 47.97
+      }
+    },
+    {
+      "title": "The display: LIVE",
+      "body": "LIVE names what you play: the chord, its notes and the last key with its velocity. When the host sets a scale, it shows at the top. Click it to go back to no scale.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/11.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "Display menu",
+      "body": "The ☰ in the display's corner switches between its views: LIVE, LESSONS, EAR and THEORY.",
+      "view": "menu",
+      "viewLabel": "Display",
+      "image": "keys/12.webp",
+      "hole": {
+        "x": 45.25,
+        "y": 17.32,
+        "w": 12.5,
+        "h": 27.32
+      }
+    },
+    {
+      "title": "LESSONS",
+      "body": "Pick a lesson and follow it step by step. Play on your MIDI keyboard or click the key bed. LISTEN plays the phrase first, and NEXT moves on when you got it.",
+      "view": "lessons",
+      "viewLabel": "Lessons",
+      "image": "keys/13.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "EAR training",
+      "body": "Pick a set of intervals. You hear two notes: name the interval with the buttons or play the second note. Your score, streak and best streak show on top. AGAIN repeats the notes.",
+      "view": "ear",
+      "viewLabel": "Ear",
+      "image": "keys/14.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "THEORY: the scale",
+      "body": "THEORY explains the key the host sets, or C major if none is set. The tabs pick a topic. SCALE shows the notes with their steps. Click a note to hear it.",
+      "view": "theory",
+      "viewLabel": "Theory",
+      "image": "keys/15.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "Lit keys",
+      "body": "The display lights the keys it talks about on the key bed: here the notes of the scale. In a lesson the next key to play lights up, and a wrong key is marked.",
+      "view": "theory",
+      "viewLabel": "Theory",
+      "image": "keys/16.webp",
+      "hole": {
+        "x": 6.75,
+        "y": 63.3,
+        "w": 92.13,
+        "h": 35.65
+      }
+    },
+    {
+      "title": "THEORY: chords and more",
+      "body": "CHORDS builds a chord on every note of the scale. Click one to light its keys. PROG has common progressions, INTERVALS plays each interval, and PLAYED names the chord you hold and its role in the key.",
+      "view": "theory-chords",
+      "viewLabel": "Theory",
+      "image": "keys/17.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "THEORY: circle of fifths",
+      "body": "The circle shows every key with its relative minor. The neighbours share six of seven notes, so they are the easiest keys to change to. Click a key to set it.",
+      "view": "theory-circle",
+      "viewLabel": "Theory",
+      "image": "keys/18.webp",
+      "hole": {
+        "x": 44,
+        "y": 9.33,
+        "w": 28.25,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "Touch, noise and sound",
+      "body": "These work on every instrument. TOUCH sets how strongly velocity changes the sound and how long notes ring after release. NOISE adds key and damper sounds, quiet by default. TONE, WIDTH, AGE and TIMBRE colour the sound. VOLUME is the output level.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/19.webp",
+      "hole": {
+        "x": 71.75,
+        "y": 9.33,
+        "w": 27.75,
+        "h": 44.64
+      }
+    },
+    {
+      "title": "Effects",
+      "body": "The effect chain runs from left to right: compressor, vibrato, phaser, chorus, amp with speaker types, EQ, delay and reverb. The LED turns an effect on or off. The name opens its knobs.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/20.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 52.64,
+        "w": 99,
+        "h": 10.66
+      }
+    },
+    {
+      "title": "An effect's knobs",
+      "body": "Each effect opens its own popover, here the reverb: plate, room, hall or spring, then size, damping, pre-delay and mix. The ON switch in the corner works like the LED in the strip. Click anywhere else to close it.",
+      "view": "fx",
+      "viewLabel": "Effects",
+      "image": "keys/21.webp",
+      "hole": {
+        "x": 59.38,
+        "y": 26.32,
+        "w": 39,
+        "h": 27.98
+      }
+    },
+    {
+      "title": "Key bed",
+      "body": "All 88 keys. Click to play, or drag to slide across the keys. Keys you play on MIDI light up too. The octave labels mark every C.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/22.webp",
+      "hole": {
+        "x": 6.75,
+        "y": 63.3,
+        "w": 92.13,
+        "h": 35.65
+      }
+    },
+    {
+      "title": "Sustain, voices, transpose",
+      "body": "SUS lights while the sustain pedal is down; half pedal works too. The number shows sounding voices against the polyphony. TRANSP shifts the whole keyboard in semitones with − and +.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/23.webp",
+      "hole": {
+        "x": 1.12,
+        "y": 63.3,
+        "w": 6,
+        "h": 28.23
+      }
+    },
+    {
+      "title": "Settings",
+      "body": "The gear opens the settings: tuning, transpose, stretch tuning, pitch bend range and polyphony. It also lists the MIDI controls, the signal flow and the sample credits.",
+      "view": "settings",
+      "viewLabel": "Settings",
+      "image": "keys/24.webp",
+      "hole": {
+        "x": 0.5,
+        "y": 9.99,
+        "w": 99,
+        "h": 89.29
+      }
+    },
+    {
+      "title": "Output meter",
+      "body": "The OUT light turns red when the output gets close to full scale. Turn down VOLUME or the amp if it lights often.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/25.webp",
+      "hole": {
+        "x": 94.81,
+        "y": 1.5,
+        "w": 4.73,
+        "h": 6
+      }
+    },
+    {
+      "title": "Tour again",
+      "body": "Click ? in the top bar any time to run this tour again.",
+      "view": "page",
+      "viewLabel": "Keys",
+      "image": "keys/26.webp",
+      "hole": {
+        "x": 90.58,
+        "y": 0.67,
+        "w": 2.08,
+        "h": 8.5
+      }
+    }
+  ]
+}

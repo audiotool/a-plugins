@@ -1,0 +1,18 @@
+{
+  "device": "3d-dimension",
+  "name": "3D Dimension",
+  "source": "plugins/0e352e03-f093-4abc-84af-49044ea46abf · pluginAssets/baf37e96-3783-4598-b412-5c7cd9b482fd",
+  "size": {
+    "width": 1242,
+    "height": 452
+  },
+  "steps": [
+    {
+      "title": "3D Dimension",
+      "body": "A stereo widener in the spirit of the rack-mounted dimension chorus of the early 1980s, the box studios used to make things wider without them ever sounding chorused.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "3d-dimension/0.webp",
+      "hole": null
+    }
+  ]
+}

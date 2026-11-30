@@ -1,0 +1,18 @@
+{
+  "device": "final-cat-pro",
+  "name": "Final Cat Pro",
+  "source": "plugins/aca65894-c946-4a8f-94f3-60ef059e4905 · pluginAssets/dc1c35d5-08bb-4ae5-a206-013c00ccf1dd",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "Final Cat Pro",
+      "body": "Final Cat Pro is a modern master-bus insert plugin inspired by the principles of spectral matching tools, redesigned from the ground up for real-time DAW workflows.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "final-cat-pro/0.webp",
+      "hole": null
+    }
+  ]
+}

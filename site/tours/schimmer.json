@@ -1,0 +1,18 @@
+{
+  "device": "schimmer",
+  "name": "SCHIMMER",
+  "source": "plugins/e7d85bc8-fe15-4eee-b4b0-b06b4eec0d4f · pluginAssets/2cf9bfe1-ea8b-410d-8db2-8c656e35a0f5",
+  "size": {
+    "width": 1242,
+    "height": 828
+  },
+  "steps": [
+    {
+      "title": "SCHIMMER",
+      "body": "SCHIMMER is a 12-voice polyphonic piano-hybrid synthesizer built on pure DSP synthesis, crafted for warm, emotional melodic house, ambient, and electronic productions.\nPlay a few notes.",
+      "viewLabel": "Overview",
+      "image": "schimmer/0.webp",
+      "hole": null
+    }
+  ]
+}

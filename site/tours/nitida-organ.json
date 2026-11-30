@@ -1,0 +1,161 @@
+{
+  "device": "nitida-organ",
+  "name": "Nitida Organ",
+  "source": "Nitida_Organ_v45.fmx",
+  "size": {
+    "width": 1242,
+    "height": 658
+  },
+  "labels": {
+    "back": "← Back",
+    "next": "Next →",
+    "done": "Finish",
+    "end": "End of the tour",
+    "endText": "Open {name} in Audiotool to try it, or start the tour again.",
+    "endTextPlain": "Start the tour again to see it once more.",
+    "restart": "Start again",
+    "open": "Open in Audiotool ↗",
+    "step": "Step {i} of {n}",
+    "steps": "Tour steps"
+  },
+  "steps": [
+    {
+      "title": "Nitida Organ",
+      "body": "A <strong>tonewheel organ</strong> with two manuals and pedals, plus transistor and pipe models.\nPull the <strong>drawbars</strong>, add percussion and let the <strong>rotary speaker</strong> spin. For gospel, jazz, rock and church.",
+      "view": "organ",
+      "viewLabel": "Overview",
+      "image": "nitida-organ/intro.webp",
+      "hole": null
+    },
+    {
+      "title": "Three views",
+      "body": "<strong>ORGAN</strong> is the whole console, <strong>CONTROLS</strong> the large view for live use, <strong>ADVANCED</strong> the inner workings.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/1.webp",
+      "hole": {
+        "x": 52.57,
+        "y": 0.42,
+        "w": 25.68,
+        "h": 5.68
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "Eleven banks, from Gospel and Jazz to Pipe and Bass. Click the <strong>name</strong> to see them all; held notes keep sounding while the next one loads.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/2.webp",
+      "hole": {
+        "x": 16.12,
+        "y": 0.42,
+        "w": 36.45,
+        "h": 5.68
+      }
+    },
+    {
+      "title": "Drawbars",
+      "body": "Each <strong>drawbar</strong> adds one pitch, from the deep 16' to the high 1'. Pull down for more; nine per manual, two for the pedal.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/3.webp",
+      "hole": {
+        "x": 17.23,
+        "y": 6.52,
+        "w": 51.31,
+        "h": 31.98
+      }
+    },
+    {
+      "title": "Vibrato and chorus",
+      "body": "The <strong>scanner vibrato</strong> for each manual. <strong>V1–V3</strong> are vibrato, <strong>C1–C3</strong> chorus, from light to deep.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/5.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 6.52,
+        "w": 16.02,
+        "h": 31.98
+      }
+    },
+    {
+      "title": "Percussion",
+      "body": "A short <strong>ping</strong> on the attack of the upper manual. It fires after all keys were released, so play detached notes.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/6.webp",
+      "hole": {
+        "x": 68.42,
+        "y": 6.52,
+        "w": 13.12,
+        "h": 31.98
+      }
+    },
+    {
+      "title": "Rotary speaker",
+      "body": "<strong>SLOW</strong> or <strong>FAST</strong>: horn and drum speed up at their own pace. <strong>BRAKE</strong> stops both.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/7.webp",
+      "hole": {
+        "x": 81.42,
+        "y": 6.52,
+        "w": 17.13,
+        "h": 31.98
+      }
+    },
+    {
+      "title": "Organ model",
+      "body": "<strong>MODEL</strong> switches between tonewheel, transistor and pipe organ. <strong>CLICK</strong>, <strong>LEAKAGE</strong> and <strong>AGE</strong> add character.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/11.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 37.87,
+        "w": 22.99,
+        "h": 16.83
+      }
+    },
+    {
+      "title": "Preamp and drive",
+      "body": "<strong>AMP</strong> picks a warm, a brighter or a clean preamp. <strong>DRIVE</strong> pushes it into overdrive.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/9.webp",
+      "hole": {
+        "x": 24.21,
+        "y": 37.87,
+        "w": 14.74,
+        "h": 16.83
+      }
+    },
+    {
+      "title": "Keyboards",
+      "body": "Click to play the <strong>upper</strong> and <strong>lower manual</strong> and the <strong>pedals</strong>. <strong>SPLIT</strong> shares one MIDI keyboard between all three.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "nitida-organ/17.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 54.07,
+        "w": 97.21,
+        "h": 45.44
+      }
+    },
+    {
+      "title": "CONTROLS",
+      "body": "The playing controls in large: vibrato, rotary speed, percussion, eight <strong>live slots</strong> and the expression fader.",
+      "view": "controls",
+      "viewLabel": "Controls",
+      "image": "nitida-organ/19.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 6.52,
+        "w": 97.21,
+        "h": 28.62
+      }
+    }
+  ]
+}

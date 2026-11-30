@@ -1,0 +1,18 @@
+{
+  "device": "speaker-wreck",
+  "name": "Speaker Wreck",
+  "source": "plugins/4b40bc12-9f8d-4fe8-9d42-08dc780c6f36 · pluginAssets/113c7e68-f171-4e33-809d-06fdfb76f514",
+  "size": {
+    "width": 1242,
+    "height": 671
+  },
+  "steps": [
+    {
+      "title": "Speaker Wreck",
+      "body": "A speaker destroyer for when clean is not the goal.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "speaker-wreck/0.webp",
+      "hole": null
+    }
+  ]
+}

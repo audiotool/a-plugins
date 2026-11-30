@@ -1,0 +1,18 @@
+{
+  "device": "nxs-dj-rig-v3",
+  "name": "NXS_DJ_Rig_v3",
+  "source": "plugins/79e8ecd7-d507-4b94-a855-b02107c9361e · pluginAssets/fd391689-b0af-4e41-9963-cc31676cb1a2",
+  "size": {
+    "width": 1242,
+    "height": 828
+  },
+  "steps": [
+    {
+      "title": "NXS_DJ_Rig_v3",
+      "body": "NXS_DJ_Rig_v3 is an NXS effect by imnotlilzee for Audiotool.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "nxs-dj-rig-v3/0.webp",
+      "hole": null
+    }
+  ]
+}

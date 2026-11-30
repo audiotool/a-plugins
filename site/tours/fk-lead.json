@@ -1,0 +1,18 @@
+{
+  "device": "fk-lead",
+  "name": "FK LEAD",
+  "source": "plugins/6a8c1d91-fdbb-4551-93f1-5bc1f3038ecd · pluginAssets/33361322-c000-4021-b161-2596fe7590b9",
+  "size": {
+    "width": 1242,
+    "height": 828
+  },
+  "steps": [
+    {
+      "title": "FK LEAD",
+      "body": "Wanted to create a quite simple to use Synth with a warm basic tone. Only one Oscillator, simple low pass / high pass filter.\nPlay a few notes.",
+      "viewLabel": "Overview",
+      "image": "fk-lead/0.webp",
+      "hole": null
+    }
+  ]
+}

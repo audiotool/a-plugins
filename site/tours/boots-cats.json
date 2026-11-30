@@ -1,0 +1,18 @@
+{
+  "device": "boots-cats",
+  "name": "Boots & Cats",
+  "source": "plugins/89efaeb6-528e-4844-8b1c-bf7858f7c613 · pluginAssets/e6c4abd0-f2fa-43ec-8fee-b49b92f62e17",
+  "size": {
+    "width": 1242,
+    "height": 828
+  },
+  "steps": [
+    {
+      "title": "Boots & Cats",
+      "body": "Turn the iconic beatbox phrase into earth-shaking warehouse energy.\nPlay a few notes.",
+      "viewLabel": "Overview",
+      "image": "boots-cats/0.webp",
+      "hole": null
+    }
+  ]
+}

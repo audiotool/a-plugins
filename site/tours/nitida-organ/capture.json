@@ -1,0 +1,384 @@
+{
+  "device": "organ",
+  "name": "Nitida Organ",
+  "source": "Nitida_Organ_v45.fmx",
+  "size": {
+    "width": 1242,
+    "height": 658
+  },
+  "intro": "organ/intro.webp",
+  "steps": [
+    {
+      "title": "Nitida Organ",
+      "body": "An organ with two manuals and pedals: tonewheel, soft tonewheel, two transistor organs and a pipe organ, with percussion, scanner vibrato, a preamp, a rotary speaker, spring and hall. This tour marks one part at a time and says what it is for. Next moves on, Esc leaves. You can keep playing while it runs.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Three views",
+      "body": "ORGAN is the whole console with the keyboards. CONTROLS shows the playing controls large, for live use. ADVANCED opens the inner workings of the tonewheels, key click, percussion and chorus. OUT at the right lights when the output gets close to full scale.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/1.webp",
+      "hole": {
+        "x": 52.57,
+        "y": 0.42,
+        "w": 25.68,
+        "h": 5.68
+      }
+    },
+    {
+      "title": "Presets",
+      "body": "Click the name to see all factory sounds at once, eleven banks from Gospel and Jazz to Pipe and Bass. A click loads one and the list stays open for the next; double-click, Esc or ✕ closes it. The arrows step through all of them; held notes keep their sound while the next preset loads. A star after the name means you changed something. The ☰ menu reverts to the saved preset or loads a blank Init Panel.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/2.webp",
+      "hole": {
+        "x": 16.12,
+        "y": 0.42,
+        "w": 36.45,
+        "h": 5.68
+      }
+    },
+    {
+      "title": "Drawbars",
+      "body": "Each drawbar adds one pitch, from the deep 16' to the high 1'. Pull it down for more, push it up for less. Brown bars are sub-tones, white bars octaves, black bars the fifths and thirds. Upper and lower manual have nine bars each, the pedal two in the middle. Double click resets a bar. With the transistor and pipe models the bars become their tabs and stops; hover a bar for its name.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/3.webp",
+      "hole": {
+        "x": 17.23,
+        "y": 6.52,
+        "w": 51.31,
+        "h": 31.98
+      }
+    },
+    {
+      "title": "Preset keys",
+      "body": "The reversed-colour keys left of each manual choose its drawbar setting. C pushes all bars in, 1 to 9 are stored settings, A and B are the two panel sets. Pulling a drawbar edits the selected key. Right click a key to copy, paste or restore it.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/4.webp",
+      "hole": {
+        "x": 13.44,
+        "y": 58.17,
+        "w": 10.26,
+        "h": 13.88
+      }
+    },
+    {
+      "title": "Vibrato and chorus",
+      "body": "The scanner vibrato gives the classic shimmer. The rockers switch it on for the upper and the lower manual. The selector picks V1 to V3 (vibrato, from light to deep) or C1 to C3 (chorus, vibrato mixed with the dry sound).",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/5.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 6.52,
+        "w": 16.02,
+        "h": 31.98
+      }
+    },
+    {
+      "title": "Percussion",
+      "body": "Percussion adds a short ping to the attack of the upper manual. Pick the second or third harmonic, a soft or normal level and a fast or slow decay. It only fires when all keys were released, so play detached notes to hear it.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/6.webp",
+      "hole": {
+        "x": 68.42,
+        "y": 6.52,
+        "w": 13.12,
+        "h": 31.98
+      }
+    },
+    {
+      "title": "Rotary speed",
+      "body": "The half-moon switch sets the rotary speaker to SLOW or FAST; horn and drum speed up and slow down at their own pace. BRAKE stops both. The label below shows whether the panel or a MIDI controller sets the speed.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/7.webp",
+      "hole": {
+        "x": 81.42,
+        "y": 6.52,
+        "w": 17.13,
+        "h": 31.98
+      }
+    },
+    {
+      "title": "Rotary cabinet",
+      "body": "CABINET opens the rotary speaker in detail: speeds and rise and fall times of horn and drum, horn tone and crossover, the microphones, UPPER ONLY (the lower manual and pedal skip the rotary), the cabinet colour and the amp. The LED switches the whole cabinet on or bypasses it.",
+      "view": "cabinet",
+      "viewLabel": "Rotary cabinet",
+      "image": "organ/8.webp",
+      "hole": {
+        "x": 43.51,
+        "y": 6.73,
+        "w": 38.35,
+        "h": 52.49
+      }
+    },
+    {
+      "title": "Preamp",
+      "body": "AMP picks the preamp: a warm tonewheel amp, a brighter transistor amp or clean. DRIVE pushes it into overdrive; low settings stay clean even with full chords.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/9.webp",
+      "hole": {
+        "x": 24.21,
+        "y": 37.87,
+        "w": 14.74,
+        "h": 16.83
+      }
+    },
+    {
+      "title": "Overdrive options",
+      "body": "Click the PREAMP title to open its further controls. IRON adds the thickness of the output transformer. Oversampling runs the overdrive at a higher rate for a smoother sound at high drive, at the cost of more CPU.",
+      "view": "drive",
+      "viewLabel": "Overdrive",
+      "image": "organ/10.webp",
+      "hole": {
+        "x": 24.21,
+        "y": 17.93,
+        "w": 17.95,
+        "h": 20.99
+      }
+    },
+    {
+      "title": "Organ model",
+      "body": "MODEL picks the organ: Tonewheel, Soft Tonewheel (no click, no leakage), Transistor 1 (bars 16' to 2', mixture, flute and bright tone), Transistor 2 (tabs) or Pipe (principal and flute stops). CLICK sets the key click, LEAKAGE lets neighbouring tonewheels bleed in, AGE makes the organ older and less even.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/11.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 37.87,
+        "w": 22.99,
+        "h": 16.83
+      }
+    },
+    {
+      "title": "Rotary sound",
+      "body": "MICS places the microphones: Close is direct and detailed, 90° and 180° move them apart for a stronger sense of rotation, Wide also spreads the bass rotor, XY is focused, Custom uses the distance and angle knobs in the cabinet. BALANCE sets horn against drum, ACCEL how fast the rotors change speed, CAB AMP drives the cabinet's own amplifier.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/12.webp",
+      "hole": {
+        "x": 38.83,
+        "y": 37.87,
+        "w": 22.99,
+        "h": 16.83
+      }
+    },
+    {
+      "title": "Swell pedal",
+      "body": "EXPR is the swell pedal: it makes the organ louder and brighter. The SWELL title opens its options: CURVE gives it the response of a real swell pedal, and with CC 11 your MIDI expression pedal moves it.",
+      "view": "swell",
+      "viewLabel": "Swell pedal",
+      "image": "organ/13.webp",
+      "hole": {
+        "x": 52.27,
+        "y": 21.67,
+        "w": 17.95,
+        "h": 17.25
+      }
+    },
+    {
+      "title": "Morph",
+      "body": "MORPH moves several controls at once: the upper drawbars towards a second registration, drive, rotary speed, hall, chorus and volume. Turn the knob or let the mod wheel, the expression pedal, velocity or aftertouch do it.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/14.webp",
+      "hole": {
+        "x": 70.09,
+        "y": 37.87,
+        "w": 9.01,
+        "h": 16.83
+      }
+    },
+    {
+      "title": "Morph targets",
+      "body": "SOURCE picks what moves the morph. DRAWBARS on lets the upper bars travel to the nine target bars below. The other knobs say how far drive, rotary speed, hall, chorus and volume move at full morph.",
+      "view": "morph",
+      "viewLabel": "Morph",
+      "image": "organ/15.webp",
+      "hole": {
+        "x": 22.36,
+        "y": 5.36,
+        "w": 56.74,
+        "h": 33.56
+      }
+    },
+    {
+      "title": "Reverb",
+      "body": "HALL and SPRING add a hall and a spring reverb. The REVERB title opens their decay and tone and POSITION: Pre Rotary sends the reverb through the rotary speaker, like an organ with its own reverb. VOLUME at the far right is the output level of the whole organ.",
+      "view": "hall",
+      "viewLabel": "Reverb",
+      "image": "organ/16.webp",
+      "hole": {
+        "x": 36.98,
+        "y": 17.93,
+        "w": 53.51,
+        "h": 20.99
+      }
+    },
+    {
+      "title": "Keyboards",
+      "body": "Click the keys to play the upper and lower manual and the pedals; held notes light up. The label left of each manual shows the MIDI notes that reach it, keys outside are dimmed. OCT − and + move a zone by an octave.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/17.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 54.07,
+        "w": 97.21,
+        "h": 45.44
+      }
+    },
+    {
+      "title": "Split, pedals and swell",
+      "body": "SPLIT shares one MIDI keyboard between pedal, lower and upper manual; the arrows move the split points. TO LOWER plays the pedals from the lowest held lower key. SUSTAIN lets pedal notes ring. The plate at the right is the swell pedal: drag it.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/18.webp",
+      "hole": {
+        "x": 3.41,
+        "y": 85.53,
+        "w": 93.06,
+        "h": 10.1
+      }
+    },
+    {
+      "title": "Controls view",
+      "body": "CONTROLS puts the playing controls in large: vibrato, rotary speed with the spinning rotors, percussion, the live slots and the expression fader. Use it on stage or with a small screen.",
+      "view": "controls",
+      "viewLabel": "Controls",
+      "image": "organ/19.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 6.52,
+        "w": 97.21,
+        "h": 28.62
+      }
+    },
+    {
+      "title": "Live slots",
+      "body": "Eight slots for quick sounds in a set. Click an empty slot to store the current sound, a filled one to recall it; right click to store over it or clear it. LIVE BARS keeps your drawbars when a preset or slot loads, SEAMLESS lets held notes ring on with the old sound.",
+      "view": "controls",
+      "viewLabel": "Controls",
+      "image": "organ/20.webp",
+      "hole": {
+        "x": 71.9,
+        "y": 6.52,
+        "w": 17.61,
+        "h": 28.62
+      }
+    },
+    {
+      "title": "Drawbar settings",
+      "body": "Bigger drawbars for both manuals and the pedal. The buttons above each manual are its preset keys; the small graph on each shows the stored setting, so you can see a sound before you pick it.",
+      "view": "controls",
+      "viewLabel": "Controls",
+      "image": "organ/21.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 34.5,
+        "w": 97.21,
+        "h": 48.85
+      }
+    },
+    {
+      "title": "Tonewheels in detail",
+      "body": "The tonewheel generator itself: the wiring model, balance, leakage and age, the noise floor, tuning, the octave foldback of the deepest bar, and how much the wheels wobble or slow down when many keys are held.",
+      "view": "advanced",
+      "viewLabel": "Advanced",
+      "image": "organ/22.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 6.52,
+        "w": 48.77,
+        "h": 45.47
+      }
+    },
+    {
+      "title": "Key click",
+      "body": "The click when a key closes its contacts: how loud, its colour, a click on release, and how the contacts travel and bounce. More bounce sounds rougher.",
+      "view": "advanced",
+      "viewLabel": "Advanced",
+      "image": "organ/23.webp",
+      "hole": {
+        "x": 49.77,
+        "y": 6.52,
+        "w": 48.77,
+        "h": 45.47
+      }
+    },
+    {
+      "title": "Percussion in detail",
+      "body": "Level, soft level, fast and slow decay, the volume drop of the manual while percussion is on, and when it recharges. ALL KEYS lets every note ping, not only the first of a phrase.",
+      "view": "advanced",
+      "viewLabel": "Advanced",
+      "image": "organ/24.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 51.36,
+        "w": 48.77,
+        "h": 39.5
+      }
+    },
+    {
+      "title": "Scanner chorus",
+      "body": "The scanner behind vibrato and chorus: RATE is its speed, CHARACTER its tone, WEAR makes it sound older, MIX the dry share in the C settings.",
+      "view": "advanced",
+      "viewLabel": "Advanced",
+      "image": "organ/25.webp",
+      "hole": {
+        "x": 49.77,
+        "y": 51.36,
+        "w": 48.77,
+        "h": 20.07
+      }
+    },
+    {
+      "title": "Model and bass pedal",
+      "body": "The organ model again, and the bass for the pedals: Organ (the model's own pedal), Soft, Transistor, Pipe, Pluck (a plucked bass) or Synth, with decay and tone. With TO LOWER the lowest lower key plays it too.",
+      "view": "advanced",
+      "viewLabel": "Advanced",
+      "image": "organ/26.webp",
+      "hole": {
+        "x": 49.77,
+        "y": 70.8,
+        "w": 48.77,
+        "h": 20.07
+      }
+    },
+    {
+      "title": "Settings",
+      "body": "The gear opens the settings: tuning and transpose per manual, the split, what the mod wheel, sustain pedal and aftertouch do (for example switch the rotary speed), the serial number that makes each organ a little different, oversampling, and LIVE: seamless switching and whether the drawbars follow presets.",
+      "view": "settings",
+      "viewLabel": "Settings",
+      "image": "organ/27.webp",
+      "hole": {
+        "x": 1.34,
+        "y": 6.52,
+        "w": 97.21,
+        "h": 60.41
+      }
+    },
+    {
+      "title": "Tour again",
+      "body": "That's it. The ? button here starts this tour again whenever you need it.",
+      "view": "organ",
+      "viewLabel": "Organ",
+      "image": "organ/28.webp",
+      "hole": {
+        "x": 87.54,
+        "y": 0.42,
+        "w": 3.12,
+        "h": 5.58
+      }
+    }
+  ]
+}

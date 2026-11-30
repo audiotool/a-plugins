@@ -1,0 +1,18 @@
+{
+  "device": "de-esser",
+  "name": "De Esser",
+  "source": "plugins/e29ea5fd-4ed0-4cb5-84a1-55a09d6f1d33 · pluginAssets/230efdc3-9fb9-4c25-b007-60b3a6018cd7",
+  "size": {
+    "width": 1242,
+    "height": 452
+  },
+  "steps": [
+    {
+      "title": "De Esser",
+      "body": "A precise de-esser that removes harsh S and T sounds without making a voice dull or lispy.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "de-esser/0.webp",
+      "hole": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "device": "rotary-speaker",
+  "name": "Rotary Speaker",
+  "source": "plugins/edc58413-b33f-4c10-a8cc-e139261d8bad · pluginAssets/4e2a44ea-b332-4b83-8a96-8876e406c6cc",
+  "size": {
+    "width": 1242,
+    "height": 621
+  },
+  "steps": [
+    {
+      "title": "Rotary Speaker",
+      "body": "A rotating speaker cabinet in the tradition of the wooden organ cabinets of the 1940s onwards, with a spinning horn for the highs and a rotating drum for the lows.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "rotary-speaker/0.webp",
+      "hole": null
+    }
+  ]
+}

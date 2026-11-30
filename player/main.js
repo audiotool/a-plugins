@@ -90,7 +90,6 @@ function createPlayer(root) {
   const hint = el("span", { class: "player-status", role: "status", "aria-live": "polite", hidden: "" });
   const fsButton = el("button", { type: "button", class: "player-fs", "aria-label": S.fullscreen, title: S.fullscreen });
   fsButton.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-  if (!fullscreenEnabled()) fsButton.hidden = true;
   const box = el("div", { class: "player-box" });
   const stage = el("div", { class: "player-stage" }, box, hint);
 
@@ -185,7 +184,7 @@ function createPlayer(root) {
       boxH = cfg.maxHeight;
       boxW = Math.round((cfg.maxHeight * cw) / ch);
     }
-    if (fullscreenElement() === root) {
+    if (isFull()) {
       const height = Math.max(120, root.clientHeight - (keysEl.hidden ? 0 : keysEl.offsetHeight) - bar.offsetHeight);
       const s = Math.min(width / cw, height / ch);
       boxW = Math.floor(cw * s);
@@ -204,12 +203,28 @@ function createPlayer(root) {
   new ResizeObserver(fit).observe(root);
 
   // --- full screen -------------------------------------------------------------------------------------------------
+  // Where the browser has no full screen for elements (iPhone), the player covers the window instead.
+  let pseudoFull = false;
+  function isFull() {
+    return pseudoFull || fullscreenElement() === root;
+  }
+  function setPseudoFull(on) {
+    pseudoFull = on;
+    root.classList.toggle("is-pseudo-full", on);
+    document.documentElement.classList.toggle("player-covering", on);
+    onFullscreen();
+  }
   fsButton.addEventListener("click", () => {
-    if (fullscreenElement()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    if (pseudoFull) setPseudoFull(false);
+    else if (fullscreenElement()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (fullscreenEnabled()) (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    else setPseudoFull(true);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pseudoFull) setPseudoFull(false);
   });
   const onFullscreen = () => {
-    const on = fullscreenElement() === root;
+    const on = isFull();
     root.classList.toggle("is-full", on);
     const label = on ? S.fullscreen_exit : S.fullscreen;
     fsButton.setAttribute("aria-label", label);

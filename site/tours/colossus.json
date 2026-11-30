@@ -1,0 +1,18 @@
+{
+  "device": "colossus",
+  "name": "Colossus",
+  "source": "plugins/fbf5980b-05e6-4f2c-afbe-9753aea8ae64 · pluginAssets/e57a5514-4cce-43b7-ab99-90af85fd5670",
+  "size": {
+    "width": 1242,
+    "height": 512
+  },
+  "steps": [
+    {
+      "title": "Colossus",
+      "body": "A big analog polysynth in the tradition of the eight-voice flagship keyboards of the late 1970s and early 80s: thick detuned oscillators, a warm resonant filter and a sound that fills a room.\nPlay a few notes.",
+      "viewLabel": "Overview",
+      "image": "colossus/0.webp",
+      "hole": null
+    }
+  ]
+}

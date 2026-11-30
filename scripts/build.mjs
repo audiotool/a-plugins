@@ -1,8 +1,13 @@
-// The site (data: scripts/data.mjs): one page per device that plays the real plugin at the top, then its text, a
-// guided tour and the specifications, with the next device beside the title; the start page is the first instrument's
-// page under the site's headline. The menu lists every device in two dropdowns.
+// The site: a page for every public NXS plugin on Audiotool (scripts/model.mjs: the curated ones from data.mjs, the rest
+// from the registry snapshot scripts/catalog.json) that plays the real plugin at the top, then its text, a guided tour
+// or its interface, the specifications and related devices; plus the start page with the plugin of the day, every
+// plugin with sorting, the packs, tutorials, the guide to building plugins, embeddable players and the sitemap
+// (scripts/pages.mjs).
 //
-//   node scripts/build.mjs
+//   node scripts/build.mjs                 everything
+//   node scripts/build.mjs --only=a,b      these devices from scratch, the others from the last build
+//   node scripts/build.mjs --pages         only the pages, every device from the last build
+//   A_PLUGINS_DATE=2026-12-01 ...          the day the plugin of the day is picked for (default: today)
 //
 // - Each plugin's pinned asset from Audiotool's public plugin registry (cached in /tmp/a-plugins-cache), split into
 //   site/play/devices/<id>-<asset>.dsp.bin, .ui.bin and <id>.json. A newer live asset is reported, not taken: pin it
@@ -21,7 +26,9 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { build } from "esbuild";
-import { DEVICES, EFFECTS, INSTRUMENTS, LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, MOVED, ORIGIN } from "./data.mjs";
+import { LOOPS, MOVED, ORIGIN, PACKS } from "./data.mjs";
+import { ALL, ids } from "./model.mjs";
+import { esc, makePages } from "./pages.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");
@@ -39,13 +46,10 @@ const MAX_PLAYER_HEIGHT = 640;
 /** Audiotool Studio grants a device at most this width (as player/main.js). */
 const STUDIO_MAX_WIDTH = 1600;
 
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pluginUrl = (d) => `https://www.audiotool.com/plugin/${d.plugin}`;
-const userUrl = (d) => `https://www.audiotool.com/user/${d.author}`;
 const templates = existsSync(join(root, "scripts", "templates.json")) ? JSON.parse(readFileSync(join(root, "scripts", "templates.json"), "utf8")) : {};
-const templateOf = (id) => DEVICES[id].template ?? templates[id] ?? null;
-const openUrl = (id) => (templateOf(id) ? `https://www.audiotool.com/studio?template=${templateOf(id)}` : pluginUrl(DEVICES[id]));
-const isEffect = (id) => EFFECTS.includes(id);
+const templateOf = (id) => ALL[id].template ?? templates[id] ?? null;
+const openUrl = (id) => (templateOf(id) ? `https://www.audiotool.com/studio?template=${templateOf(id)}` : pluginUrl(ALL[id]));
 async function rpc(method, body) {
   const res = await fetch(`${RPC}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   if (!res.ok) throw new Error(`${method}: HTTP ${res.status}`);
@@ -58,10 +62,12 @@ async function fetchPlugin(id, d) {
   const live = plugin.currentAsset?.split("/")[1];
   if (live !== d.asset) console.warn(`${id}: Audiotool now serves asset ${live}; the page stays on ${d.asset} until the data file pins the new one`);
   // The CDN serves covers same-site only, so the pages carry their own copy.
-  const res = await fetch(plugin.imageUrl);
-  if (!res.ok) throw new Error(`${id}: cover HTTP ${res.status}`);
-  writeFileSync(join(coversOut, `${id}.webp`), Buffer.from(await res.arrayBuffer()));
   const cover = `media/covers/${id}.webp`;
+  if (plugin.imageUrl) {
+    const res = await fetch(plugin.imageUrl);
+    if (!res.ok) throw new Error(`${id}: cover HTTP ${res.status}`);
+    writeFileSync(join(coversOut, `${id}.webp`), Buffer.from(await res.arrayBuffer()));
+  } else rmSync(join(coversOut, `${id}.webp`), { force: true });
   if (d.nitida) return { cover, fmx: null };
   mkdirSync(CACHE, { recursive: true });
   const file = join(CACHE, `${d.asset}.fmx`);
@@ -185,7 +191,8 @@ async function openHost(browser, tmp, id, html, manifest, start) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`file://${file}`);
-  await page.waitForFunction(() => window.__size, null, { timeout: 15000 });
+  // An interface that never reports its size gets the plugin contract's default.
+  await page.waitForFunction(() => window.__size, null, { timeout: 15000 }).catch(() => page.evaluate(() => (window.__size = [800, 600])));
   await page.waitForTimeout(1500);
   const [w, h] = await page.evaluate(() => window.__size);
   return { page, size: [Math.min(w, STUDIO_MAX_WIDTH), h], errors };
@@ -284,221 +291,47 @@ async function shootTour(page, id, d, size) {
   return { steps: steps.length, bytes, ratio: `${dims.width} / ${dims.height}` };
 }
 
-// --- pages ---------------------------------------------------------------------------------------------------------
-
-const PLAYER_STRINGS = {
-  octave: "Octave",
-  tempo: "Tempo",
-  loop: "Loops",
-  play: "Play loop",
-  stop: "Stop",
-  loops: LOOPS,
-  midi_label: "MIDI input",
-  midi_connect: "MIDI connect",
-  midi_all: "All MIDI inputs",
-  midi_none: "No MIDI keyboard found",
-  midi_denied: "MIDI access was not allowed. You can still play with the computer keyboard, mouse or touch.",
-  midi_unsupported: "This browser has no MIDI support (Safari, for example). For a MIDI keyboard use Chrome, Edge or Firefox; the computer keyboard, mouse and touch work everywhere.",
-  panic: "Notes off",
-  keys_label: "On-screen keyboard",
-  error_browser: "This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.",
-  error_load: "Loading did not work. Please reload the page and try again.",
-  fault: "The device stopped after an error. Reload the page to start again.",
-  loading: "Loading sound … {pct} %",
-  keys_mode: "Keyboard",
-  fullscreen: "Full screen",
-  fullscreen_exit: "Exit full screen",
-};
-
-/** The a-plugins mark: Audiotool's "a" (tribe: src/lib/assets/svg/icons.svg, logo-a) with a plug cut out. */
-const LOGO_PLUG = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z";
-const svgMark = (cls, d) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
-
-/** The header: the mark and the instruments and effects as two dropdowns (their links switch the device in place), the
- * shown device in the middle, the claim beside it. */
-function nav(current, up) {
-  const menu = (label, ids) => `<details class="nav-menu">
-        <summary>${label}</summary>
-        <div class="nav-menu-list">
-${ids
-  .map((k) => `          <a href="${up}${k}/" data-spa${k === current ? ' aria-current="page"' : ""}><img src="${up}media/covers/${k}.webp" alt="" width="28" height="28" loading="lazy" /><span><b>${esc(DEVICES[k].navLabel)}</b><span>${esc(DEVICES[k].kind)}</span></span></a>`)
-  .join("\n")}
-        </div>
-      </details>`;
-  return `<div class="nav-start">
-      <a class="brand" href="${up || "./"}" data-spa aria-label="a-plugins: start">${svgMark("brand-mark", LOGO_PLUG)}<img class="brand-word" src="${up}media/a-plugins-wordmark.png" alt="" width="89" height="20" /></a>
-      <nav class="nav-menus" aria-label="Plugins">
-        ${menu("Instruments", INSTRUMENTS)}
-        ${menu("Effects", EFFECTS)}
-      </nav>
-    </div>
-    <p class="nav-device"><img src="${up}media/covers/${current}.webp" alt="" width="22" height="22" /><span>${esc(DEVICES[current].name)}</span></p>
-    <p class="nav-claim">${esc(CLAIM)}</p>`;
+/** A plugin published without a cover gets the middle of its interface as one. */
+async function coverFromShot(page, id) {
+  const b64 = await page.evaluate(async (src) => {
+    const bmp = await createImageBitmap(await (await fetch(src)).blob());
+    const side = Math.min(bmp.width, bmp.height);
+    const canvas = new OffscreenCanvas(300, 300);
+    canvas.getContext("2d").drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 300, 300);
+    const buf = new Uint8Array(await (await canvas.convertToBlob({ type: "image/webp", quality: 0.85 })).arrayBuffer());
+    let s = "";
+    for (let k = 0; k < buf.length; k += 0x8000) s += String.fromCharCode(...buf.subarray(k, k + 0x8000));
+    return btoa(s);
+  }, dataUrl(join(toursOut, id, "0.webp"), "image/webp"));
+  writeFileSync(join(coversOut, `${id}.webp`), Buffer.from(b64, "base64"));
 }
 
-/** Audiotool's cookie banner (tribe: src/lib/analytics/init-cookie-banner.ts). Without `manual` it loads Google Tag
- * Manager itself and sends a custom_page_view for the page and for every history.pushState, so switching devices in
- * place counts too. Only on https, so local builds stay out of the numbers. */
-const ANALYTICS = `<script type="module">if (location.protocol === "https:") import("https://cdn.audiotool.com/website-assets/cookie-banner/latest/cookie-banner.js").then((m) => m.banner()).catch(() => {});</script>`;
+// --- share images -----------------------------------------------------------------------------------------------------
 
-function head({ title, description, url, image, extra = "", ld, up }) {
-  return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}" />
-  <link rel="canonical" href="${url}" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="a-plugins" />
-  <meta property="og:title" content="${esc(title)}" />
-  <meta property="og:description" content="${esc(description)}" />
-  <meta property="og:url" content="${url}" />
-  <meta property="og:image" content="${esc(image)}" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#121116" />
-  <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="${up}site.css?v=${versions.css}" />
-  <link rel="stylesheet" href="${up}a-plugins.css?v=${versions.own}" />
-  <script type="application/ld+json">${JSON.stringify(ld)}</script>
-  ${ANALYTICS}${extra}
-</head>`;
+const OG_W = 1200;
+const OG_H = 630;
+const dataUrl = (file, type) => `data:${type};base64,${readFileSync(file).toString("base64")}`;
+const FONTS = `@font-face{font-family:L;src:url(https://cdn.audiotool.com/tribe-media/fonts/lexend-deca/LexendDeca-VariableFont_wght.ttf)}`;
+
+/** A 1200 × 630 picture for links shared to social sites: the interface, the name, what it is. */
+function ogHtml({ shot, icon, title, kicker, line }) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}
+*{box-sizing:border-box;margin:0}body{width:${OG_W}px;height:${OG_H}px;background:#121116;color:#f7fbff;font-family:L,"Lexend Deca",system-ui,sans-serif;overflow:hidden;position:relative}
+.shot{position:absolute;left:56px;right:56px;top:48px;height:356px;display:flex;align-items:center;justify-content:center}
+.shot img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+.bar{position:absolute;left:56px;right:56px;bottom:44px;display:flex;align-items:center;gap:24px}
+.icon{width:120px;height:120px;border-radius:20px;flex:none}
+.k{font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#6ad0e5}
+.t{font-size:58px;line-height:1.05;letter-spacing:-.02em;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:820px}
+.l{font-size:24px;color:#b8c1cd;margin-top:8px}
+.brand{position:absolute;right:56px;bottom:52px;font-size:22px;color:#8e9aa9}
+</style></head><body>${shot ? `<div class="shot"><img src="${shot}"></div>` : ""}<div class="bar">${icon ? `<img class="icon" src="${icon}">` : ""}<div><div class="k">${esc(kicker)}</div><div class="t">${esc(title)}</div><div class="l">${esc(line)}</div></div></div><div class="brand">a-plugins · Audiotool</div></body></html>`;
 }
 
-/** Audiotool's footer (tribe: global-footer.svelte). */
-function footer(up) {
-  const AT = "https://www.audiotool.com";
-  return `<footer class="at-footer">
-    <a class="at-footer-logo" href="${AT}/"><img src="${up}media/audiotool.svg" alt="Audiotool" width="117" height="18" /></a>
-    <nav class="at-footer-links" aria-label="Footer">
-      <span><a href="${AT}/product">Product</a><a href="${AT}/devices">Devices</a></span>
-      <span><a href="${AT}/privacy">Privacy</a><a href="${AT}/terms">Terms</a><a href="${AT}/contact">Contact</a></span>
-    </nav>
-  </footer>`;
-}
-
-const CLAIM = "Try here. Open in Audiotool.";
-const HOME_LEDE = "Curated instruments and effects for Audiotool. Play here, open it in Audiotool, take your sound into the session.";
-
-/** The device after this one (instruments, then effects, then round again), as the card beside the title. */
-function nextCard(id, up) {
-  const n = ids[(ids.indexOf(id) + 1) % ids.length];
-  const d = DEVICES[n];
-  return `<a class="stage-device next-device" href="${up}${n}/" data-spa>
-          <span class="next-label">Next plugin →</span>
-          <span class="stage-device-main"><img src="${up}media/covers/${n}.webp" alt="" width="56" height="56" loading="lazy" /><span><b>${esc(d.name)}</b><span>${esc(d.kind)}</span></span></span>
-        </a>`;
-}
-
-/** Quiet arrows at the window's edges to the device before and after this one (a-plugins.css shows them only where
- * they fit beside the page). */
-function sideArrows(id, up) {
-  const at = (step) => ids[(ids.indexOf(id) + step + ids.length) % ids.length];
-  const arrow = (cls, n, label) => `<a class="side-arrow ${cls}" href="${up}${n}/" data-spa aria-label="${label}: ${esc(DEVICES[n].name)}" title="${esc(DEVICES[n].name)}"></a>`;
-  return `${arrow("side-prev", at(-1), "Previous plugin")}
-      ${arrow("side-next", at(1), "Next plugin")}`;
-}
-
-/** A device page; `home` makes the start page: the first instrument with the site's headline above it. */
-function devicePage(id, info, home = false) {
-  const d = DEVICES[id];
-  const up = home ? "" : "../";
-  const url = home ? `${ORIGIN}/` : `${ORIGIN}/${id}/`;
-  const fx = isEffect(id);
-  const description = home ? HOME_LEDE : `${d.name} by ${d.author}: ${d.lede}`;
-  const title = home ? "a-plugins: curated NXS plugins for Audiotool, playable in your browser" : `${d.name}: ${d.kind.toLowerCase()} for Audiotool, playable in your browser`;
-  const [w, h] = info.size;
-  const crop = d.crop ?? info.manifest.crop;
-  const playerAttrs = [
-    `class="player" id="play" aria-label="${esc(d.name)}"`,
-    `data-device="${id}" data-base="${up}play/" data-build="${versions.player}" data-version="${esc(info.manifest.version)}"`,
-    `data-keys="${d.keys}" data-size="${w}x${h}" data-max-height="${MAX_PLAYER_HEIGHT}"`,
-    d.octave ? `data-octave="${d.octave}"` : "",
-    crop ? `data-crop="${crop.join(",")}"` : "",
-    fx ? `data-loops="${d.loops.join(",")}"` : "",
-    `data-loop-base="${up}media/loops/"`,
-    `data-plugin="${d.plugin}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"`,
-    `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
-  ].filter(Boolean).join(" ");
-  const specs = d.specs.map(([k, v]) => `          <div>\n            <dt>${esc(k)}</dt>\n            <dd>${esc(v)}</dd>\n          </div>`).join("\n");
-  const about = d.about.map((p) => `        <p>${esc(p)}</p>`).join("\n");
-  const ld = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: d.name, applicationCategory: "MultimediaApplication", operatingSystem: "Web browser (Audiotool)", description: d.lede, url, image: `${ORIGIN}/${info.cover}`, author: { "@type": "Person", name: d.author, url: userUrl(d) }, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, inLanguage: "en" };
-  // Audiotool's sign-in returns to the start page with ?code; the page that opened the tab reads it and moves the tab on.
-  const returning = home ? `\n  <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>` : "";
-  const pageHead = `<div id="page-head" hidden></div>`;
-  const open = `<a class="btn" href="${openUrl(id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>`;
-  return `${head({ title, description, url, image: `${ORIGIN}/${info.cover}`, ld, up, extra: `\n  <link rel="stylesheet" href="${up}play/player.css?v=${versions.player}" />${returning}` })}
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
-    ${nav(id, up)}
-  </header>
-  <main id="main">
-    <div class="wrap">
-      ${pageHead}
-      <section ${playerAttrs}>
-        <noscript><p class="player-note">${esc(PLAYER_STRINGS.error_browser)}</p></noscript>
-      </section>
-      <div id="device-content">
-      ${sideArrows(id, up)}
-      <section class="device-intro">
-        <div class="device-intro-text">
-          <p class="eyebrow">${esc(d.kind)} · by ${esc(d.author)}</p>
-          <h1>${esc(d.name)}</h1>
-          <p class="lede">${esc(d.lede)}</p>
-          <div class="hero-actions">
-            ${open}
-            <button type="button" class="btn ghost add-project" data-add>Add to project</button>
-            <a class="btn ghost" href="#tour">Guided tour</a>
-          </div>
-        </div>
-        ${nextCard(id, up)}
-      </section>
-
-      <section class="tour" id="tour" aria-labelledby="tour-head">
-        <div class="section-head">
-          <h2 id="tour-head">Guided tour</h2>
-        </div>
-        <div class="tourv" data-tour-device="${id}" data-tour-base="${up}tours/" style="--tourv-ratio: ${info.tour.ratio}"></div>
-      </section>
-
-      <section class="about" aria-labelledby="about-head">
-        <div class="section-head">
-          <h2 id="about-head">About ${esc(d.name)}</h2>
-        </div>
-${about}
-      </section>
-
-      <section class="facts" aria-labelledby="facts-head">
-        <div class="section-head">
-          <h2 id="facts-head">Specifications</h2>
-        </div>
-        <dl>
-${specs}
-        </dl>
-      </section>
-
-      <section class="outro">
-        <div class="hero-actions">
-          <a class="btn ghost" href="#play">Play it again ↑</a>
-          ${open}
-        </div>
-      </section>
-      </div>
-
-      <section class="more" aria-label="More plugins">
-        <p>Discover more NXS plugins in Audiotool</p>
-        <a class="btn ghost" href="${MORE_PLUGINS_URL}" target="_blank" rel="noopener">Browse plugins</a>
-      </section>
-    </div>
-  </main>
-  ${footer(up)}
-  <script src="${up}play/player.js?v=${versions.player}" defer></script>
-  <script src="${up}tour.js?v=${versions.tour}" defer></script>
-</body>
-</html>
-`;
+async function writeOg(page, name, parts) {
+  await page.setContent(ogHtml(parts), { waitUntil: "load" });
+  await page.waitForTimeout(150);
+  writeFileSync(join(ogOut, `${name}.jpg`), await page.screenshot({ type: "jpeg", quality: 82 }));
 }
 
 // --- build ---------------------------------------------------------------------------------------------------------
@@ -509,7 +342,11 @@ const fileHash = (...paths) => {
   return h.digest("hex").slice(0, 8);
 };
 
-for (const dir of [devicesOut, toursOut, coversOut]) mkdirSync(dir, { recursive: true });
+const args = process.argv.slice(2);
+const pagesOnly = args.includes("--pages");
+const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
+const ogOut = join(site, "media", "og");
+for (const dir of [devicesOut, toursOut, coversOut, ogOut]) mkdirSync(dir, { recursive: true });
 writeFileSync(join(site, ".nojekyll"), "");
 
 const common = { bundle: true, minify: true, target: ["es2020"], legalComments: "none", logLevel: "warning" };
@@ -517,79 +354,132 @@ const src = join(root, "player");
 await build({ ...common, entryPoints: [join(src, "main.js")], outfile: join(playOut, "player.js"), format: "iife" });
 await build({ ...common, entryPoints: [join(src, "fmx-processor.js")], outfile: join(playOut, "fmx-processor.js"), format: "esm" });
 await build({ ...common, entryPoints: [join(src, "studio.js")], outfile: join(playOut, "studio.js"), format: "iife" });
+await build({ ...common, entryPoints: [join(src, "site-ui.js")], outfile: join(site, "site-ui.js"), format: "iife" });
 await build({ ...common, entryPoints: [join(src, "player.css")], outfile: join(playOut, "player.css") });
 const versions = {
   player: fileHash(...["player.js", "fmx-processor.js", "studio.js", "player.css"].map((n) => join(playOut, n)), ...Object.keys(LOOPS).map((k) => join(site, "media", "loops", `${k}.m4a`))),
   css: fileHash(join(site, "site.css")),
   own: fileHash(join(site, "a-plugins.css")),
   tour: fileHash(join(site, "tour.js")),
+  ui: fileHash(join(site, "site-ui.js")),
 };
 
-const ids = [...INSTRUMENTS, ...EFFECTS];
-const fetched = {};
-for (const id of ids) fetched[id] = await fetchPlugin(id, DEVICES[id]);
-
-const { chromium } = await import("/tmp/lumen-demo/node_modules/playwright/index.mjs");
-const browser = await chromium.launch({ channel: "chrome", headless: true });
-const tmp = mkdtempSync("/tmp/a-plugins-build-");
+/** What the last build learned about each device (size, tour), so --pages and --only can skip the headless host. */
+const buildFile = join(playOut, "build.json");
+const previous = existsSync(buildFile) ? JSON.parse(readFileSync(buildFile, "utf8")).devices ?? {} : {};
 const infos = {};
-for (const id of ids) {
-  const d = DEVICES[id];
-  const { fmx, cover } = fetched[id];
-  if (d.nitida) {
-    const { manifest, html, tour } = copyNitida(id, d);
-    const host = await openHost(browser, tmp, id, html, manifest, null);
-    await host.page.close();
-    infos[id] = { manifest, size: host.size, cover, tour };
-    console.log(`${id}: Nitida v${manifest.version} ${host.size.join("×")}, tour ${tour.steps} steps (from the Nitida site)`);
-    continue;
+const reuse = (id) => {
+  const p = previous[id];
+  if (!p?.manifest || !p.tour || p.asset !== ALL[id].asset || !existsSync(join(devicesOut, `${id}.json`))) return false;
+  infos[id] = { manifest: p.manifest, size: p.size, cover: `media/covers/${id}.webp`, tour: p.tour };
+  return true;
+};
+const todo = pagesOnly ? [] : ids.filter((id) => !(only ? !only.includes(id) && reuse(id) : false));
+if (pagesOnly || only) for (const id of ids) if (!todo.includes(id)) reuse(id);
+
+const failed = [];
+if (todo.length) {
+  const fetched = {};
+  for (const id of todo) {
+    try {
+      fetched[id] = await fetchPlugin(id, ALL[id]);
+    } catch (err) {
+      failed.push(`${id} (${err.message})`);
+    }
   }
-  const html = gunzipSync(Buffer.from(fmx.html, "base64")).toString();
-  let manifest = writeDevice(id, d, fmx, null);
-  let start = null;
-  let host = await openHost(browser, tmp, id, html, manifest, null);
-  if (d.start) {
-    start = await recordStart(host.page, host.size, d);
-    await host.page.close();
-    manifest = writeDevice(id, d, fmx, start);
-    host = await openHost(browser, tmp, id, html, manifest, start);
-    // Clicks that only change the view (a browser over the panel) are made again for the tour shots.
-    if (d.start.tour) await recordStart(host.page, host.size, d);
+  const { chromium } = await import("/tmp/lumen-demo/node_modules/playwright/index.mjs");
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const tmp = mkdtempSync("/tmp/a-plugins-build-");
+  for (const id of todo) {
+    if (!fetched[id]) continue;
+    const d = ALL[id];
+    const { fmx, cover } = fetched[id];
+    try {
+      if (d.nitida) {
+        const { manifest, html, tour } = copyNitida(id, d);
+        const host = await openHost(browser, tmp, id, html, manifest, null);
+        await host.page.close();
+        infos[id] = { manifest, size: host.size, cover, tour };
+        console.log(`${id}: Nitida v${manifest.version} ${host.size.join("×")}, tour ${tour.steps} steps (from the Nitida site)`);
+        continue;
+      }
+      const html = gunzipSync(Buffer.from(fmx.html, "base64")).toString();
+      let manifest = writeDevice(id, d, fmx, null);
+      let start = null;
+      let host = await openHost(browser, tmp, id, html, manifest, null);
+      if (d.start) {
+        start = await recordStart(host.page, host.size, d);
+        await host.page.close();
+        manifest = writeDevice(id, d, fmx, start);
+        host = await openHost(browser, tmp, id, html, manifest, start);
+        // Clicks that only change the view (a browser over the panel) are made again for the tour shots.
+        if (d.start.tour) await recordStart(host.page, host.size, d);
+      }
+      const tour = await shootTour(host.page, id, d, host.size);
+      if (!existsSync(join(coversOut, `${id}.webp`))) await coverFromShot(host.page, id);
+      await host.page.close();
+      infos[id] = { manifest, size: host.size, cover, tour };
+      const startNote = start ? `, start sound ${Object.keys(start.values).length} values${start.state !== undefined ? " + state" : ""}` : "";
+      console.log(`${id}: ${d.asset.slice(0, 8)} ${host.size.join("×")}, ${((manifest.bytes.dsp + manifest.bytes.ui) / 1e6).toFixed(2)} MB, tour ${tour.steps} steps ${(tour.bytes / 1024).toFixed(0)} KB${startNote}${host.errors.length ? `, page errors: ${host.errors.join(" | ").slice(0, 200)}` : ""}`);
+    } catch (err) {
+      failed.push(`${id} (${String(err.message).split("\n")[0]})`);
+    }
   }
-  const tour = await shootTour(host.page, id, d, host.size);
-  await host.page.close();
-  infos[id] = { manifest, size: host.size, cover, tour };
-  const startNote = start ? `, start sound ${Object.keys(start.values).length} values${start.state !== undefined ? " + state" : ""}` : "";
-  console.log(`${id}: ${d.asset.slice(0, 8)} ${host.size.join("×")}, ${((manifest.bytes.dsp + manifest.bytes.ui) / 1e6).toFixed(2)} MB, tour ${tour.steps} steps ${(tour.bytes / 1024).toFixed(0)} KB${startNote}${host.errors.length ? `, page errors: ${host.errors.join(" | ")}` : ""}`);
+  await browser.close();
+  rmSync(tmp, { recursive: true, force: true });
 }
-await browser.close();
-rmSync(tmp, { recursive: true, force: true });
+
+const today = process.env.A_PLUGINS_DATE ?? new Date().toISOString().slice(0, 10);
+const { pages, live } = makePages({ infos, versions, openUrl, today, maxPlayerHeight: MAX_PLAYER_HEIGHT });
+
+// Share images: every device processed now or without one yet, and the site's own pages.
+{
+  const need = live.filter((id) => todo.includes(id) || !existsSync(join(ogOut, `${id}.jpg`)));
+  const { chromium } = await import("/tmp/lumen-demo/node_modules/playwright/index.mjs");
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const page = await browser.newPage({ viewport: { width: OG_W, height: OG_H } });
+  const icon = (id) => dataUrl(join(coversOut, `${id}.webp`), "image/webp");
+  for (const id of need) {
+    const d = ALL[id];
+    await writeOg(page, id, { shot: dataUrl(join(toursOut, id, "0.webp"), "image/webp"), icon: icon(id), kicker: `Free ${d.kind}`, title: d.name, line: `by ${d.author} · play it in your browser` });
+  }
+  const pick = live.find((id) => ALL[id].featured) ?? live[0];
+  await writeOg(page, "home", { shot: dataUrl(join(toursOut, pick, "0.webp"), "image/webp"), icon: null, kicker: `${live.length} free plugins`, title: "Free synths and effects for your browser", line: "Play them here, open them in Audiotool" });
+  await writeOg(page, "build", { shot: null, icon: null, kicker: "For developers", title: "Build your own NXS plugin", line: "Without code, with your coding agent, or from your VST, AU or JUCE source" });
+  for (const [k, p] of Object.entries(PACKS)) {
+    const list = p.ids.filter((i) => infos[i]).slice(0, 4);
+    const strip = `<div style="display:flex;gap:20px">${list.map((i) => `<img src="${icon(i)}" style="width:200px;height:200px;border-radius:24px">`).join("")}</div>`;
+    await page.setContent(ogHtml({ shot: null, icon: null, kicker: `Plugin pack by ${p.by}`, title: p.name, line: `${p.ids.filter((i) => infos[i]).length} free plugins, playable in your browser` }).replace("<body>", `<body><div class="shot" style="top:60px;height:300px">${strip}</div>`), { waitUntil: "load" });
+    writeFileSync(join(ogOut, `pack-${k}.jpg`), await page.screenshot({ type: "jpeg", quality: 82 }));
+  }
+  await browser.close();
+  if (need.length) console.log(`share images: ${need.length} devices, start page, build page, ${Object.keys(PACKS).length} packs`);
+}
 
 for (const name of readdirSync(toursOut)) {
   const id = name.replace(/\.json$/, "");
-  if (name !== "links.json" && !ids.includes(id)) rmSync(join(toursOut, name), { recursive: true, force: true });
+  if (name !== "links.json" && !live.includes(id)) rmSync(join(toursOut, name), { recursive: true, force: true });
 }
-writeFileSync(join(toursOut, "links.json"), JSON.stringify(Object.fromEntries(ids.map((id) => [id, openUrl(id)])), null, 2) + "\n");
+writeFileSync(join(toursOut, "links.json"), JSON.stringify(Object.fromEntries(live.map((id) => [id, openUrl(id)])), null, 2) + "\n");
 writeFileSync(
-  join(playOut, "build.json"),
-  JSON.stringify({ note: "Written by scripts/build.mjs; do not edit.", player: versions.player, devices: Object.fromEntries(ids.map((id) => [id, { plugin: DEVICES[id].plugin, asset: DEVICES[id].asset, template: templateOf(id), size: infos[id].size }])) }, null, 2) + "\n",
+  buildFile,
+  JSON.stringify({ note: "Written by scripts/build.mjs; do not edit.", player: versions.player, devices: Object.fromEntries(live.map((id) => [id, { plugin: ALL[id].plugin, asset: ALL[id].asset, template: templateOf(id), size: infos[id].size, manifest: { version: infos[id].manifest.version, ...(infos[id].manifest.crop ? { crop: infos[id].manifest.crop } : {}) }, tour: infos[id].tour }])) }, null, 2) + "\n",
 );
 
-for (const id of ids) {
-  mkdirSync(join(site, id), { recursive: true });
-  writeFileSync(join(site, id, "index.html"), devicePage(id, infos[id]));
+for (const [path, html] of Object.entries(pages)) {
+  mkdirSync(dirname(join(site, path)), { recursive: true });
+  writeFileSync(join(site, path), html);
 }
-writeFileSync(join(site, "index.html"), devicePage(INSTRUMENTS[0], infos[INSTRUMENTS[0]], true));
 for (const [old, id] of Object.entries(MOVED)) {
   mkdirSync(join(site, old), { recursive: true });
   writeFileSync(join(site, old, "index.html"), `<!doctype html>
 <meta charset="utf-8" />
-<title>${esc(DEVICES[id].name)}</title>
+<title>${esc(ALL[id].name)}</title>
 <link rel="canonical" href="${ORIGIN}/${id}/" />
 <meta http-equiv="refresh" content="0; url=../${id}/" />
 <script>location.replace("../${id}/" + location.search + location.hash);</script>
-<a href="../${id}/">${esc(DEVICES[id].name)}</a>
+<a href="../${id}/">${esc(ALL[id].name)}</a>
 `);
 }
-const missing = ids.filter((id) => !templateOf(id));
-console.log(`site: player ${versions.player}; ${ids.length} device pages and the start page${missing.length ? `; no template yet (plugin page instead): ${missing.join(", ")}` : ""}`);
+const missing = live.filter((id) => !templateOf(id));
+console.log(`site: player ${versions.player}; ${live.length} device pages, ${Object.keys(pages).length} files${missing.length ? `; ${missing.length} without a template (plugin page instead)` : ""}${failed.length ? `\nleft out: ${failed.join(", ")}` : ""}`);

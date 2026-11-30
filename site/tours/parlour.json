@@ -1,0 +1,18 @@
+{
+  "device": "parlour",
+  "name": "Parlour",
+  "source": "plugins/ae9b2cf2-61d3-4555-b1e9-2cf5e4234bd1 · pluginAssets/8e18c602-5152-4e41-88d4-2870ce4fa7b5",
+  "size": {
+    "width": 1242,
+    "height": 557
+  },
+  "steps": [
+    {
+      "title": "Parlour",
+      "body": "A vintage rhythm box in the spirit of the preset drum machines built into home organs of the 1970s, where you pressed a button and a waltz, a bossa nova or a swing started playing.\nPlay a few notes.",
+      "viewLabel": "Overview",
+      "image": "parlour/0.webp",
+      "hole": null
+    }
+  ]
+}

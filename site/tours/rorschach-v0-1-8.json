@@ -1,0 +1,18 @@
+{
+  "device": "rorschach-v0-1-8",
+  "name": "RORSCHACH_v0.1.8",
+  "source": "plugins/48927421-9c5d-4c3b-9c91-037258ff145f · pluginAssets/dfaf2db4-82fb-44ea-9349-e13ab02656f2",
+  "size": {
+    "width": 1242,
+    "height": 725
+  },
+  "steps": [
+    {
+      "title": "RORSCHACH_v0.1.8",
+      "body": "Four sampled electric guitars, from hollowbody to archtop, with a built-in amp, spring reverb and vibrato. Dedicated to Poison Ivy Rorschach.\nPlay a few notes.",
+      "viewLabel": "Overview",
+      "image": "rorschach-v0-1-8/0.webp",
+      "hole": null
+    }
+  ]
+}

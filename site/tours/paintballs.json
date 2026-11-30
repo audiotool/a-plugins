@@ -1,0 +1,18 @@
+{
+  "device": "paintballs",
+  "name": "Paintballs",
+  "source": "plugins/b459fb20-f886-44e3-838c-e54862747fd2 · pluginAssets/05fdda46-ccbf-4c3b-baae-e0970ea372dd",
+  "size": {
+    "width": 1242,
+    "height": 828
+  },
+  "steps": [
+    {
+      "title": "Paintballs",
+      "body": "A plugin for fun. Left click to grab balls, right click to spawn a new ball.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "paintballs/0.webp",
+      "hole": null
+    }
+  ]
+}

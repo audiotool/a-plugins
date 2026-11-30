@@ -1,0 +1,18 @@
+{
+  "device": "octaver",
+  "name": "Octaver",
+  "source": "plugins/2dd29803-7395-45bb-adf0-d3c322d216d0 · pluginAssets/8eadaade-af06-4e16-88cd-b0af8582282b",
+  "size": {
+    "width": 1242,
+    "height": 497
+  },
+  "steps": [
+    {
+      "title": "Octaver",
+      "body": "An octave effect that adds one and two octaves below whatever you play, mixed with the direct sound on three level knobs like the classic octave pedals.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "octaver/0.webp",
+      "hole": null
+    }
+  ]
+}

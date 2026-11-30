@@ -1,0 +1,18 @@
+{
+  "device": "master-precision",
+  "name": "Master Precision",
+  "source": "plugins/988f423e-5cbb-40cf-8256-8d9f4465168c · pluginAssets/d4de95e9-080c-4dc7-80b8-9fad6e4e31cc",
+  "size": {
+    "width": 1242,
+    "height": 714
+  },
+  "steps": [
+    {
+      "title": "Master Precision",
+      "body": "A complete mastering chain in one device: EQ, stereo width, compression, warmth and a final limiter, arranged in the order a mastering engineer would use them.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "master-precision/0.webp",
+      "hole": null
+    }
+  ]
+}

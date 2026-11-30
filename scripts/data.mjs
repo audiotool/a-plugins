@@ -1109,3 +1109,126 @@ export const DEVICES = {
     ],
   },
 };
+
+/** Plugins outside DEVICES get their page from the registry (scripts/catalog.json); these add what it can't say. */
+export const AUTO = {
+  "nitida-keys": { nitida: { device: "keys", tour: "keys" }, kind: "Stage piano", accent: "#d7191f", accentText: "#ff5a52", accentInk: "#ffffff" },
+  "nitida-organ": { nitida: { device: "organ", tour: "organ" }, kind: "Tonewheel organ", accent: "#d7191f", accentText: "#ff5a52", accentInk: "#ffffff" },
+};
+
+/** Families of plugins, presented like albums: a cover of their devices, a track list, the story. */
+export const PACKS = {
+  nitida: {
+    name: "Nitida",
+    by: "andreas",
+    lede: "A wavetable synth, a stage piano, a tonewheel organ and an effect rack that share one look, one preset system and one red accent.",
+    about: [
+      "Nitida is a set of studio instruments built as NXS plugins: Nitida WT for everything from deep basses to wide pads, Nitida Keys for pianos, electric pianos and clav, Nitida Organ for drawbars and the rotary speaker, and Nitida FX as the rack that ties them together.",
+      "Every device has a browser of its own presets, a guided tour and the same controls, so what you learn on one works on the others.",
+    ],
+    ids: ["nitidawt", "nitida-keys", "nitida-organ", "nitida-fx"],
+  },
+  duck: {
+    name: "The DUCK family",
+    by: "dquerg",
+    lede: "One voice and five effects with the same yellow duck: Quack sings, Flock scatters, Bloom opens up, Ott thickens, Tame calms and King ducks.",
+    about: [
+      "The DUCK family is a matched set by dquerg. DUCKquack is the instrument; the five effects each do one job in a mix, with the same clean interface and the same way of working.",
+      "Put Bloom and Flock on a send for space and texture, Ott and Tame on a bus for density and control, and DUCKing on anything that should breathe with the kick.",
+    ],
+    ids: ["quack", "duckflock", "duckbloom", "duckott", "ducktame", "ducking"],
+  },
+  "studio-classics": {
+    name: "Studio Classics",
+    by: "olosch",
+    lede: "Compressors, equalizers, a reverb and a mastering chain in the tradition of the outboard gear that shaped records from the 1950s on.",
+    about: [
+      "A full mixing rack by olosch: a fast FET compressor, an optical leveling amplifier, a variable-mu tube compressor and a console bus compressor, a passive program equalizer and a dynamic EQ, a de-esser, a vocal rider, a studio reverb and a limiter at the end.",
+      "Each one keeps the controls of the gear it is modelled on, so a mix moves from instrument to master without a third-party plugin.",
+    ],
+    ids: ["76-compressor", "leveling-amplifier", "vari-mu", "g-bus-compressor", "program-equalizer", "dynamic-eq", "de-esser", "vocal-rider", "studio-reverb", "master-precision", "brick-wall-limiter"],
+  },
+  "vintage-instruments": {
+    name: "Vintage Instruments",
+    by: "olosch",
+    lede: "Analog polysynths, an FM keyboard, a chip synth, string machines and drum machines from the 1970s and 80s, playable in a browser.",
+    about: [
+      "olosch's instruments follow the keyboards and drum machines that defined pop, disco, synth pop and early hip-hop: a polyphonic analog synth and its big brother, a monophonic classic, six-operator FM, the 8-bit sound chip, a string ensemble, two drum machines and a home organ rhythm box.",
+      "Every one starts on a finished preset, so the first key you press already sounds like a record.",
+    ],
+    ids: ["cascade", "colossus", "model-d", "opal", "sid", "aurora", "lmdrum", "bd8", "parlour", "electric-guitar"],
+  },
+  sandburgen: {
+    name: "The sandburgen workshop",
+    by: "sandburgen",
+    lede: "Drum machines, a modular rack, pedalboards, sampled guitars and a synth that speaks: experimental instruments with a sense of humour.",
+    about: [
+      "sandburgen builds big, playful devices: VOLLBRUCH is a modular synth rack, BRACHINSKI and KAMPHOF are drum and percussion machines, STOMPINSKI puts their effects on a pedalboard and HØRST sings what you type.",
+      "Sampled guitars and basses, a tone grid and an XY performance pad round off a workshop worth exploring device by device.",
+    ],
+    ids: ["vollbruch", "brachinski", "kamphof", "reese", "stompinski-pedalboard-fx", "stompinski-ii-v0-2-2", "snadpad-xy-performance-fx", "horst-formant-filter", "tonematrix-3000-sine-grid-sequencer", "fuzzler-bass-guitars", "rorschach-v0-1-8", "kickass-drum-kit"],
+  },
+  splact: {
+    name: "splact",
+    by: "splact",
+    lede: "A pet that lives on your mix, a vinyl simulator, a confined reverb, a chord tuner and instruments with ideas of their own.",
+    about: ["splact's plugins each start from one idea and follow it all the way: HUM reacts to what it hears, B-SIDE makes anything sound pressed on vinyl, DOME keeps a reverb in check, CENTS tunes chords, and AL DENTE turns held notes into a tangle of spaghetti."],
+    ids: ["hum", "bside", "dome", "cents", "white", "hyla-h900", "al-dente"],
+  },
+  cats: {
+    name: "Cats",
+    by: "joa",
+    lede: "Chiptunes, a singing cat, a drum machine and a mastering chain, all with cats.",
+    about: ["joa's plugins have one thing in common: cats. Caticom plays chiptunes, Nyan Vocalist sings, BOOTS × CATS is a techno drum machine and Final Cat Pro masters the result."],
+    ids: ["caticom", "nyan", "sedere-di-gatto", "boots-cats", "final-cat-pro", "sine"],
+  },
+};
+
+/** Plugin of the day: the featured devices in turn, one a day from this date on; a date here picks one by hand. */
+export const DAY_ONE = "2026-11-23";
+export const PICKS = {};
+
+/** Tutorials: a question people search for, answered with a plugin you can play on the page. */
+export const TUTORIALS = {
+  "reese-bass": {
+    device: "reese",
+    title: "How to make a Reese bass",
+    query: "Reese bass tutorial",
+    lede: "The Reese bass is two detuned saw waves beating against each other, a sound that runs through drum and bass, dubstep and techno. Here is how to build one, with a synth you can play right on this page.",
+    steps: [
+      ["Start with a low note", "Hold a note around C1 or C2. A Reese lives in the low end, where the beating between the two oscillators turns into movement."],
+      ["Detune", "Turn up <strong>Detune</strong> until the note starts to roll. A little gives a slow, wide wobble; a lot gives the classic aggressive growl."],
+      ["Add sub", "Bring in <strong>Sub</strong> so the bass still has weight on big speakers when the detuned saws spread out."],
+      ["Shape with the filter", "Lower <strong>Cutoff</strong> for a darker, rolling bass, raise it and add <strong>Scream</strong> for the neuro sound."],
+      ["Dirt and squash", "<strong>Dirt</strong> adds distortion and <strong>Squash</strong> compresses it, so the bass stays loud and even."],
+      ["Move it", "Use <strong>Motion</strong> and the tempo-synced wobble for bass that changes over the bar. Glide makes the lines slide."],
+    ],
+  },
+  "chiptune-sid": {
+    device: "sid",
+    title: "Chiptune with the SID 6581",
+    query: "SID chiptune tutorial",
+    lede: "The sound chip of the 8-bit home computers made the music of a whole generation of games. This guide shows how its fast arpeggios, pulse leads and noise drums work, on a chip synth in your browser.",
+    steps: [
+      ["Pick a waveform", "Start with the <strong>pulse</strong> wave and move its width: narrow sounds thin and nasal, wide sounds hollow. Triangle is soft, saw is bright."],
+      ["Play a chord", "Hold three keys. The <strong>50 Hz arpeggiator</strong> plays them one after another so fast that they blur into a chord: the classic chiptune trick from a time when the chip had only three voices."],
+      ["Use the filter", "The chip's resonant filter in low, band or high pass gives leads and basses their bite."],
+      ["Make drums", "Switch to noise and use the <strong>pitch drop</strong> with a short decay: a kick, a snare and hi-hats from the same chip."],
+      ["Stack chips", "Turn on up to four chips with detune and spread for a sound far bigger than the original machine could make."],
+    ],
+  },
+  "vocoder-free": {
+    device: "vocoder",
+    title: "Vocoder tutorial: make a synth talk, free in your browser",
+    query: "free vocoder tutorial",
+    lede: "A vocoder lays the shape of a voice over a synth, the robot voice of electronic music since the 1970s. Try it with a spoken loop and learn what each part does.",
+    steps: [
+      ["Play the spoken loop", "Press Play above the vocoder: the voice is the modulator, and the built-in synth is the carrier that talks."],
+      ["Choose the carrier", "<strong>Voice</strong> lets the synth follow the pitch of the voice, <strong>Chord</strong> plays a chord in the key you set, <strong>Noise</strong> turns it into a whisper."],
+      ["Set the key", "Pick a key and scale and how many notes the carrier plays: one, octaves, fifths, a triad, sevenths or wide."],
+      ["Bands", "More bands make the words clearer, fewer bands make the sound more robotic. 16 to 24 is a good start."],
+      ["Keep the words clear", "Raise <strong>Sibilance</strong> and <strong>Bright</strong> so S and T sounds come through. <strong>Formant</strong> shifts the voice up or down without changing the notes."],
+      ["Freeze", "<strong>Freeze</strong> holds a vowel while the carrier plays on: a pad made of a voice."],
+    ],
+  },
+};

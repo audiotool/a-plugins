@@ -1,0 +1,18 @@
+{
+  "device": "white",
+  "name": "WHITE",
+  "source": "plugins/c1798c85-9e16-408f-b116-1320c21b01fd · pluginAssets/0787aa0d-d070-4662-acc7-e2afb50c28fd",
+  "size": {
+    "width": 1242,
+    "height": 743
+  },
+  "steps": [
+    {
+      "title": "WHITE",
+      "body": "A simplified Heisenberg: the same phase-modulation idea, cut down to three operators and no menus, so you can find a sound by hand.\nPlay a few notes.",
+      "viewLabel": "Overview",
+      "image": "white/0.webp",
+      "hole": null
+    }
+  ]
+}

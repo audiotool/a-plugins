@@ -1,0 +1,18 @@
+{
+  "device": "ducking",
+  "name": "DUCKing",
+  "source": "plugins/adb4da0f-4692-45f2-87b3-39583d03dfab · pluginAssets/24d4708b-b3f1-4b2f-8cff-8b0bc4404140",
+  "size": {
+    "width": 1242,
+    "height": 795
+  },
+  "steps": [
+    {
+      "title": "DUCKing",
+      "body": "DUCKing. A compressor you can also play as a volume shape, on one to three bands, following the beat, a note, or a sidechain.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "ducking/0.webp",
+      "hole": null
+    }
+  ]
+}
