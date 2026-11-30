@@ -1,8 +1,9 @@
 // The site's HTML (scripts/build.mjs writes it): a page per device, the start page with the plugin of the day, every
-// plugin with sorting, the packs, the guide to building NXS plugins, tutorials (with the player alone in a frame), sitemap and robots.
+// plugin with sorting, the packs, tutorials (with the player alone in a frame), the search index, sitemap and robots.
 //
 // All links are relative, so the site works wherever it is served from (GitHub Pages now, a path on audiotool.com
 // later, behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
+import { createHash } from "node:crypto";
 import { LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, TUTORIALS } from "./data.mjs";
 import { ALL, ids, isEffect, pickOf, recentPicks, related } from "./model.mjs";
 
@@ -72,6 +73,15 @@ export function makePages(ctx) {
   const typeLabel = (id) => (isEffect(id) ? "Effects" : "Instruments");
   const typeQuery = (id) => (isEffect(id) ? "effect" : "instrument");
 
+  /** What the header search looks through: name, tags and description of every live plugin, in site-ui.js. */
+  const searchJson = JSON.stringify(
+    live.map((id) => {
+      const d = ALL[id];
+      return { id, name: d.name, kind: d.kind, author: d.author, tags: d.tags ?? [], text: [d.lede, ...(d.about ?? [])].join(" ") };
+    }),
+  );
+  const searchVersion = createHash("sha1").update(searchJson).digest("hex").slice(0, 8);
+
   // --- shared parts --------------------------------------------------------------------------------------------------
 
   function head({ title, description, path, image, ld, up, extra = "", noindex = false, type = "website" }) {
@@ -106,9 +116,9 @@ export function makePages(ctx) {
 </head>`;
   }
 
-  /** The header: the mark, the instruments and effects menus (featured first, all at a switch), the browse links, the
-   * device on show in the middle and the claim beside it. */
-  function nav(current, up, section) {
+  /** The header: the mark, the instruments and effects menus (featured first, all at a switch), the plugin search in the
+   * middle (site-ui.js, over search.json) and the claim beside it. */
+  function nav(current, up) {
     const item = (k) => `<a href="${up}${k}/" data-spa${k === current ? ' aria-current="page"' : ""}${ALL[k].featured ? "" : " data-all"}><img src="${cover(k, up)}" alt="" width="28" height="28" loading="lazy" /><span><b>${esc(ALL[k].navLabel ?? ALL[k].name)}</b><span>${esc(ALL[k].kind)}</span></span></a>`;
     const menu = (label, type, list) => {
       const rest = live.filter((k) => !ALL[k].featured && ALL[k].type === type).sort((a, b) => ALL[a].name.localeCompare(ALL[b].name, "en", { sensitivity: "base" }));
@@ -123,21 +133,17 @@ ${[...list, ...rest].map((k) => `            ${item(k)}`).join("\n")}
         </div>
       </details>`;
     };
-    const link = (href, label, key) => `<a class="nav-link" href="${up}${href}"${section === key ? ' aria-current="page"' : ""}>${label}</a>`;
-    const device = current
-      ? `<p class="nav-device"><img src="${cover(current, up)}" alt="" width="22" height="22" /><span>${esc(ALL[current].name)}</span></p>`
-      : `<p class="nav-device" hidden></p>`;
     return `<div class="nav-start">
       <a class="brand" href="${up || "./"}" data-spa aria-label="a-plugins: start">${svgMark("brand-mark")}<img class="brand-word" src="${up}media/a-plugins-wordmark.png" alt="a-plugins" width="89" height="20" /></a>
       <nav class="nav-menus" aria-label="Plugins">
         ${menu("Instruments", "instrument", instruments)}
         ${menu("Effects", "effect", effects)}
-        ${link("plugins/", "All plugins", "plugins")}
-        ${link("packs/", "Packs", "packs")}
-        ${link("build/", "Build your own", "build")}
       </nav>
     </div>
-    ${device}
+    <form class="nav-search" role="search" action="${up}plugins/" data-base="${up}" data-index="${up}search.json?v=${searchVersion}">
+      <input type="search" name="q" placeholder="Search plugins" aria-label="Search plugins" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
+      <ul class="nav-search-results" id="search-results" role="listbox" hidden></ul>
+    </form>
     <p class="nav-claim">${esc(CLAIM)}</p>`;
   }
 
@@ -146,19 +152,19 @@ ${[...list, ...rest].map((k) => `            ${item(k)}`).join("\n")}
     return `<footer class="at-footer">
     <a class="at-footer-logo" href="${utm(`${AT}/`, "footer")}"><img src="${up}media/audiotool.svg" alt="Audiotool" width="117" height="18" /></a>
     <nav class="at-footer-links" aria-label="Footer">
-      <span><a href="${up}plugins/">All plugins</a><a href="${up}packs/">Packs</a><a href="${up}learn/">Tutorials</a><a href="${up}build/">Build your own</a></span>
+      <span><a href="${up}plugins/">All plugins</a><a href="${up}packs/">Packs</a><a href="${up}learn/">Tutorials</a></span>
       <span><a href="${utm(`${AT}/product`, "footer")}">Product</a><a href="${utm(`${AT}/devices`, "footer")}">Devices</a><a href="${utm(DEV, "footer")}">Developers</a></span>
       <span><a href="${utm(`${AT}/privacy`, "footer")}">Privacy</a><a href="${utm(`${AT}/terms`, "footer")}">Terms</a><a href="${utm(`${AT}/contact`, "footer")}">Contact</a></span>
     </nav>
   </footer>`;
   }
 
-  function page({ head: h, current = null, section = null, up, main, player = false }) {
+  function page({ head: h, current = null, up, main, player = false }) {
     return `${head({ ...h, up, extra: `${player ? `\n  <link rel="stylesheet" href="${up}play/player.css?v=${versions.player}" />` : ""}${h.extra ?? ""}` })}
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
-    ${nav(current, up, section)}
+    ${nav(current, up)}
   </header>
   <main id="main">
     <div class="wrap">
@@ -383,7 +389,7 @@ ${deviceBody(id, up)}
           <div class="build-card"><h3>With your coding agent</h3><p>Install the Audiotool skills and describe your plugin: <code>npx skills add https://developer.audiotool.com -g</code></p></div>
           <div class="build-card"><h3>Bring your VST, AU, CLAP or JUCE plugin</h3><p>Have the source? One prompt ports the DSP to WebAssembly and rebuilds the interface as an NXS plugin.</p></div>
         </div>
-        <div class="hero-actions"><a class="btn" href="${up}build/">How to build one</a><a class="btn ghost" href="${utm(`${DEV}/nxs-plugins`, "home")}" target="_blank" rel="noopener">developer.audiotool.com</a></div>
+        <div class="hero-actions"><a class="btn" href="${utm(`${DEV}/nxs-plugins`, "home")}" target="_blank" rel="noopener">How to build one on developer.audiotool.com</a></div>
       </section>`;
   }
 
@@ -477,13 +483,12 @@ ${Object.entries(TUTORIALS).map(([k, t]) => `          <a class="learn-card" hre
     const seg = (name, label, options) => `<div class="seg" role="group" aria-label="${label}">${options.map(([v, l], i) => `<button type="button" data-${name}="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>`;
     return page({
       head: { title: "All free NXS plugins: synths, drum machines and effects | a-plugins", description: `Browse all ${all.length} free NXS plugins for Audiotool: synthesizers, drum machines, samplers and effects you can play in your browser. Sort by newest or most popular.`, path: "plugins/", image: `${ORIGIN}/media/og/home.jpg`, ld },
-      section: "plugins",
       up,
       main: `      <section class="catalog">
         <h1>All NXS plugins</h1>
         <p class="lede">${all.length} free NXS instruments and effects. Every one plays right here in your browser and opens in Audiotool with a click.</p>
         <div class="catalog-bar">
-          ${seg("scope", "Show", [["featured", "Featured"], ["all", "All"], ["liked", "Liked"]])}
+          ${seg("scope", "Show", [["featured", "Featured"], ["all", "All"]])}
           ${seg("type", "Type", [["", "Everything"], ["instrument", "Instruments"], ["effect", "Effects"]])}
           <label class="sort">Sort <select data-sort aria-label="Sort"><option value="">Curated</option><option value="newest">Newest</option><option value="popular">Popular</option><option value="name">A to Z</option></select></label>
           <span class="catalog-count" aria-live="polite"></span>
@@ -503,7 +508,6 @@ ${all.map((o) => `          ${card(o, up, { level: 2 })}`).join("\n")}
     const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Plugin packs", url: `${ORIGIN}/packs/`, hasPart: Object.keys(PACKS).map((k) => ({ "@type": "CollectionPage", name: PACKS[k].name, url: `${ORIGIN}/packs/${k}/` })) };
     return page({
       head: { title: "Plugin packs: families of free NXS plugins | a-plugins", description: "Families of free NXS plugins for Audiotool, presented like albums: Nitida, the DUCK family, Studio Classics, Vintage Instruments and more.", path: "packs/", image: `${ORIGIN}/media/og/home.jpg`, ld },
-      section: "packs",
       up,
       main: `      <section class="packs">
         <h1>Plugin packs</h1>
@@ -523,7 +527,6 @@ ${Object.keys(PACKS).map((k) => `          ${packCard(k, up, 2)}`).join("\n")}
     const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: `${p.name}: plugin pack`, description: p.lede, url: `${ORIGIN}/packs/${k}/`, author: { "@type": "Person", name: p.by, url: userUrl(p.by) }, mainEntity: { "@type": "ItemList", numberOfItems: list.length, itemListElement: list.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/${o}/`, name: ALL[o].name })) } };
     return page({
       head: { title: `${p.name}: a pack of ${list.length} free plugins by ${p.by} | a-plugins`, description: p.lede, path: `packs/${k}/`, image: `${ORIGIN}/media/og/pack-${k}.jpg`, ld },
-      section: "packs",
       up,
       main: `      <section class="album">
         ${packCover(k, up)}
@@ -555,91 +558,6 @@ ${p.about.map((t) => `        <p>${esc(t)}</p>`).join("\n")}
         <div class="pack-grid">
 ${Object.keys(PACKS).filter((o) => o !== k).map((o) => `          ${packCard(o, up)}`).join("\n")}
         </div>
-      </section>`,
-    });
-  }
-
-  // --- building NXS plugins --------------------------------------------------------------------------------------------
-
-  const PORT_PROMPT = `Port my audio plugin in ./my-plugin to an NXS plugin for Audiotool.
-It is a JUCE (C++) project with a VST3 and AU build.
-
-- Keep the DSP: compile the processBlock code to WebAssembly as the NXS contract asks.
-- Map every parameter to an NXS parameter with the same name, range, default and curve.
-- Rebuild the editor as an HTML interface at 800 × 600 with the same layout and controls.
-- Keep the factory presets, as custom state.
-- Validate the .fmx file and open it in the test host so I can try it.`;
-
-  function buildPage() {
-    const up = "../";
-    const ld = [
-      { "@context": "https://schema.org", "@type": "HowTo", name: "How to build an NXS plugin for Audiotool", description: "Build an instrument or effect that runs in the browser inside Audiotool: without code in Spaces, with a coding agent, or by porting a VST, AU, CLAP or JUCE plugin.", step: [
-        { "@type": "HowToStep", name: "Install the Audiotool skills", text: "Run npx skills add https://developer.audiotool.com -g to give your coding agent the NXS contract and tools." },
-        { "@type": "HowToStep", name: "Describe your plugin", text: "Tell your agent what the instrument or effect should do, or point it at the source of your existing plugin." },
-        { "@type": "HowToStep", name: "Test it", text: "Your agent starts the NXS test host, where you play the plugin with test audio, notes and MIDI." },
-        { "@type": "HowToStep", name: "Upload and publish", text: "Upload the .fmx file in Audiotool's plugin browser and set its visibility to Listed." },
-      ] },
-      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-    ];
-    return page({
-      head: { title: "How to build an NXS plugin, or port your VST, AU or JUCE plugin | a-plugins", description: "NXS plugins are instruments and effects that run in the browser inside Audiotool. Build one without code, with your coding agent, or port an existing VST, AU, CLAP or JUCE plugin with one prompt.", path: "build/", image: `${ORIGIN}/media/og/build.jpg`, ld },
-      section: "build",
-      up,
-      main: `      <section class="build">
-        <p class="eyebrow">For developers</p>
-        <h1>Build your own NXS plugin</h1>
-        <p class="lede">NXS plugins are instruments and effects that run in the browser inside Audiotool: WebAssembly for the sound, your own HTML page for the interface. They play live with your collaborators, and once you publish one, everyone on Audiotool can use it. Every plugin on this site was made this way.</p>
-
-        <div class="build-steps">
-          <article class="build-card">
-            <h2>Without code: Spaces</h2>
-            <p>Spaces in Google Flow Music builds instruments and effects from a plain description. It's free and runs in your browser.</p>
-            <ol>
-              <li>Open Spaces and press “New space”.</li>
-              <li>Describe your plugin: what it is and how it should sound.</li>
-              <li>Press “Use in DAW”, then “Download”.</li>
-              <li>In Audiotool's plugin browser, press “Upload” and pick the file.</li>
-            </ol>
-          </article>
-          <article class="build-card">
-            <h2>With your coding agent</h2>
-            <p>For your own interface and full control over the DSP, use the coding agent you already have: Cursor, Claude Code or Codex.</p>
-            <ol>
-              <li>Install the Audiotool skills: <code>npx skills add https://developer.audiotool.com -g</code></li>
-              <li>Describe your plugin, for example: “Build an NXS plugin: a four-voice chord synth with one macro knob.”</li>
-              <li>Play it in the test host your agent opens, and iterate.</li>
-              <li>Upload and publish.</li>
-            </ol>
-          </article>
-        </div>
-      </section>
-
-      <section class="port" aria-labelledby="port-head">
-        <h2 id="port-head">Bring your VST, AU, CLAP or JUCE plugin</h2>
-        <p>If you have the source of a plugin, your coding agent can turn it into an NXS plugin. The sound engine is C or C++ in most plugins, and it compiles to WebAssembly. The interface is rebuilt as an HTML page, because the native editor can't run in a browser.</p>
-        <div class="port-grid">
-          <div><h3>JUCE</h3><p>The most direct path: <code>processBlock</code> and your parameters move over almost as they are. Keep the DSP classes, leave out the JUCE GUI and the plugin wrappers.</p></div>
-          <div><h3>VST3, AU and CLAP</h3><p>The same as JUCE: the DSP comes along, the format wrapper and the native editor are replaced by the NXS contract and an HTML interface.</p></div>
-          <div><h3>WebCLAP</h3><p>Already WebAssembly, so the closest start. The agent adapts the imports, the memory and the parameters to the NXS contract.</p></div>
-          <div><h3>Only a binary?</h3><p>A finished .vst3, .component or .dll can't be converted: the source code is needed. In Audiotool, the VST Bridge plays native plugins on your computer instead.</p></div>
-        </div>
-        <h3>The prompt</h3>
-        <p>Install the Audiotool skills first, then give your agent something like this:</p>
-        <div class="prompt">
-          <textarea id="port-prompt" readonly rows="9">${esc(PORT_PROMPT)}</textarea>
-          <button type="button" class="btn" data-copy="#port-prompt">Copy prompt</button>
-        </div>
-        <p class="port-note">What a port has to fit into: one audio input, a sidechain input and a note input, one stereo output, up to 1024 automatable parameters and 64 KiB of custom state. Plugins can't load sample files yet, so sample libraries need to be built into the code or left out.</p>
-      </section>
-
-      <section class="faq" aria-labelledby="faq-head">
-        <h2 id="faq-head">Questions</h2>
-${FAQ.map(([q, a]) => `        <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
-      </section>
-
-      <section class="more">
-        <p>The full guide, the plugin contract and the videos</p>
-        <a class="btn" href="${utm(`${DEV}/nxs-plugins`, "build")}" target="_blank" rel="noopener">developer.audiotool.com</a>
       </section>`,
     });
   }
@@ -706,13 +624,13 @@ ${t.steps.map(([name, text]) => `          <li><h2>${esc(name)}</h2><p>${text}</
 
   // --- every page --------------------------------------------------------------------------------------------------------
 
-  const pages = { "index.html": homePage(), "plugins/index.html": catalogPage(), "packs/index.html": packsPage(), "build/index.html": buildPage(), "learn/index.html": learnIndex() };
+  const pages = { "index.html": homePage(), "plugins/index.html": catalogPage(), "packs/index.html": packsPage(), "learn/index.html": learnIndex() };
   for (const id of live) pages[`${id}/index.html`] = devicePage(id);
   for (const t of Object.values(TUTORIALS)) if (infos[t.device]) pages[`embed/${t.device}/index.html`] = embedPage(t.device);
   for (const k of Object.keys(PACKS)) pages[`packs/${k}/index.html`] = packPage(k);
   for (const k of Object.keys(TUTORIALS)) pages[`learn/${k}/index.html`] = tutorialPage(k);
 
-  const urls = ["", "plugins/", "packs/", "build/", "learn/", ...live.map((id) => `${id}/`), ...Object.keys(PACKS).map((k) => `packs/${k}/`), ...Object.keys(TUTORIALS).map((k) => `learn/${k}/`)];
+  const urls = ["", "plugins/", "packs/", "learn/", ...live.map((id) => `${id}/`), ...Object.keys(PACKS).map((k) => `packs/${k}/`), ...Object.keys(TUTORIALS).map((k) => `learn/${k}/`)];
   pages["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
@@ -724,16 +642,7 @@ ${urls
   .join("\n")}
 </urlset>
 `;
+  pages["search.json"] = searchJson;
   pages["robots.txt"] = `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`;
   return { pages, live };
 }
-
-const FAQ = [
-  ["What can an NXS plugin be?", "An instrument or an effect, with up to 1024 automatable parameters, one audio input, a sidechain input, a note input and one audio output. Its interface is your own HTML page, 800 × 600 by default."],
-  ["Where does it run?", "In the browser inside Audiotool's studio, in the VST Bridge, and when a track is published. Nobody needs to bounce it to audio."],
-  ["Is it free?", "Yes. Spaces, Audiotool and publishing plugins are all free."],
-  ["Do I need to code?", "No. Spaces builds plugins from a description. Coding agents are there when you want more."],
-  ["Who owns my plugin?", "You do. When you publish it, others can use it on Audiotool, and what they make with it is theirs."],
-  ["Can I port my VST or JUCE plugin?", "Yes, if you have its source: the DSP compiles to WebAssembly and the interface is rebuilt in HTML. A compiled plugin without source can't be converted."],
-  ["Can a plugin use samples?", "Not yet: plugins can't load audio files."],
-];

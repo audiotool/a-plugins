@@ -1,6 +1,6 @@
 // What every page does besides the player: likes (kept in this browser, and on Audiotool when the visitor is signed in
-// there through "Open in Audiotool"), the menus' featured/all switch, filtering and sorting on the all-plugins page,
-// copy buttons, and the conversions for analytics (dataLayer, read by Audiotool's tag manager).
+// there through "Open in Audiotool"), the menus' featured/all switch, the header search, filtering and sorting on the
+// all-plugins page, and the conversions for analytics (dataLayer, read by Audiotool's tag manager).
 
 const LIKES = "aplugins.likes";
 const SCOPE = "aplugins.menu.scope";
@@ -28,7 +28,7 @@ const track = (event) => {
 
 // --- likes ---------------------------------------------------------------------------------------------------------
 
-/** Plugin ids (the registry's) this browser likes, with the site id for the all-plugins page's "Liked". */
+/** Plugin ids (the registry's) this browser likes, with the site id. */
 let likes = read(LIKES, {});
 
 function audiotoolToken() {
@@ -104,12 +104,134 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") for (const d of document.querySelectorAll("details.nav-menu[open]")) d.open = false;
 });
 
+// --- header search: name, tags, kind and description, from search.json ----------------------------------------------
+
+let index = null;
+const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function loadIndex(form) {
+  index ??= fetch(new URL(form.dataset.index, location.href))
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then((list) => list.map((p) => ({ ...p, n: fold(p.name), t: p.tags.map(fold), k: fold(p.kind), d: fold(p.text) })))
+    .catch(() => ((index = null), []));
+  return index;
+}
+/** Every word has to match somewhere; a hit in the name counts most, then tags, the kind, the description. */
+function score(p, words) {
+  let total = 0;
+  for (const w of words) {
+    const s = Math.max(
+      p.n.startsWith(w) ? 100 : p.n.includes(w) ? 60 : 0,
+      p.t.some((t) => t === w) ? 45 : p.t.some((t) => t.includes(w)) ? 30 : 0,
+      p.k.includes(w) ? 20 : 0,
+      new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(p.d) ? 10 : p.d.includes(w) ? 4 : 0,
+    );
+    if (!s) return 0;
+    total += s;
+  }
+  return total;
+}
+const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function closeSearch(form) {
+  const list = form.querySelector(".nav-search-results");
+  const input = form.querySelector("input");
+  list.hidden = true;
+  input.setAttribute("aria-expanded", "false");
+  input.removeAttribute("aria-activedescendant");
+}
+async function runSearch(form) {
+  const input = form.querySelector("input");
+  const list = form.querySelector(".nav-search-results");
+  const words = fold(input.value).split(/\s+/).filter(Boolean);
+  if (!words.length) return closeSearch(form);
+  const all = await loadIndex(form);
+  if (fold(input.value).split(/\s+/).filter(Boolean).join(" ") !== words.join(" ")) return;
+  const hits = all
+    .map((p) => ({ p, s: score(p, words) }))
+    .filter((h) => h.s)
+    .sort((a, b) => b.s - a.s || a.p.name.localeCompare(b.p.name))
+    .slice(0, 8);
+  const base = form.dataset.base;
+  list.innerHTML = hits.length
+    ? hits
+        .map(
+          ({ p }, i) =>
+            `<li role="option" id="search-hit-${i}" aria-selected="false"><a href="${base}${p.id}/" data-spa data-id="${p.id}" tabindex="-1"><img src="${base}media/covers/${p.id}.webp" alt="" width="32" height="32" /><span><b>${escHtml(p.name)}</b><small>${escHtml(p.kind)} by ${escHtml(p.author)}</small></span></a></li>`,
+        )
+        .join("")
+    : `<li class="nav-search-empty">No plugin matches “${escHtml(input.value.trim())}”</li>`;
+  list.hidden = false;
+  input.setAttribute("aria-expanded", "true");
+  input.removeAttribute("aria-activedescendant");
+}
+function moveActive(form, step) {
+  const input = form.querySelector("input");
+  const opts = [...form.querySelectorAll('.nav-search-results [role="option"]')];
+  if (!opts.length) return;
+  const at = opts.findIndex((o) => o.getAttribute("aria-selected") === "true");
+  const next = opts[(at + step + opts.length + (at < 0 && step < 0 ? 1 : 0)) % opts.length];
+  for (const o of opts) o.setAttribute("aria-selected", String(o === next));
+  input.setAttribute("aria-activedescendant", next.id);
+  next.scrollIntoView({ block: "nearest" });
+}
+document.addEventListener("input", (e) => {
+  const form = e.target.closest?.(".nav-search");
+  if (form) runSearch(form);
+});
+document.addEventListener("focusin", (e) => {
+  if (!e.target.matches?.(".nav-search input")) return;
+  const form = e.target.closest(".nav-search");
+  loadIndex(form);
+  if (form.querySelector("input").value.trim()) runSearch(form);
+});
+document.addEventListener("keydown", (e) => {
+  const form = e.target.closest?.(".nav-search");
+  if (!form) {
+    const typing = e.target.closest?.("input, textarea, select, [contenteditable]");
+    if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const input = document.querySelector(".nav-search input");
+      if (input) {
+        e.preventDefault();
+        input.focus();
+      }
+    }
+    return;
+  }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    moveActive(form, e.key === "ArrowDown" ? 1 : -1);
+  } else if (e.key === "Escape") {
+    const input = form.querySelector("input");
+    if (!form.querySelector(".nav-search-results").hidden) closeSearch(form);
+    else (input.value = ""), input.blur();
+  }
+});
+document.addEventListener("submit", (e) => {
+  const form = e.target.closest?.(".nav-search");
+  if (!form) return;
+  e.preventDefault();
+  const pick = form.querySelector('[role="option"][aria-selected="true"] a') ?? form.querySelector('[role="option"] a');
+  if (pick) {
+    track({ event: "search_select", search_term: form.querySelector("input").value.trim(), plugin: pick.dataset.id });
+    closeSearch(form);
+    pick.click();
+  }
+});
+document.addEventListener("click", (e) => {
+  const form = e.target instanceof Element ? e.target.closest(".nav-search") : null;
+  for (const f of document.querySelectorAll(".nav-search")) if (f !== form) closeSearch(f);
+  const hit = e.target instanceof Element ? e.target.closest(".nav-search-results a") : null;
+  if (hit && form) {
+    if (e.isTrusted) track({ event: "search_select", search_term: form.querySelector("input").value.trim(), plugin: hit.dataset.id });
+    closeSearch(form);
+  }
+});
+
 // --- all plugins: show, type, sort ---------------------------------------------------------------------------------
 
 const state = { scope: "featured", type: "", sort: "" };
 function readQuery() {
   const q = new URLSearchParams(location.search);
-  state.scope = ["featured", "all", "liked"].includes(q.get("scope")) ? q.get("scope") : q.get("sort") || q.get("type") ? "all" : "featured";
+  state.scope = ["featured", "all"].includes(q.get("scope")) ? q.get("scope") : q.get("sort") || q.get("type") ? "all" : "featured";
   state.type = ["instrument", "effect"].includes(q.get("type")) ? q.get("type") : "";
   state.sort = ["newest", "popular", "name"].includes(q.get("sort")) ? q.get("sort") : "";
 }
@@ -125,7 +247,6 @@ function applyCatalog() {
   const grid = document.querySelector(".catalog-grid");
   if (!grid) return;
   const cards = [...grid.querySelectorAll(".pcard")];
-  const liked = new Set(Object.values(likes));
   const by = {
     "": (a, b) => a.dataset.order - b.dataset.order,
     newest: (a, b) => (b.dataset.created || "").localeCompare(a.dataset.created || ""),
@@ -134,7 +255,7 @@ function applyCatalog() {
   }[state.sort];
   let shown = 0;
   for (const c of cards.sort(by)) {
-    const ok = (state.scope === "all" || (state.scope === "featured" && c.dataset.featured === "true") || (state.scope === "liked" && liked.has(c.dataset.id))) && (!state.type || c.dataset.type === state.type);
+    const ok = (state.scope === "all" || (state.scope === "featured" && c.dataset.featured === "true")) && (!state.type || c.dataset.type === state.type);
     c.hidden = !ok;
     if (ok) shown++;
     grid.append(c);
@@ -164,20 +285,8 @@ document.addEventListener("change", (e) => {
   applyCatalog();
 });
 
-// --- copy buttons and conversions ----------------------------------------------------------------------------------
+// --- conversions ----------------------------------------------------------------------------------------------------
 
-document.addEventListener("click", (e) => {
-  const b = e.target.closest?.("[data-copy]");
-  if (!b) return;
-  const field = document.querySelector(b.dataset.copy);
-  if (!field) return;
-  field.select();
-  navigator.clipboard?.writeText(field.value).catch(() => document.execCommand("copy"));
-  const label = b.textContent;
-  b.textContent = "Copied";
-  setTimeout(() => (b.textContent = label), 1500);
-  track({ event: "prompt_copy", plugin: document.querySelector(".player[data-device]")?.dataset.device });
-});
 document.addEventListener(
   "click",
   (e) => {

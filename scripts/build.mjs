@@ -500,7 +500,6 @@ const { pages, live } = makePages({ infos, versions, openUrl, today, maxPlayerHe
   }
   const pick = live.find((id) => ALL[id].featured) ?? live[0];
   await writeOg(page, "home", { shot: dataUrl(join(toursOut, pick, "0.webp"), "image/webp"), icon: null, kicker: `${live.length} free plugins`, title: "Free synths and effects for your browser", line: "Play them here, open them in Audiotool" });
-  await writeOg(page, "build", { shot: null, icon: null, kicker: "For developers", title: "Build your own NXS plugin", line: "Without code, with your coding agent, or from your VST, AU or JUCE source" });
   for (const [k, p] of Object.entries(PACKS)) {
     const list = p.ids.filter((i) => infos[i]).slice(0, 4);
     const strip = `<div style="display:flex;gap:20px">${list.map((i) => `<img src="${icon(i)}" style="width:200px;height:200px;border-radius:24px">`).join("")}</div>`;
