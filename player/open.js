@@ -53,20 +53,30 @@ function incomingUtm() {
 
 /** The buttons carry the build's tags (source a-plugins, the device as content); a visitor's own tags replace them, so a
  * signup counts for the post that brought them. The device stays as content unless the link named its own. */
-function forwardUtm() {
+function withVisitorUtm(href) {
   const utm = incomingUtm();
-  if (!utm.length) return;
+  if (!utm.length) return href;
+  const url = new URL(href);
+  for (const k of UTM_KEYS) if (k !== "utm_content") url.searchParams.delete(k);
+  for (const [k, v] of utm) url.searchParams.set(k, v);
+  return url.href;
+}
+
+function forwardUtm() {
+  if (!incomingUtm().length) return;
   const retag = (e) => {
     const a = e.target.closest?.("a[data-cta]");
-    if (!a) return;
-    const url = new URL(a.href);
-    for (const k of UTM_KEYS) if (k !== "utm_content") url.searchParams.delete(k);
-    for (const [k, v] of utm) url.searchParams.set(k, v);
-    a.href = url.href;
+    if (a) a.href = withVisitorUtm(a.href);
   };
   // A middle click or the context menu's "open in new tab" opens the link without a click event.
   for (const type of ["click", "auxclick", "contextmenu"]) document.addEventListener(type, retag, true);
 }
+
+/** The tags the shown device's Open in Audiotool link carries, for the project "Add to project" opens. */
+const deviceTags = () => {
+  const a = document.querySelector("a[data-cta]");
+  return a ? withVisitorUtm(a.href) : null;
+};
 
 /** `player.snapshot()` gives the shown device's plugin, name, normalized values and custom state. */
 export function installOpen(player) {
@@ -82,7 +92,7 @@ export function installOpen(player) {
     const device = player.snapshot();
     if (!device) return;
     loadStudio(studioSrc())
-      .then((s) => s.addToProject({ ...device, redirectUri: redirectUri() }))
+      .then((s) => s.addToProject({ ...device, redirectUri: redirectUri(), tagged: deviceTags() }))
       .catch((err) => console.warn(err));
   });
 

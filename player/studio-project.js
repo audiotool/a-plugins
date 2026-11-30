@@ -8,6 +8,14 @@ export const WT_TEMPLATE = "project-templates/7bb31d7a-5776-4cb5-b107-79a2dfb5dc
 /** Studio opens a project made from a template with the template's view: only the desktop, the device at 100 %. */
 export const studioUrl = (project) => `https://www.audiotool.com/studio?project=${project.split("/")[1]}&template=${WT_TEMPLATE.split("/")[1]}`;
 
+/** `url` with the UTM tags of `tagged` (the page's Open in Audiotool link), so the visit counts like the plain link's. */
+export function withUtm(url, tagged) {
+  if (!tagged) return url;
+  const out = new URL(url);
+  for (const [k, v] of new URL(tagged).searchParams) if (k.startsWith("utm_")) out.searchParams.set(k, v);
+  return out.href;
+}
+
 /** The plugin's default slots with the given normalized values (parameter id → [0, 1]) on top. */
 function parameterSlots(plugin, values) {
   const slots = plugin.defaultParameters();
