@@ -97,11 +97,11 @@ document.addEventListener("click", (e) => {
   paintScope();
 });
 document.addEventListener("click", (e) => {
-  const inside = e.target instanceof Element ? e.target.closest("details.nav-menu, details.embed") : null;
-  for (const d of document.querySelectorAll("details.nav-menu[open], details.embed[open]")) if (d !== inside) d.open = false;
+  const inside = e.target instanceof Element ? e.target.closest("details.nav-menu") : null;
+  for (const d of document.querySelectorAll("details.nav-menu[open]")) if (d !== inside) d.open = false;
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") for (const d of document.querySelectorAll("details.nav-menu[open], details.embed[open]")) d.open = false;
+  if (e.key === "Escape") for (const d of document.querySelectorAll("details.nav-menu[open]")) d.open = false;
 });
 
 // --- all plugins: show, type, sort ---------------------------------------------------------------------------------
@@ -176,7 +176,7 @@ document.addEventListener("click", (e) => {
   const label = b.textContent;
   b.textContent = "Copied";
   setTimeout(() => (b.textContent = label), 1500);
-  track({ event: b.dataset.copy.startsWith("#embed") ? "embed_copy" : "prompt_copy", plugin: document.querySelector(".player[data-device]")?.dataset.device });
+  track({ event: "prompt_copy", plugin: document.querySelector(".player[data-device]")?.dataset.device });
 });
 document.addEventListener(
   "click",

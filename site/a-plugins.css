@@ -283,16 +283,7 @@ main section + section { margin-top: 56px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; }
 .in-pack { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
 .in-pack a { color: var(--color-brand-130); }
-.embed { position: relative; }
-.embed summary { list-style: none; cursor: pointer; }
-.embed summary::-webkit-details-marker { display: none; }
-.embed-panel { position: absolute; z-index: 25; top: calc(100% + 8px); left: 0; display: grid; gap: 10px; width: min(460px, calc(100vw - 48px)); padding: 14px; border: 1px solid var(--color-gray-80); border-radius: 10px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); font-size: 14px; color: var(--muted); }
-.embed-panel .btn { justify-self: start; }
-.embed-panel textarea,
 .prompt textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--color-gray-30); color: var(--color-gray-130); font: 12px/1.5 var(--mono); resize: vertical; }
-@media (max-width: 560px) {
-  .embed-panel { position: fixed; top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; }
-}
 .shot figure { margin: 16px 0 0; }
 .shot img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 

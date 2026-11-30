@@ -1,7 +1,7 @@
 // The site: a page for every public NXS plugin on Audiotool (scripts/model.mjs: the curated ones from data.mjs, the rest
 // from the registry snapshot scripts/catalog.json) that plays the real plugin at the top, then its text, a guided tour
 // or its interface, the specifications and related devices; plus the start page with the plugin of the day, every
-// plugin with sorting, the packs, tutorials, the guide to building plugins, embeddable players and the sitemap
+// plugin with sorting, the packs, tutorials, the guide to building plugins and the sitemap
 // (scripts/pages.mjs).
 //
 //   node scripts/build.mjs                 everything

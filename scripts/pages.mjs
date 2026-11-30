@@ -1,5 +1,5 @@
 // The site's HTML (scripts/build.mjs writes it): a page per device, the start page with the plugin of the day, every
-// plugin with sorting, the packs, the guide to building NXS plugins, tutorials, embeddable players, sitemap and robots.
+// plugin with sorting, the packs, the guide to building NXS plugins, tutorials (with the player alone in a frame), sitemap and robots.
 //
 // All links are relative, so the site works wherever it is served from (GitHub Pages now, a path on audiotool.com
 // later, behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
@@ -219,13 +219,6 @@ ${main}
       ${arrow("side-next", nextOf(id, 1), "Next plugin")}`;
   };
   const openButton = (id) => `<a class="btn" href="${utm(openUrl(id), id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>`;
-  const embedCode = (id) => {
-    const d = ALL[id];
-    const [w, h] = infos[id].size;
-    const height = Math.min(760, Math.round((800 * h) / w) + (isEffect(id) ? 60 : 64) + 44);
-    return `<iframe src="${ORIGIN}/embed/${id}/" title="${d.name}: free ${d.kind.toLowerCase()} on a-plugins" width="100%" height="${height}" style="border:0;max-width:100%" allow="autoplay; midi; fullscreen" loading="lazy"></iframe>\n<p><a href="${ORIGIN}/${id}/">${d.name}</a>, a free ${d.kind.toLowerCase()} you can play in your browser on a-plugins.</p>`;
-  };
-
   /** The tour where a device has one, else its interface as a picture. */
   function tourOrShot(id, up) {
     const d = ALL[id];
@@ -302,14 +295,6 @@ ${main}
             ${openButton(id)}
             <button type="button" class="btn ghost add-project" data-add>Add to project</button>
             ${likeButton(id, "btn ghost like like-btn")}
-            <details class="embed">
-              <summary class="btn ghost">Embed</summary>
-              <div class="embed-panel">
-                <label for="embed-${id}">Put ${esc(d.name)} on your own site or blog:</label>
-                <textarea id="embed-${id}" readonly rows="4">${esc(embedCode(id))}</textarea>
-                <button type="button" class="btn" data-copy="#embed-${id}">Copy code</button>
-              </div>
-            </details>
           </div>
           ${pack ? `<p class="in-pack">Part of the <a href="${up}packs/${d.pack}/">${esc(pack.name)}</a> pack.</p>` : ""}
         </div>
@@ -701,7 +686,7 @@ ${t.steps.map(([name, text]) => `          <li><h2>${esc(name)}</h2><p>${text}</
     });
   }
 
-  // --- embeds ------------------------------------------------------------------------------------------------------------
+  // --- the player alone, for the tutorials' frames -------------------------------------------------------------------------
 
   function embedPage(id) {
     const d = ALL[id];
@@ -722,10 +707,8 @@ ${t.steps.map(([name, text]) => `          <li><h2>${esc(name)}</h2><p>${text}</
   // --- every page --------------------------------------------------------------------------------------------------------
 
   const pages = { "index.html": homePage(), "plugins/index.html": catalogPage(), "packs/index.html": packsPage(), "build/index.html": buildPage(), "learn/index.html": learnIndex() };
-  for (const id of live) {
-    pages[`${id}/index.html`] = devicePage(id);
-    pages[`embed/${id}/index.html`] = embedPage(id);
-  }
+  for (const id of live) pages[`${id}/index.html`] = devicePage(id);
+  for (const t of Object.values(TUTORIALS)) if (infos[t.device]) pages[`embed/${t.device}/index.html`] = embedPage(t.device);
   for (const k of Object.keys(PACKS)) pages[`packs/${k}/index.html`] = packPage(k);
   for (const k of Object.keys(TUTORIALS)) pages[`learn/${k}/index.html`] = tutorialPage(k);
 
