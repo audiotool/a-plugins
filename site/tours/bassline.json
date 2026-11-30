@@ -1,0 +1,66 @@
+{
+  "device": "bassline",
+  "name": "Bassline",
+  "source": "../native-nxs/bassline/bassline.fmx · lc9eca30",
+  "size": {
+    "width": 1242,
+    "height": 739
+  },
+  "steps": [
+    {
+      "title": "Bassline",
+      "body": "An <strong>acid bass synth</strong> with a step sequencer.\nPlay a key below to start; the pattern runs along.",
+      "viewLabel": "Overview",
+      "image": "bassline/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Sound",
+      "body": "Saw or square, then <strong>cutoff</strong>, resonance, envelope amount and decay; accent sets how hard accented notes bite.",
+      "viewLabel": "Bassline",
+      "image": "bassline/1.webp",
+      "hole": {
+        "x": 4,
+        "y": 5.14,
+        "w": 66.82,
+        "h": 15.22
+      }
+    },
+    {
+      "title": "Patterns",
+      "body": "Length, pattern 1 to 7 and bank A to D; right-click to copy, paste or randomize.",
+      "viewLabel": "Bassline",
+      "image": "bassline/2.webp",
+      "hole": {
+        "x": 4,
+        "y": 29.05,
+        "w": 57.53,
+        "h": 27.67
+      }
+    },
+    {
+      "title": "Steps",
+      "body": "Pick a step on the right, then its note, octave, <strong>accent</strong> and slide.",
+      "viewLabel": "Bassline",
+      "image": "bassline/3.webp",
+      "hole": {
+        "x": 2.47,
+        "y": 60.87,
+        "w": 94.24,
+        "h": 35.18
+      }
+    },
+    {
+      "title": "Volume",
+      "body": "The output level.",
+      "viewLabel": "Bassline",
+      "image": "bassline/4.webp",
+      "hole": {
+        "x": 81.29,
+        "y": 30.43,
+        "w": 13.65,
+        "h": 25.1
+      }
+    }
+  ]
+}

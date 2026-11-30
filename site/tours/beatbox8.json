@@ -1,0 +1,78 @@
+{
+  "device": "beatbox8",
+  "name": "Beatbox 8",
+  "source": "../native-nxs/beatbox8/beatbox8.fmx · lcfa315a",
+  "size": {
+    "width": 1242,
+    "height": 714
+  },
+  "steps": [
+    {
+      "title": "Beatbox 8",
+      "body": "An <strong>analog-style drum computer</strong>.\nPlay a key below to start; the pattern runs along and the keys play the drums.",
+      "viewLabel": "Overview",
+      "image": "beatbox8/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Master",
+      "body": "Volume, and the big knob picks the instrument whose steps you edit.",
+      "viewLabel": "Beatbox 8",
+      "image": "beatbox8/1.webp",
+      "hole": {
+        "x": 7.22,
+        "y": 5.05,
+        "w": 13.03,
+        "h": 41.13
+      }
+    },
+    {
+      "title": "Instruments",
+      "body": "Level, tone and decay of each drum; the switches turn toms into <strong>congas</strong>, the rim shot into claves, the clap into maracas.",
+      "viewLabel": "Beatbox 8",
+      "image": "beatbox8/2.webp",
+      "hole": {
+        "x": 20.54,
+        "y": 5.05,
+        "w": 73.02,
+        "h": 41.87
+      }
+    },
+    {
+      "title": "Patterns",
+      "body": "Pattern 1 to 7 in banks A to D: 28 in all. Right-click to copy and paste.",
+      "viewLabel": "Beatbox 8",
+      "image": "beatbox8/3.webp",
+      "hole": {
+        "x": 7.08,
+        "y": 47.66,
+        "w": 13.17,
+        "h": 14.66
+      }
+    },
+    {
+      "title": "Length and groove",
+      "body": "Pattern length, its four pages, clear and the <strong>groove</strong> switch.",
+      "viewLabel": "Beatbox 8",
+      "image": "beatbox8/4.webp",
+      "hole": {
+        "x": 7.08,
+        "y": 64.78,
+        "w": 13.39,
+        "h": 28.33
+      }
+    },
+    {
+      "title": "Steps",
+      "body": "The selected instrument's steps: one press lights a step, another accents it. The lanes set the step size.",
+      "viewLabel": "Beatbox 8",
+      "image": "beatbox8/5.webp",
+      "hole": {
+        "x": 21.32,
+        "y": 64.41,
+        "w": 72.24,
+        "h": 29.06
+      }
+    }
+  ]
+}

@@ -7,7 +7,9 @@
 // values and custom state the interface sends meanwhile become the page's start sound. `nitida` takes the device and
 // its tour from the Nitida site (Plugin_Test/site) instead: its own build with the start preset and a finished tour.
 // `local` plays an .fmx from disk (a path from the repo root) that is not in the registry yet; `state` is its custom
-// state at the start.
+// state at the start. `values` (parameter name → plain value) override parameter defaults in the start sound.
+
+import { readFileSync } from "node:fs";
 
 export const ORIGIN = "https://audiotool.github.io/a-plugins";
 /** Origins Audiotool's sign-in may return to (redirect addresses of the app 83100fb3, any port on 127.0.0.1). The
@@ -15,10 +17,10 @@ export const ORIGIN = "https://audiotool.github.io/a-plugins";
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
-export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
+export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "beatbox8", "beatbox9", "bassline", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["quasar", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["quasar", "pulsar", "stompbox", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -37,6 +39,11 @@ function tonematrixState(steps) {
   let p = "";
   for (let i = 0; i < 8 * 16; i++) p += (i < 16 ? (steps[i] ?? []).reduce((m, r) => m | (1 << r), 0) : 0).toString(16).padStart(4, "0");
   return { p, s: 0 };
+}
+
+/** The custom state of a local device's factory preset (its patterns), to start the page with. */
+function presetState(dir, index) {
+  return JSON.parse(readFileSync(new URL(`../../native-nxs/${dir}/presets.json`, import.meta.url), "utf8")).presets[index].state;
 }
 
 export const DEVICES = {
@@ -1087,6 +1094,165 @@ export const DEVICES = {
       { title: "Vibrato", body: "Moves the tail: a little for chorus-like width, a lot for a seasick wobble.", box: [541, 396, 193, 129] },
       { title: "Output", body: "Dry and wet levels; dry off makes it a send effect.", box: [541, 48, 193, 129] },
       { title: "Bypass", body: "Compare with and without the reverb.", box: [341, 441, 119, 45] },
+    ],
+  },
+  pulsar: {
+    plugin: null,
+    local: "../native-nxs/pulsar/pulsar.fmx",
+    name: "Pulsar",
+    navLabel: "Pulsar",
+    author: "Audiotool",
+    kind: "Stereo delay",
+    keys: "off",
+    loops: ["drums", "voice", "pluck"],
+    lede: "Audiotool's own stereo delay: tempo-synced echoes, ping-pong, dub feedback and tape-like wobble, with a pre-delay for each side.",
+    card: "Tempo-synced echoes, ping-pong and dub feedback.",
+    about: [
+      "Pulsar is the delay from Audiotool's studio as a plugin. Each side first runs through its own pre-delay, set in note values plus milliseconds and panned anywhere, then into a shared feedback loop that follows the song's tempo.",
+      "Feedback sets how long the echoes go on, stereo turns them into ping-pong, and a high pass and a low pass in the loop make each repeat thinner or darker. An LFO bends the delay time for chorus, flanging or a worn tape.",
+      "Dry and wet levels set the balance, so it works as an insert or as a send.",
+    ],
+    specs: [
+      ["Type", "Stereo delay with feedback"],
+      ["Time", "Tempo-synced note values plus milliseconds"],
+      ["Pre-delay", "One per side, with pan"],
+      ["Feedback", "Up to 100 %, with stereo ping-pong"],
+      ["Filters", "High pass and low pass in the loop"],
+      ["Movement", "LFO on the delay time"],
+    ],
+    tour: [
+      { title: "Pulsar", body: "A <strong>stereo delay</strong>.\nPick a loop above the device and press Play." },
+      { title: "Pre-delay", body: "Each side starts with its own pre-delay: a note value plus milliseconds, panned anywhere.", box: [33, 90, 220, 399] },
+      { title: "Feedback delay", body: "The delay time of the loop, in note values plus milliseconds; <strong>rate</strong> and depth wobble it.", box: [285, 81, 176, 416] },
+      { title: "Feedback", body: "How long the echoes go on, up to forever.", box: [570, 94, 179, 208] },
+      { title: "Filter and stereo", body: "High pass and low pass in the loop; <strong>stereo</strong> turns the echoes into ping-pong.", box: [583, 326, 143, 175] },
+      { title: "Output", body: "Wet and dry levels; dry down makes it a send effect.", box: [860, 77, 69, 175] },
+      { title: "Bypass", body: "Compare with and without the delay.", box: [841, 388, 104, 44] },
+    ],
+  },
+  stompbox: {
+    plugin: null,
+    local: "../native-nxs/stompbox/stompbox.fmx",
+    name: "Stompbox",
+    navLabel: "Stompbox",
+    author: "Audiotool",
+    kind: "Twelve effect pedals",
+    keys: "off",
+    loops: ["drums", "keys", "voice"],
+    lede: "Audiotool's twelve stompbox pedals in one device: delay, chorus, compressor, reverb, tube drive and more, one switch away from each other.",
+    card: "Twelve effect pedals in one, from delay and chorus to tube drive.",
+    about: [
+      "Stompbox gathers the pedals from Audiotool's studio in one plugin: Delay, Pitch Delay, Chorus, Flanger, Phaser, Stereo Detune, Compressor, Parametric EQ, Slope, Reverb, Tube and Crusher.",
+      "The arrows above the pedal or a click on its name switch pedals; the change fades over a few milliseconds, so it is safe while the music plays. Each pedal keeps its own settings and its own footswitch.",
+      "The compressor listens to the side chain when one is connected, and the reverb offers two algorithms from its right-click menu.",
+    ],
+    specs: [
+      ["Pedals", "12, one at a time"],
+      ["Time", "Delay, Pitch Delay, Reverb"],
+      ["Modulation", "Chorus, Flanger, Phaser, Stereo Detune"],
+      ["Tone", "Parametric EQ, Slope filter"],
+      ["Dynamics and drive", "Compressor with side chain, Tube, Crusher"],
+    ],
+    tour: [
+      { title: "Stompbox", body: "<strong>Twelve effect pedals</strong> in one device.\nPick a loop above the device, press Play and switch pedals." },
+      { title: "Switch pedals", body: "The arrows, a dot or a click on the name pick one of the <strong>twelve pedals</strong>.", box: [16, 8, 329, 101] },
+      { title: "Controls", body: "Each pedal has its own knobs; double-click one to type a value.", box: [32, 114, 297, 204] },
+      { title: "Footswitch", body: "Switches the pedal on and off; the light shows it.", box: [45, 473, 271, 173] },
+    ],
+  },
+  beatbox8: {
+    plugin: null,
+    local: "../native-nxs/beatbox8/beatbox8.fmx",
+    name: "Beatbox 8",
+    navLabel: "Beatbox 8",
+    author: "Audiotool",
+    kind: "Analog-style drum computer",
+    keys: "on",
+    state: presetState("beatbox8", 0),
+    values: { Level: 0.35 },
+    lede: "Audiotool's own drum computer with booming bass drums, snappy snares, congas and cowbell, and a step sequencer with 28 patterns.",
+    card: "Booming kicks, snappy snares and a 28-pattern step sequencer.",
+    about: [
+      "Beatbox 8 is the analog-style drum computer from Audiotool's studio as a plugin. Bass drum, snare, three toms that switch to congas, rim shot or claves, clap or maracas, cowbell, cymbal and two hihats, each with its own level and tone.",
+      "Pick an instrument, then light its steps on the keys below; a second press makes a step accented. Patterns run up to 64 steps in four step sizes, and the groove switch swings them.",
+      "28 patterns in four banks hold the ideas of a song. The keyboard plays the drums too, so you can play fills on top.",
+    ],
+    specs: [
+      ["Instruments", "11, with conga, claves and maracas switches"],
+      ["Sequencer", "Up to 64 steps, accents, 4 step sizes"],
+      ["Patterns", "28 in 4 banks, with copy and paste"],
+      ["Groove", "Swing per pattern"],
+    ],
+    tour: [
+      { title: "Beatbox 8", body: "An <strong>analog-style drum computer</strong>.\nPlay a key below to start; the pattern runs along and the keys play the drums." },
+      { title: "Master", body: "Volume, and the big knob picks the instrument whose steps you edit.", box: [102, 41, 184, 334] },
+      { title: "Instruments", body: "Level, tone and decay of each drum; the switches turn toms into <strong>congas</strong>, the rim shot into claves, the clap into maracas.", box: [290, 41, 1031, 340] },
+      { title: "Patterns", body: "Pattern 1 to 7 in banks A to D: 28 in all. Right-click to copy and paste.", box: [100, 387, 186, 119] },
+      { title: "Length and groove", body: "Pattern length, its four pages, clear and the <strong>groove</strong> switch.", box: [100, 526, 189, 230] },
+      { title: "Steps", body: "The selected instrument's steps: one press lights a step, another accents it. The lanes set the step size.", box: [301, 523, 1020, 236] },
+    ],
+  },
+  beatbox9: {
+    plugin: null,
+    local: "../native-nxs/beatbox9/beatbox9.fmx",
+    name: "Beatbox 9",
+    navLabel: "Beatbox 9",
+    author: "Audiotool",
+    kind: "Drum computer",
+    keys: "on",
+    state: presetState("beatbox9", 0),
+    values: { Level: 0.45 },
+    lede: "Audiotool's own drum computer for punchy house and techno: tuned kick and snare, sampled hats and cymbals, and a 28-pattern step sequencer.",
+    card: "Punchy kicks, crisp hats and a 28-pattern step sequencer.",
+    about: [
+      "Beatbox 9 is the drum computer from Audiotool's studio as a plugin. A synthesized bass drum and snare with tune, attack and decay, three toms, rim shot, clap, open and closed hihats that choke each other, crash and ride.",
+      "Pick an instrument and light its steps; press a step again for an accent. Patterns use four step sizes and any length, and the groove switch swings them.",
+      "28 patterns in four banks hold the parts of a song. The keyboard plays the drums too, with velocity.",
+    ],
+    specs: [
+      ["Instruments", "11, synthesized and sampled"],
+      ["Sequencer", "Steps with accents, 4 step sizes, any length"],
+      ["Patterns", "28 in 4 banks, with copy and paste"],
+      ["Groove", "Swing per pattern"],
+    ],
+    tour: [
+      { title: "Beatbox 9", body: "A <strong>drum computer</strong> for house and techno.\nPlay a key below to start; the pattern runs along and the keys play the drums." },
+      { title: "Instruments", body: "Tune, level and decay of each drum; the button above picks the one whose steps you edit.", box: [59, 181, 1294, 226] },
+      { title: "Patterns", body: "Pattern 1 to 7 in banks A to D: 28 in all. Right-click to copy and paste.", box: [447, 451, 408, 84] },
+      { title: "Length", body: "Pattern length, the page you edit and clear.", box: [85, 464, 343, 70] },
+      { title: "Steps", body: "One press lights a step, another accents it; <strong>scale</strong> sets the step size, groove the swing.", box: [57, 555, 1298, 190] },
+      { title: "Volume", body: "The output level.", box: [1223, 425, 113, 113] },
+    ],
+  },
+  bassline: {
+    plugin: null,
+    local: "../native-nxs/bassline/bassline.fmx",
+    name: "Bassline",
+    navLabel: "Bassline",
+    author: "Audiotool",
+    kind: "Acid bass synth",
+    keys: "on",
+    state: presetState("bassline", 0),
+    lede: "Audiotool's own acid bass: a squelchy resonant filter, accents and slides, programmed step by step or played from the keyboard.",
+    card: "Squelchy acid basses with accent, slide and a step sequencer.",
+    about: [
+      "Bassline is the acid bass synth from Audiotool's studio as a plugin. One oscillator, saw or square, runs into a resonant filter; cutoff, resonance, envelope amount and decay give it its squelch, and accent makes chosen notes bite.",
+      "The step sequencer holds a note, octave, accent and slide for each step. Slide glides into the next note, and the groove switch swings the pattern.",
+      "28 patterns in four banks, with copy, paste and randomize. The keyboard plays it live, sliding when notes overlap.",
+    ],
+    specs: [
+      ["Oscillator", "Saw or square"],
+      ["Filter", "Resonant low pass with envelope and accent"],
+      ["Sequencer", "Up to 99 steps with accent and slide"],
+      ["Patterns", "28 in 4 banks, copy, paste, randomize"],
+      ["Voices", "Mono, slides on overlapping notes"],
+    ],
+    tour: [
+      { title: "Bassline", body: "An <strong>acid bass synth</strong> with a step sequencer.\nPlay a key below to start; the pattern runs along." },
+      { title: "Sound", body: "Saw or square, then <strong>cutoff</strong>, resonance, envelope amount and decay; accent sets how hard accented notes bite.", box: [34, 26, 568, 77] },
+      { title: "Patterns", body: "Length, pattern 1 to 7 and bank A to D; right-click to copy, paste or randomize.", box: [34, 147, 489, 140] },
+      { title: "Steps", body: "Pick a step on the right, then its note, octave, <strong>accent</strong> and slide.", box: [21, 308, 801, 178] },
+      { title: "Volume", body: "The output level.", box: [691, 154, 116, 127] },
     ],
   },
   heisenberg: {

@@ -1,0 +1,78 @@
+{
+  "device": "beatbox9",
+  "name": "Beatbox 9",
+  "source": "../native-nxs/beatbox9/beatbox9.fmx · l2431d19",
+  "size": {
+    "width": 1242,
+    "height": 712
+  },
+  "steps": [
+    {
+      "title": "Beatbox 9",
+      "body": "A <strong>drum computer</strong> for house and techno.\nPlay a key below to start; the pattern runs along and the keys play the drums.",
+      "viewLabel": "Overview",
+      "image": "beatbox9/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Instruments",
+      "body": "Tune, level and decay of each drum; the button above picks the one whose steps you edit.",
+      "viewLabel": "Beatbox 9",
+      "image": "beatbox9/1.webp",
+      "hole": {
+        "x": 4.2,
+        "y": 22.46,
+        "w": 92.03,
+        "h": 28.04
+      }
+    },
+    {
+      "title": "Patterns",
+      "body": "Pattern 1 to 7 in banks A to D: 28 in all. Right-click to copy and paste.",
+      "viewLabel": "Beatbox 9",
+      "image": "beatbox9/2.webp",
+      "hole": {
+        "x": 31.79,
+        "y": 55.96,
+        "w": 29.02,
+        "h": 10.42
+      }
+    },
+    {
+      "title": "Length",
+      "body": "Pattern length, the page you edit and clear.",
+      "viewLabel": "Beatbox 9",
+      "image": "beatbox9/3.webp",
+      "hole": {
+        "x": 6.05,
+        "y": 57.57,
+        "w": 24.4,
+        "h": 8.68
+      }
+    },
+    {
+      "title": "Steps",
+      "body": "One press lights a step, another accents it; <strong>scale</strong> sets the step size, groove the swing.",
+      "viewLabel": "Beatbox 9",
+      "image": "beatbox9/4.webp",
+      "hole": {
+        "x": 4.05,
+        "y": 68.86,
+        "w": 92.32,
+        "h": 23.57
+      }
+    },
+    {
+      "title": "Volume",
+      "body": "The output level.",
+      "viewLabel": "Beatbox 9",
+      "image": "beatbox9/5.webp",
+      "hole": {
+        "x": 86.98,
+        "y": 52.73,
+        "w": 8.04,
+        "h": 14.02
+      }
+    }
+  ]
+}

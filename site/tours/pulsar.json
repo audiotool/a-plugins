@@ -1,0 +1,90 @@
+{
+  "device": "pulsar",
+  "name": "Pulsar",
+  "source": "../native-nxs/pulsar/pulsar.fmx · l5e6f8f1",
+  "size": {
+    "width": 1242,
+    "height": 675
+  },
+  "steps": [
+    {
+      "title": "Pulsar",
+      "body": "A <strong>stereo delay</strong>.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "pulsar/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Pre-delay",
+      "body": "Each side starts with its own pre-delay: a note value plus milliseconds, panned anywhere.",
+      "viewLabel": "Pulsar",
+      "image": "pulsar/1.webp",
+      "hole": {
+        "x": 3.26,
+        "y": 16.36,
+        "w": 21.74,
+        "h": 72.55
+      }
+    },
+    {
+      "title": "Feedback delay",
+      "body": "The delay time of the loop, in note values plus milliseconds; <strong>rate</strong> and depth wobble it.",
+      "viewLabel": "Pulsar",
+      "image": "pulsar/2.webp",
+      "hole": {
+        "x": 28.16,
+        "y": 14.73,
+        "w": 17.39,
+        "h": 75.64
+      }
+    },
+    {
+      "title": "Feedback",
+      "body": "How long the echoes go on, up to forever.",
+      "viewLabel": "Pulsar",
+      "image": "pulsar/3.webp",
+      "hole": {
+        "x": 56.32,
+        "y": 17.09,
+        "w": 17.69,
+        "h": 37.82
+      }
+    },
+    {
+      "title": "Filter and stereo",
+      "body": "High pass and low pass in the loop; <strong>stereo</strong> turns the echoes into ping-pong.",
+      "viewLabel": "Pulsar",
+      "image": "pulsar/4.webp",
+      "hole": {
+        "x": 57.61,
+        "y": 59.27,
+        "w": 14.13,
+        "h": 31.82
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Wet and dry levels; dry down makes it a send effect.",
+      "viewLabel": "Pulsar",
+      "image": "pulsar/5.webp",
+      "hole": {
+        "x": 84.98,
+        "y": 14,
+        "w": 6.82,
+        "h": 31.82
+      }
+    },
+    {
+      "title": "Bypass",
+      "body": "Compare with and without the delay.",
+      "viewLabel": "Pulsar",
+      "image": "pulsar/6.webp",
+      "hole": {
+        "x": 83.1,
+        "y": 70.55,
+        "w": 10.28,
+        "h": 8
+      }
+    }
+  ]
+}

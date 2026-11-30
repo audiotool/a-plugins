@@ -1,0 +1,54 @@
+{
+  "device": "stompbox",
+  "name": "Stompbox",
+  "source": "../native-nxs/stompbox/stompbox.fmx · l7c3fbc4",
+  "size": {
+    "width": 720,
+    "height": 1360
+  },
+  "steps": [
+    {
+      "title": "Stompbox",
+      "body": "<strong>Twelve effect pedals</strong> in one device.\nPick a loop above the device, press Play and switch pedals.",
+      "viewLabel": "Overview",
+      "image": "stompbox/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Switch pedals",
+      "body": "The arrows, a dot or a click on the name pick one of the <strong>twelve pedals</strong>.",
+      "viewLabel": "Stompbox",
+      "image": "stompbox/1.webp",
+      "hole": {
+        "x": 4.44,
+        "y": 1.18,
+        "w": 91.39,
+        "h": 14.85
+      }
+    },
+    {
+      "title": "Controls",
+      "body": "Each pedal has its own knobs; double-click one to type a value.",
+      "viewLabel": "Stompbox",
+      "image": "stompbox/2.webp",
+      "hole": {
+        "x": 8.89,
+        "y": 16.76,
+        "w": 82.5,
+        "h": 30
+      }
+    },
+    {
+      "title": "Footswitch",
+      "body": "Switches the pedal on and off; the light shows it.",
+      "viewLabel": "Stompbox",
+      "image": "stompbox/3.webp",
+      "hole": {
+        "x": 12.5,
+        "y": 69.56,
+        "w": 75.28,
+        "h": 25.44
+      }
+    }
+  ]
+}

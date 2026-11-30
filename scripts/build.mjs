@@ -26,6 +26,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { build } from "esbuild";
+import { normalize } from "../player/host.js";
 import { LOOPS, MOVED, ORIGIN, PACKS } from "./data.mjs";
 import { ALL, ids } from "./model.mjs";
 import { esc, makePages } from "./pages.mjs";
@@ -104,6 +105,15 @@ function presetsOf(id, file, params) {
   });
 }
 
+/** The data's `values` (parameter name → plain value) as normalized start values by parameter id. */
+function valuesOf(id, values = {}, params) {
+  return Object.fromEntries(Object.entries(values).map(([name, v]) => {
+    const p = params.find((q) => q.name === name);
+    if (!p) throw new Error(`${id}: start value for unknown parameter "${name}"`);
+    return [p.id, normalize(p, v)];
+  }));
+}
+
 function writeDevice(id, d, fmx, start) {
   const meta = typeof fmx.metadata === "string" ? JSON.parse(fmx.metadata) : fmx.metadata;
   const dsp = Buffer.from(fmx.wasm, "base64");
@@ -119,7 +129,8 @@ function writeDevice(id, d, fmx, start) {
   });
   const manifest = { id, name: fmx.name, type: fmx.type, version: d.asset, dsp: `${stem}.dsp.bin`, ui: `${stem}.ui.bin`, bytes: { dsp: dsp.length, ui: ui.length }, params };
   if (d.crop) manifest.crop = d.crop;
-  if (start && Object.keys(start.values).length) manifest.start = start.values;
+  const startValues = { ...(start?.values ?? {}), ...valuesOf(id, d.values, meta.params) };
+  if (Object.keys(startValues).length) manifest.start = startValues;
   const state = start?.state ?? d.state;
   if (state !== undefined) manifest.customState = state;
   if (d.presetsFile) manifest.presets = presetsOf(id, d.presetsFile, meta.params);

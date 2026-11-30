@@ -103,6 +103,57 @@
         "ratio": "1242 / 755"
       }
     },
+    "beatbox8": {
+      "plugin": null,
+      "asset": "lcfa315a",
+      "template": null,
+      "size": [
+        1412,
+        812
+      ],
+      "manifest": {
+        "version": "lcfa315a"
+      },
+      "tour": {
+        "steps": 6,
+        "bytes": 165370,
+        "ratio": "1242 / 714"
+      }
+    },
+    "beatbox9": {
+      "plugin": null,
+      "asset": "l2431d19",
+      "template": null,
+      "size": [
+        1406,
+        806
+      ],
+      "manifest": {
+        "version": "l2431d19"
+      },
+      "tour": {
+        "steps": 6,
+        "bytes": 163888,
+        "ratio": "1242 / 712"
+      }
+    },
+    "bassline": {
+      "plugin": null,
+      "asset": "lc9eca30",
+      "template": null,
+      "size": [
+        850,
+        506
+      ],
+      "manifest": {
+        "version": "lc9eca30"
+      },
+      "tour": {
+        "steps": 5,
+        "bytes": 143830,
+        "ratio": "1242 / 739"
+      }
+    },
     "cascade": {
       "plugin": "f38b8e92-b60f-42fd-9cf9-2b89b43cb423",
       "asset": "573f789a-0cb0-4dee-8c03-0b5db10434f8",
@@ -334,6 +385,40 @@
         "steps": 7,
         "bytes": 103998,
         "ratio": "1242 / 932"
+      }
+    },
+    "pulsar": {
+      "plugin": null,
+      "asset": "l5e6f8f1",
+      "template": null,
+      "size": [
+        1012,
+        550
+      ],
+      "manifest": {
+        "version": "l5e6f8f1"
+      },
+      "tour": {
+        "steps": 7,
+        "bytes": 152882,
+        "ratio": "1242 / 675"
+      }
+    },
+    "stompbox": {
+      "plugin": null,
+      "asset": "l7c3fbc4",
+      "template": null,
+      "size": [
+        360,
+        680
+      ],
+      "manifest": {
+        "version": "l7c3fbc4"
+      },
+      "tour": {
+        "steps": 4,
+        "bytes": 74376,
+        "ratio": "720 / 1360"
       }
     },
     "teeth": {
