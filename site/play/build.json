@@ -421,6 +421,23 @@
         "ratio": "720 / 1360"
       }
     },
+    "gravity": {
+      "plugin": null,
+      "asset": "l911b9c2",
+      "template": null,
+      "size": [
+        800,
+        600
+      ],
+      "manifest": {
+        "version": "l911b9c2"
+      },
+      "tour": {
+        "steps": 7,
+        "bytes": 118416,
+        "ratio": "1242 / 932"
+      }
+    },
     "curve": {
       "plugin": null,
       "asset": "l54359b7",

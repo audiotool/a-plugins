@@ -1,0 +1,90 @@
+{
+  "device": "gravity",
+  "name": "Gravity",
+  "source": "../native-nxs/gravity/gravity.fmx · l911b9c2",
+  "size": {
+    "width": 1242,
+    "height": 932
+  },
+  "steps": [
+    {
+      "title": "Gravity",
+      "body": "A <strong>compressor</strong>.\nPick a loop above the device and press Play.",
+      "viewLabel": "Overview",
+      "image": "gravity/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Threshold",
+      "body": "Above this level the compressor starts to work; the bar shows the input, or the side chain when one is connected.",
+      "viewLabel": "Gravity",
+      "image": "gravity/1.webp",
+      "hole": {
+        "x": 1.63,
+        "y": 2.17,
+        "w": 18.88,
+        "h": 72
+      }
+    },
+    {
+      "title": "Transfer curve",
+      "body": "How input level turns into output level; the meter on the left shows the <strong>gain reduction</strong>.",
+      "viewLabel": "Gravity",
+      "image": "gravity/2.webp",
+      "hole": {
+        "x": 20.88,
+        "y": 2.17,
+        "w": 58.75,
+        "h": 72
+      }
+    },
+    {
+      "title": "Ratio and knee",
+      "body": "<strong>Ratio</strong> sets how hard it pushes down, knee how softly it starts, sensing whether it reacts to peaks or the average.",
+      "viewLabel": "Gravity",
+      "image": "gravity/3.webp",
+      "hole": {
+        "x": 1.63,
+        "y": 76,
+        "w": 39,
+        "h": 21.83
+      }
+    },
+    {
+      "title": "Timing",
+      "body": "Attack and release; switch release to <strong>bpm</strong> to follow the tempo for pumping.",
+      "viewLabel": "Gravity",
+      "image": "gravity/4.webp",
+      "hole": {
+        "x": 42.25,
+        "y": 76,
+        "w": 37.5,
+        "h": 21.83
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Input and output meters, and the makeup gain.",
+      "viewLabel": "Gravity",
+      "image": "gravity/5.webp",
+      "hole": {
+        "x": 83.75,
+        "y": 24.67,
+        "w": 12.5,
+        "h": 72.5
+      }
+    },
+    {
+      "title": "Bypass",
+      "body": "Compare with and without the compressor.",
+      "viewLabel": "Gravity",
+      "image": "gravity/6.webp",
+      "hole": {
+        "x": 93.38,
+        "y": 1.33,
+        "w": 5.75,
+        "h": 5
+      }
+    }
+  ]
+}

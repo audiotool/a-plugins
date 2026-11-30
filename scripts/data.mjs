@@ -20,7 +20,7 @@ export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "beatbox8", "beatbox9", "bassline", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["quasar", "pulsar", "stompbox", "curve", "auto-filter", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "curve", "auto-filter", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -1187,6 +1187,38 @@ export const DEVICES = {
       { title: "Power", body: "Lifts the band before it is shaped, up to 8 dB.", box: [52, 217, 60, 78] },
       { title: "Mix", body: "From a hint of air to an edgy crunch.", box: [132, 217, 60, 78] },
       { title: "Active", body: "Compare with and without the exciter.", box: [197, 5, 40, 31] },
+    ],
+  },
+  gravity: {
+    plugin: null,
+    local: "../native-nxs/gravity/gravity.fmx",
+    name: "Gravity",
+    navLabel: "Gravity",
+    author: "Audiotool",
+    kind: "Compressor",
+    keys: "off",
+    loops: ["drums", "voice", "mix"],
+    lede: "Audiotool's own compressor: glue for a drum bus, steady vocals or a pumping side chain, with the transfer curve and meters in view.",
+    card: "Glue, punch and side-chain pumping, with curve and meters.",
+    about: [
+      "Gravity is the compressor from Audiotool's studio as a plugin. Threshold, ratio and a soft knee set how hard loud parts are pushed down; makeup brings the level back up.",
+      "Attack and release set how fast it grabs and lets go, release in milliseconds or in note values that follow the tempo, and the RMS window decides whether it reacts to peaks or to the average level.",
+      "Connect a side chain, and another track drives it: the classic pumping pad under a kick. The transfer curve and three meters show what it does.",
+    ],
+    specs: [
+      ["Type", "Compressor with soft knee"],
+      ["Timing", "Attack, release in ms or synced to the tempo"],
+      ["Detector", "Peak to RMS, or a side chain"],
+      ["Display", "Transfer curve, input, reduction and output meters"],
+    ],
+    tour: [
+      { title: "Gravity", body: "A <strong>compressor</strong>.\nPick a loop above the device and press Play." },
+      { title: "Threshold", body: "Above this level the compressor starts to work; the bar shows the input, or the side chain when one is connected.", box: [13, 13, 151, 432] },
+      { title: "Transfer curve", body: "How input level turns into output level; the meter on the left shows the <strong>gain reduction</strong>.", box: [167, 13, 470, 432] },
+      { title: "Ratio and knee", body: "<strong>Ratio</strong> sets how hard it pushes down, knee how softly it starts, sensing whether it reacts to peaks or the average.", box: [13, 456, 312, 131] },
+      { title: "Timing", body: "Attack and release; switch release to <strong>bpm</strong> to follow the tempo for pumping.", box: [338, 456, 300, 131] },
+      { title: "Output", body: "Input and output meters, and the makeup gain.", box: [670, 148, 100, 435] },
+      { title: "Bypass", body: "Compare with and without the compressor.", box: [747, 8, 46, 30] },
     ],
   },
   curve: {
