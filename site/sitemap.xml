@@ -27,41 +27,6 @@
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/nitidawt/0.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://audiotool.github.io/a-plugins/tonematrix/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/tonematrix/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/heisenberg/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/heisenberg/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/pulverisateur/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/pulverisateur/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/space/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/space/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/beatbox8/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/beatbox8/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/beatbox9/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/beatbox9/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/bassline/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/bassline/0.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://audiotool.github.io/a-plugins/cascade/</loc>
     <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/cascade/0.webp</image:loc></image:image>
@@ -122,59 +87,24 @@
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/aurora/0.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://audiotool.github.io/a-plugins/quasar/</loc>
+    <loc>https://audiotool.github.io/a-plugins/heisenberg/</loc>
     <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/quasar/0.webp</image:loc></image:image>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/heisenberg/0.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://audiotool.github.io/a-plugins/pulsar/</loc>
+    <loc>https://audiotool.github.io/a-plugins/pulverisateur/</loc>
     <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/pulsar/0.webp</image:loc></image:image>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/pulverisateur/0.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://audiotool.github.io/a-plugins/stompbox/</loc>
+    <loc>https://audiotool.github.io/a-plugins/space/</loc>
     <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/stompbox/0.webp</image:loc></image:image>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/space/0.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://audiotool.github.io/a-plugins/gravity/</loc>
+    <loc>https://audiotool.github.io/a-plugins/beatbox8/</loc>
     <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/gravity/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/quantum/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/quantum/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/curve/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/curve/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/graphical-eq/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/graphical-eq/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/auto-filter/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/auto-filter/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/waveshaper/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/waveshaper/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/helmholtz/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/helmholtz/0.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://audiotool.github.io/a-plugins/exciter/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/exciter/0.webp</image:loc></image:image>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/beatbox8/0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://audiotool.github.io/a-plugins/teeth/</loc>
@@ -240,6 +170,76 @@
     <loc>https://audiotool.github.io/a-plugins/rhythm-wah/</loc>
     <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/rhythm-wah/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/tonematrix/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/tonematrix/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/beatbox9/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/beatbox9/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/bassline/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/bassline/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/quasar/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/quasar/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/pulsar/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/pulsar/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/stompbox/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/stompbox/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/gravity/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/gravity/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/quantum/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/quantum/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/curve/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/curve/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/graphical-eq/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/graphical-eq/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/auto-filter/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/auto-filter/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/waveshaper/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/waveshaper/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/helmholtz/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/helmholtz/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/exciter/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/exciter/0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://audiotool.github.io/a-plugins/eqgalaxy/</loc>

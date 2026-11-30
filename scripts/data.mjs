@@ -17,10 +17,13 @@ export const ORIGIN = "https://audiotool.github.io/a-plugins";
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
-export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "beatbox8", "beatbox9", "bassline", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
+export const INSTRUMENTS = ["quack", "nitidawt", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora", "heisenberg", "pulverisateur", "space", "beatbox8"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "quantum", "curve", "graphical-eq", "auto-filter", "waveshaper", "helmholtz", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+/** Audiotool's own devices that are only listed under "All", not featured. */
+export const MORE_INSTRUMENTS = ["tonematrix", "beatbox9", "bassline"];
+export const MORE_EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "quantum", "curve", "graphical-eq", "auto-filter", "waveshaper", "helmholtz", "exciter"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {

@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AUTO, DAY_ONE, DEVICES, EFFECTS, INSTRUMENTS, PACKS, PICKS } from "./data.mjs";
+import { AUTO, DAY_ONE, DEVICES, EFFECTS, INSTRUMENTS, MORE_EFFECTS, MORE_INSTRUMENTS, PACKS, PICKS } from "./data.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repoRoot = resolve(here, "..");
@@ -141,14 +141,16 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const featured = [...INSTRUMENTS, ...EFFECTS];
 const curatedIds = new Set(Object.keys(DEVICES));
 
-/** All devices: featured first in their menu order, then the rest by likes. */
+const more = [...MORE_INSTRUMENTS, ...MORE_EFFECTS];
+
+/** All devices: featured first in their menu order, then Audiotool's own unfeatured ones, then the rest by likes. */
 export const ALL = {};
-for (const id of featured) ALL[id] = DEVICES[id];
-const rest = catalog.filter((p) => !featured.includes(p.id) && p.asset).sort((a, b) => b.likes - a.likes || a.name.localeCompare(b.name));
+for (const id of [...featured, ...more]) ALL[id] = DEVICES[id];
+const rest = catalog.filter((p) => !featured.includes(p.id) && !more.includes(p.id) && p.asset).sort((a, b) => b.likes - a.likes || a.name.localeCompare(b.name));
 for (const p of rest) ALL[p.id] = curatedIds.has(p.id) ? DEVICES[p.id] : generated(p);
 for (const [id, d] of Object.entries(ALL)) {
   const r = fromRegistry.get(id);
-  d.type ??= INSTRUMENTS.includes(id) ? "instrument" : EFFECTS.includes(id) ? "effect" : r?.type ?? "instrument";
+  d.type ??= INSTRUMENTS.includes(id) || MORE_INSTRUMENTS.includes(id) ? "instrument" : EFFECTS.includes(id) || MORE_EFFECTS.includes(id) ? "effect" : r?.type ?? "instrument";
   d.featured = featured.includes(id);
   d.likes = r?.likes ?? 0;
   d.created = r?.created ?? null;
@@ -175,12 +177,13 @@ export function related(id, n = 4) {
   return ids.filter((o) => o !== id).sort((a, b) => score(b) - score(a) || ALL[b].likes - ALL[a].likes).slice(0, n);
 }
 
-/** Plugin of the day for a date (YYYY-MM-DD): a hand pick, else the featured devices in a fixed shuffled turn. */
+/** Plugin of the day for a date (YYYY-MM-DD): a hand pick, else the featured plugins (not Audiotool's own devices) in a
+ *  fixed shuffled turn. */
 const DAY = 86400000;
 const turn = (() => {
   let seed = 20261123;
   const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
-  const a = [...featured];
+  const a = featured.filter((id) => !DEVICES[id].local);
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
