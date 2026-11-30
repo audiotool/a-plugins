@@ -6,7 +6,7 @@
 // site's start page with ?code, where this page reads it (same origin by then). The tokens stay in this browser's
 // localStorage, so later clicks skip it.
 import { createAudiotoolClient } from "@audiotool/nexus";
-import { addDevice, createDeviceProject, projectUrl, recentProjects, studioUrl } from "./studio-project.js";
+import { addDevice, createDeviceProject, projectUrl, recentProjects, studioUrl, withUtm } from "./studio-project.js";
 
 const CLIENT_ID = "83100fb3-489d-48db-ada2-16884a65473b";
 const AUTHORIZE = "https://oauth.audiotool.com/oauth2/auth";
@@ -149,7 +149,7 @@ async function open({ tab, redirectUri, fallback, ...device }) {
       await validTokens(tab, redirectUri);
       project = await buildProject(device);
     }
-    if (!tab.closed) tab.location.href = studioUrl(project);
+    if (!tab.closed) tab.location.href = withUtm(studioUrl(project), fallback);
     return project;
   } catch (err) {
     console.warn(err);
@@ -190,7 +190,7 @@ const when = (d) => (d ? d.toLocaleDateString(undefined, { day: "numeric", month
 let dialog = null;
 
 /** The dialog: sign in if needed, then the visitor's projects; a click adds the device and opens the project. */
-async function addToProject({ redirectUri, ...device }) {
+async function addToProject({ redirectUri, tagged, ...device }) {
   dialog?.remove();
   const body = el("div", { class: "at-dialog-body" });
   const close = el("button", { type: "button", class: "at-dialog-close", "aria-label": "Close", text: "×" });
@@ -243,8 +243,9 @@ async function addToProject({ redirectUri, ...device }) {
           const plugin = await c.plugins.get(`plugins/${device.plugin}`);
           if (plugin instanceof Error) throw plugin;
           await addDevice(c, p.name, plugin, device);
-          if (tab && !tab.closed) tab.location.href = projectUrl(p.name);
-          else window.open(projectUrl(p.name), "_blank");
+          const url = withUtm(projectUrl(p.name), tagged);
+          if (tab && !tab.closed) tab.location.href = url;
+          else window.open(url, "_blank");
           dialog.close();
         } catch (err) {
           console.warn(err);
