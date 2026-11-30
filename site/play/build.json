@@ -1,6 +1,6 @@
 {
   "note": "Written by scripts/build.mjs; do not edit.",
-  "player": "efdad942",
+  "player": "a3db1f51",
   "devices": {
     "quack": {
       "plugin": "9288d0d4-f7b8-4ed2-b012-d9b358a0435c",
@@ -37,14 +37,14 @@
     },
     "tonematrix": {
       "plugin": null,
-      "asset": "lc28ad7a",
+      "asset": "l1957565",
       "template": null,
       "size": [
         758,
         811
       ],
       "manifest": {
-        "version": "lc28ad7a"
+        "version": "l1957565"
       },
       "tour": {
         "steps": 4,
@@ -54,14 +54,14 @@
     },
     "heisenberg": {
       "plugin": null,
-      "asset": "l43de826",
+      "asset": "l9953853",
       "template": null,
       "size": [
         1266,
         800
       ],
       "manifest": {
-        "version": "l43de826"
+        "version": "l9953853"
       },
       "tour": {
         "steps": 10,
@@ -71,14 +71,14 @@
     },
     "pulverisateur": {
       "plugin": null,
-      "asset": "l3976245",
+      "asset": "lfb817df",
       "template": null,
       "size": [
         1450,
         950
       ],
       "manifest": {
-        "version": "l3976245"
+        "version": "lfb817df"
       },
       "tour": {
         "steps": 7,
@@ -88,14 +88,14 @@
     },
     "space": {
       "plugin": null,
-      "asset": "lc61ac12",
+      "asset": "laf4f62c",
       "template": null,
       "size": [
         1562,
         950
       ],
       "manifest": {
-        "version": "lc61ac12"
+        "version": "laf4f62c"
       },
       "tour": {
         "steps": 8,

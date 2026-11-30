@@ -38,6 +38,8 @@ export const PLAYER_STRINGS = {
   midi_denied: "MIDI access was not allowed. You can still play with the computer keyboard, mouse or touch.",
   midi_unsupported: "This browser has no MIDI support (Safari, for example). For a MIDI keyboard use Chrome, Edge or Firefox; the computer keyboard, mouse and touch work everywhere.",
   panic: "Notes off",
+  preset: "Preset",
+  preset_default: "Default",
   keys_label: "On-screen keyboard",
   error_browser: "This browser cannot run the player. Please use a current version of Chrome, Edge, Firefox or Safari.",
   error_load: "Loading did not work. Please reload the page and try again.",

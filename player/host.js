@@ -263,6 +263,29 @@ export class DeviceHost {
     this.toFrame({ t: "p", v: [[id, n]] });
   }
 
+  /**
+   * Loads a whole sound: `values` as [id, plain value] pairs, every other parameter back to its default; `state`
+   * replaces the custom state unless it is undefined. The UI hears both as if they came from elsewhere (§5, §7.3).
+   */
+  applyPreset({ values = [], state } = {}) {
+    const given = new Map(values);
+    const plain = [];
+    const norm = [];
+    for (const p of this.manifest.params) {
+      if (this.keep.has(p.id)) continue;
+      const n = normalize(p, given.has(p.id) ? given.get(p.id) : p.default);
+      this.normalized.set(p.id, n);
+      plain.push([p.id, denormalize(p, n)]);
+      norm.push([p.id, n]);
+    }
+    this.node?.port.postMessage({ t: "params", values: plain });
+    this.toFrame({ t: "p", v: norm });
+    if (state === undefined) return;
+    this.customState = state;
+    this.node?.port.postMessage({ t: "state", state });
+    this.toFrame({ t: "cs", v: state });
+  }
+
   /** The plain value the device reads for parameter `id` (tests). */
   peek(id) {
     return new Promise((resolve) => {

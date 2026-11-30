@@ -90,6 +90,20 @@ const removeOld = (id, keep) => {
   for (const name of readdirSync(devicesOut)) if (name.startsWith(`${id}-`) && !keep.includes(name)) rmSync(join(devicesOut, name));
 };
 
+/** A native port's factory presets (presets.json: names and plain values by parameter name) as [id, plain value] pairs. */
+function presetsOf(id, file, params) {
+  const byName = new Map(params.map((p) => [p.name, p]));
+  return JSON.parse(readFileSync(file, "utf8")).presets.map((preset) => {
+    const values = Object.entries(preset.params ?? {}).map(([name, v]) => {
+      const p = byName.get(name);
+      if (!p) throw new Error(`${id}: preset "${preset.name}" sets unknown parameter "${name}"`);
+      if (!Number.isFinite(v) || v < Math.min(p.min, p.max) || v > Math.max(p.min, p.max)) throw new Error(`${id}: preset "${preset.name}": ${name} = ${v} is outside ${p.min}..${p.max}`);
+      return [p.id, v];
+    });
+    return preset.state === undefined ? { name: preset.name, values } : { name: preset.name, values, state: preset.state };
+  });
+}
+
 function writeDevice(id, d, fmx, start) {
   const meta = typeof fmx.metadata === "string" ? JSON.parse(fmx.metadata) : fmx.metadata;
   const dsp = Buffer.from(fmx.wasm, "base64");
@@ -108,6 +122,7 @@ function writeDevice(id, d, fmx, start) {
   if (start && Object.keys(start.values).length) manifest.start = start.values;
   const state = start?.state ?? d.state;
   if (state !== undefined) manifest.customState = state;
+  if (d.presetsFile) manifest.presets = presetsOf(id, d.presetsFile, meta.params);
   writeFileSync(join(devicesOut, `${id}.json`), JSON.stringify(manifest));
   return manifest;
 }
@@ -422,7 +437,10 @@ const reuse = (id) => {
   return true;
 };
 const todo = pagesOnly ? [] : ids.filter((id) => !(only ? !only.includes(id) && reuse(id) : false));
-if (pagesOnly || only) for (const id of ids) if (!todo.includes(id)) reuse(id);
+if (pagesOnly || only) {
+  const stale = ids.filter((id) => !todo.includes(id) && !reuse(id) && previous[id]);
+  if (stale.length) console.warn(`left out, changed since the last build (rebuild with --only=${stale.join(",")}): ${stale.join(", ")}`);
+}
 
 const failed = [];
 if (todo.length) {

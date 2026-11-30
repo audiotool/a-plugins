@@ -11,7 +11,7 @@
 //          data-size="W×H" data-crop="left,top,right,bottom" data-max-height="px" data-loops="id,id,id" data-octave="36"
 //          data-loop-base="../media/loops/" data-plugin="uuid" data-name="…" data-login-origins="https://…,…"
 //          data-strings="{…}">
-import { DeviceHost, fetchDsp, fetchUi } from "./host.js";
+import { denormalize, DeviceHost, fetchDsp, fetchUi } from "./host.js";
 import { Keyboard, keyLabels, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
 import { Midi, midiSupported } from "./midi.js";
 import { installNavigation } from "./navigate.js";
@@ -99,6 +99,9 @@ function createPlayer(root) {
   const tempo = el("input", { type: "number", min: "40", max: "240", step: "1", value: "120", class: "player-num", "aria-label": S.tempo });
   const panic = el("button", { type: "button", class: "player-btn", text: S.panic });
   const midiBox = el("div", { class: "player-ctl player-midi" });
+  // The device's factory presets (manifest.presets), where it has some; "Default" is the sound the page starts with.
+  const presetSelect = el("select", { class: "player-select", "aria-label": S.preset });
+  const presetBox = el("label", { class: "player-ctl player-presets", hidden: "" }, el("span", { class: "player-label", text: S.preset }), presetSelect);
   // Effects: the loops above the device, a big Play and one button per loop (a click on a loop plays it).
   const loopPlay = el("button", { type: "button", class: "player-loop-play player-play", "aria-pressed": "false", text: S.play });
   const loopChoices = el("div", { class: "player-loop-choices", role: "group", "aria-label": S.loop });
@@ -112,6 +115,7 @@ function createPlayer(root) {
     el("label", { class: "player-ctl" }, el("span", { class: "player-label", text: S.tempo }), tempo, el("span", { class: "player-label", text: "BPM" })),
     keysToggle,
     midiBox,
+    presetBox,
     el("span", { class: "player-spacer" }),
     panic,
     fsButton,
@@ -412,6 +416,7 @@ function createPlayer(root) {
       };
       host.onFrameEvent = onFrameEvent;
       shown = host;
+      showPresets(manifest);
       host.showUi(box, html, RELAYED_CODES);
       fit();
       if (running) await startDevice(host, gen);
@@ -421,6 +426,26 @@ function createPlayer(root) {
     });
     return ready;
   }
+
+  function showPresets(manifest) {
+    const list = manifest.presets ?? [];
+    presetBox.hidden = !list.length;
+    presetSelect.replaceChildren(el("option", { value: "", text: S.preset_default }), ...list.map((p, i) => el("option", { value: String(i), text: p.name })));
+    presetSelect.value = "";
+  }
+  presetSelect.addEventListener("change", () => {
+    const host = shown;
+    if (!host) return;
+    const m = host.manifest;
+    const chosen = presetSelect.value === "" ? null : m.presets?.[Number(presetSelect.value)];
+    if (chosen) host.applyPreset({ values: chosen.values, state: chosen.state });
+    else {
+      const start = Object.entries(m.start ?? {}).map(([id, n]) => [Number(id), denormalize(host.params.get(Number(id)), n)]);
+      const stateful = m.presets?.some((p) => p.state !== undefined);
+      host.applyPreset({ values: start, state: m.customState ?? (stateful ? null : undefined) });
+    }
+    presetSelect.blur();
+  });
 
   function setTempo() {
     const bpm = Math.max(40, Math.min(240, Math.round(Number(tempo.value) || 120)));

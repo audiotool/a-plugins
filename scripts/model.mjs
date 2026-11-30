@@ -154,8 +154,16 @@ for (const [id, d] of Object.entries(ALL)) {
   d.created = r?.created ?? null;
   d.tags = r?.tags ?? [];
   d.pack = Object.keys(PACKS).find((k) => PACKS[k].ids.includes(id)) ?? null;
-  // A local .fmx is versioned by its content, so a new build of it counts as a new asset.
-  if (d.local) d.asset = `l${createHash("sha1").update(readFileSync(resolve(repoRoot, d.local))).digest("hex").slice(0, 7)}`;
+  // A local .fmx is versioned by its content and its presets.json beside it, so a new build or new presets count as a
+  // new asset.
+  if (d.local) {
+    const file = resolve(repoRoot, d.local);
+    const hash = createHash("sha1").update(readFileSync(file));
+    d.presetsFile = join(dirname(file), "presets.json");
+    if (existsSync(d.presetsFile)) hash.update(readFileSync(d.presetsFile));
+    else d.presetsFile = null;
+    d.asset = `l${hash.digest("hex").slice(0, 7)}`;
+  }
 }
 export const ids = Object.keys(ALL);
 export const isEffect = (id) => ALL[id].type === "effect";
