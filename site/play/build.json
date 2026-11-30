@@ -421,6 +421,23 @@
         "ratio": "720 / 1360"
       }
     },
+    "exciter": {
+      "plugin": null,
+      "asset": "lcf24810",
+      "template": null,
+      "size": [
+        250,
+        400
+      ],
+      "manifest": {
+        "version": "lcf24810"
+      },
+      "tour": {
+        "steps": 5,
+        "bytes": 29388,
+        "ratio": "500 / 800"
+      }
+    },
     "teeth": {
       "plugin": "2a97edfe-3106-4976-837a-6bf6aa4004a2",
       "asset": "35c97d41-bc51-4524-ae5d-d98de63b8c0f",

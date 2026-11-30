@@ -137,6 +137,11 @@
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/stompbox/0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://audiotool.github.io/a-plugins/exciter/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/exciter/0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://audiotool.github.io/a-plugins/teeth/</loc>
     <lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/teeth/0.webp</image:loc></image:image>

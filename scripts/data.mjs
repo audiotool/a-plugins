@@ -20,7 +20,7 @@ export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "beatbox8", "beatbox9", "bassline", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["quasar", "pulsar", "stompbox", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["quasar", "pulsar", "stompbox", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -1158,6 +1158,35 @@ export const DEVICES = {
       { title: "Switch pedals", body: "The arrows, a dot or a click on the name pick one of the <strong>twelve pedals</strong>.", box: [16, 8, 329, 101] },
       { title: "Controls", body: "Each pedal has its own knobs; double-click one to type a value.", box: [32, 114, 297, 204] },
       { title: "Footswitch", body: "Switches the pedal on and off; the light shows it.", box: [45, 473, 271, 173] },
+    ],
+  },
+  exciter: {
+    plugin: null,
+    local: "../native-nxs/exciter/exciter.fmx",
+    name: "Exciter",
+    navLabel: "Exciter",
+    author: "Audiotool",
+    kind: "Harmonic exciter",
+    keys: "off",
+    loops: ["voice", "drums", "mix"],
+    lede: "Audiotool's own exciter: adds fresh harmonics above a frequency you choose, for airy vocals, crisp hats and a brighter mix.",
+    card: "Fresh harmonics on top for air, crispness and shine.",
+    about: [
+      "Exciter is the harmonic exciter from Audiotool's studio as a plugin. A crossover splits off everything above the Tone frequency, and only that band is driven into new overtones; the lows pass untouched.",
+      "Power lifts the band before it is shaped, up to 8 dB, and Mix blends the excited band with the original, from a hint of air to an edgy, lo-fi crunch.",
+    ],
+    specs: [
+      ["Type", "Harmonic exciter"],
+      ["Tone", "20 Hz to 13 kHz crossover"],
+      ["Power", "Up to 8 dB of lift into the shaper"],
+      ["Mix", "Dry to fully excited"],
+    ],
+    tour: [
+      { title: "Exciter", body: "A <strong>harmonic exciter</strong>.\nPick a loop above the device and press Play." },
+      { title: "Tone", body: "Only what lies <strong>above this frequency</strong> gets new harmonics; the lows stay as they are.", box: [67, 77, 115, 133] },
+      { title: "Power", body: "Lifts the band before it is shaped, up to 8 dB.", box: [52, 217, 60, 78] },
+      { title: "Mix", body: "From a hint of air to an edgy crunch.", box: [132, 217, 60, 78] },
+      { title: "Active", body: "Compare with and without the exciter.", box: [197, 5, 40, 31] },
     ],
   },
   beatbox8: {
