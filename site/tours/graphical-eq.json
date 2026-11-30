@@ -1,0 +1,90 @@
+{
+  "device": "graphical-eq",
+  "name": "Graphical EQ",
+  "source": "../native-nxs/graphical-eq/graphical-eq.fmx · l20c2e4a",
+  "size": {
+    "width": 1242,
+    "height": 784
+  },
+  "steps": [
+    {
+      "title": "Graphical EQ",
+      "body": "A <strong>two-band stereo equalizer</strong>.\nPick a loop above the device, press Play and drag the handles.",
+      "viewLabel": "Overview",
+      "image": "graphical-eq/0.webp",
+      "hole": null
+    },
+    {
+      "title": "The curve",
+      "body": "Drag a handle to move its band in <strong>frequency and gain</strong>; one line per channel.",
+      "viewLabel": "Graphical EQ",
+      "image": "graphical-eq/1.webp",
+      "hole": {
+        "x": 1.58,
+        "y": 1.83,
+        "w": 81.68,
+        "h": 67
+      }
+    },
+    {
+      "title": "First band",
+      "body": "Gain, frequency and width (Q); <strong>pan</strong> moves the boost to one side and the cut to the other.",
+      "viewLabel": "Graphical EQ",
+      "image": "graphical-eq/2.webp",
+      "hole": {
+        "x": 2,
+        "y": 72,
+        "w": 36.63,
+        "h": 24.83
+      }
+    },
+    {
+      "title": "Second band",
+      "body": "The same for the second band.",
+      "viewLabel": "Graphical EQ",
+      "image": "graphical-eq/3.webp",
+      "hole": {
+        "x": 46.74,
+        "y": 72,
+        "w": 36.63,
+        "h": 24.83
+      }
+    },
+    {
+      "title": "Meters",
+      "body": "Peak levels of the output, left and right.",
+      "viewLabel": "Graphical EQ",
+      "image": "graphical-eq/4.webp",
+      "hole": {
+        "x": 89.37,
+        "y": 23.5,
+        "w": 5.68,
+        "h": 35
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Output gain, and <strong>mix</strong> between the original and the EQ.",
+      "viewLabel": "Graphical EQ",
+      "image": "graphical-eq/5.webp",
+      "hole": {
+        "x": 86.95,
+        "y": 63.17,
+        "w": 8.84,
+        "h": 31.83
+      }
+    },
+    {
+      "title": "Bypass",
+      "body": "Compare with and without the EQ.",
+      "viewLabel": "Graphical EQ",
+      "image": "graphical-eq/6.webp",
+      "hole": {
+        "x": 94.21,
+        "y": 1.5,
+        "w": 4.95,
+        "h": 5.17
+      }
+    }
+  ]
+}

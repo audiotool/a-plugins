@@ -455,6 +455,23 @@
         "ratio": "1242 / 784"
       }
     },
+    "graphical-eq": {
+      "plugin": null,
+      "asset": "l20c2e4a",
+      "template": null,
+      "size": [
+        950,
+        600
+      ],
+      "manifest": {
+        "version": "l20c2e4a"
+      },
+      "tour": {
+        "steps": 7,
+        "bytes": 90296,
+        "ratio": "1242 / 784"
+      }
+    },
     "auto-filter": {
       "plugin": null,
       "asset": "l4076697",

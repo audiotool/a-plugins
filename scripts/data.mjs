@@ -20,7 +20,7 @@ export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "beatbox8", "beatbox9", "bassline", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
-export const EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "curve", "auto-filter", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
+export const EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "curve", "graphical-eq", "auto-filter", "exciter", "teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
 
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
@@ -1248,6 +1248,37 @@ export const DEVICES = {
       { title: "Spectrum", body: "Shows the sound before (pre) or after (post) the EQ.", box: [80, 11, 149, 31] },
       { title: "Bands", body: "Each band's switch and values: low cut, low shelf, three peaks, high shelf and high cut. Drag a value or double-click to type.", box: [46, 434, 708, 132] },
       { title: "Output", body: "Level meters and the output gain.", box: [826, 141, 88, 417] },
+      { title: "Bypass", body: "Compare with and without the EQ.", box: [895, 9, 47, 31] },
+    ],
+  },
+  "graphical-eq": {
+    plugin: null,
+    local: "../native-nxs/graphical-eq/graphical-eq.fmx",
+    name: "Graphical EQ",
+    navLabel: "Graphical EQ",
+    author: "Audiotool",
+    kind: "Two-band stereo equalizer",
+    keys: "off",
+    loops: ["mix", "voice", "keys"],
+    lede: "Audiotool's own two-band equalizer: drag two bells on the curve, and split each between left and right for a wider sound.",
+    card: "Two bells to drag on the curve, each split across the stereo field.",
+    about: [
+      "Graphical EQ is the equalizer from Audiotool's studio as a plugin. Two peak bands, each with gain, frequency and width; drag their handles on the curve or turn the knobs.",
+      "Each band's stereo control moves its boost to one side and the cut to the other, so the same band can widen a sound instead of colouring it. Dry/wet blends the result with the original, and meters show the output.",
+    ],
+    specs: [
+      ["Bands", "2 peak bands, ±18 dB"],
+      ["Frequency", "32 Hz to 17 kHz"],
+      ["Stereo", "Per band, boost on one side and cut on the other"],
+      ["Output", "Dry/wet, gain and peak meters"],
+    ],
+    tour: [
+      { title: "Graphical EQ", body: "A <strong>two-band stereo equalizer</strong>.\nPick a loop above the device, press Play and drag the handles." },
+      { title: "The curve", body: "Drag a handle to move its band in <strong>frequency and gain</strong>; one line per channel.", box: [15, 11, 776, 402] },
+      { title: "First band", body: "Gain, frequency and width (Q); <strong>pan</strong> moves the boost to one side and the cut to the other.", box: [19, 432, 348, 149] },
+      { title: "Second band", body: "The same for the second band.", box: [444, 432, 348, 149] },
+      { title: "Meters", body: "Peak levels of the output, left and right.", box: [849, 141, 54, 210] },
+      { title: "Output", body: "Output gain, and <strong>mix</strong> between the original and the EQ.", box: [826, 379, 84, 191] },
       { title: "Bypass", body: "Compare with and without the EQ.", box: [895, 9, 47, 31] },
     ],
   },
