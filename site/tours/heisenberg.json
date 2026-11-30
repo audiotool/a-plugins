@@ -1,0 +1,126 @@
+{
+  "device": "heisenberg",
+  "name": "Heisenberg",
+  "source": "../native-nxs/heisenberg/heisenberg.fmx · l43de826",
+  "size": {
+    "width": 1242,
+    "height": 785
+  },
+  "steps": [
+    {
+      "title": "Heisenberg",
+      "body": "A <strong>four-operator phase modulation synth</strong>.\nPlay the keyboard below and turn the mix knobs.",
+      "viewLabel": "Overview",
+      "image": "heisenberg/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Voices",
+      "body": "Poly, mono or legato, and <strong>unisono</strong> up to four voices with detune and spread.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/1.webp",
+      "hole": {
+        "x": 31.83,
+        "y": 5.13,
+        "w": 34.6,
+        "h": 8.88
+      }
+    },
+    {
+      "title": "Operators",
+      "body": "Each row is an operator: its waveform, its pitch as a <strong>ratio</strong> or in semitones, a fixed offset, and whether it follows the pitch envelope.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/2.webp",
+      "hole": {
+        "x": 5.77,
+        "y": 19.75,
+        "w": 25.36,
+        "h": 32.88
+      }
+    },
+    {
+      "title": "Phase modulation",
+      "body": "How much each column's operator <strong>bends the phase</strong> of the row's; the diagonal is feedback.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/3.webp",
+      "hole": {
+        "x": 31.2,
+        "y": 19.75,
+        "w": 22.67,
+        "h": 32.88
+      }
+    },
+    {
+      "title": "Mix",
+      "body": "Panning and level of each operator in the output.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/4.webp",
+      "hole": {
+        "x": 54.11,
+        "y": 19.75,
+        "w": 7.66,
+        "h": 32.88
+      }
+    },
+    {
+      "title": "Amplitude modulation",
+      "body": "Which envelope, LFO or velocity moves each operator's level, and the filter at the bottom.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/5.webp",
+      "hole": {
+        "x": 62.01,
+        "y": 19.75,
+        "w": 34.04,
+        "h": 39.25
+      }
+    },
+    {
+      "title": "Envelopes",
+      "body": "Main, two more and the <strong>pitch</strong> envelope: drag the points, bend the curves, loop the decay.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/6.webp",
+      "hole": {
+        "x": 5.61,
+        "y": 63.75,
+        "w": 35.47,
+        "h": 31.25
+      }
+    },
+    {
+      "title": "LFOs",
+      "body": "Two LFOs with any of the 49 waveforms, rate or sync, delay and fade in.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/7.webp",
+      "hole": {
+        "x": 45.1,
+        "y": 63.75,
+        "w": 17.69,
+        "h": 31.25
+      }
+    },
+    {
+      "title": "Filter",
+      "body": "The point sets cutoff and resonance; the slider morphs from <strong>low pass to high pass</strong>, 12 to 48 dB.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/8.webp",
+      "hole": {
+        "x": 67.46,
+        "y": 63.75,
+        "w": 28.83,
+        "h": 31.25
+      }
+    },
+    {
+      "title": "Glide and output",
+      "body": "Glide, tune, how much velocity counts, and the volume.",
+      "viewLabel": "Heisenberg",
+      "image": "heisenberg/9.webp",
+      "hole": {
+        "x": 73.7,
+        "y": 5.13,
+        "w": 21.33,
+        "h": 8.88
+      }
+    }
+  ]
+}

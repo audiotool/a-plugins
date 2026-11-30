@@ -32,6 +32,21 @@
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/tonematrix/0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://audiotool.github.io/a-plugins/heisenberg/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/heisenberg/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/pulverisateur/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/pulverisateur/0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://audiotool.github.io/a-plugins/space/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/space/0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://audiotool.github.io/a-plugins/cascade/</loc>
     <lastmod>2026-11-27</lastmod>
     <image:image><image:loc>https://audiotool.github.io/a-plugins/tours/cascade/0.webp</image:loc></image:image>

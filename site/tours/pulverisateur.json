@@ -1,0 +1,90 @@
+{
+  "device": "pulverisateur",
+  "name": "Pulverisateur",
+  "source": "../native-nxs/pulverisateur/pulverisateur.fmx · l3976245",
+  "size": {
+    "width": 1242,
+    "height": 814
+  },
+  "steps": [
+    {
+      "title": "Pulverisateur",
+      "body": "A <strong>three-oscillator subtractive synth</strong>.\nPlay the keyboard below and sweep the cutoff.",
+      "viewLabel": "Overview",
+      "image": "pulverisateur/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Oscillators",
+      "body": "Three oscillators: pan, level, tune, octave, and a <strong>wave</strong> knob that morphs between shapes. Oscillator 2 can sync to 1.",
+      "viewLabel": "Pulverisateur",
+      "image": "pulverisateur/1.webp",
+      "hole": {
+        "x": 6.07,
+        "y": 6.42,
+        "w": 28.97,
+        "h": 87.26
+      }
+    },
+    {
+      "title": "Noise and audio in",
+      "body": "Noise with its own <strong>colour</strong>, and an audio input with drive to run any sound through the filter.",
+      "viewLabel": "Pulverisateur",
+      "image": "pulverisateur/2.webp",
+      "hole": {
+        "x": 35.1,
+        "y": 9.26,
+        "w": 19.31,
+        "h": 46.74
+      }
+    },
+    {
+      "title": "Filter",
+      "body": "Two filters, <strong>low pass into low pass</strong> or low pass into high pass; spacing sets the gap between them.",
+      "viewLabel": "Pulverisateur",
+      "image": "pulverisateur/3.webp",
+      "hole": {
+        "x": 35.1,
+        "y": 55.89,
+        "w": 19.31,
+        "h": 37.47
+      }
+    },
+    {
+      "title": "LFO",
+      "body": "Wave, rate, sync and retrigger; pick where it goes: the oscillators, the filter or the pulse width.",
+      "viewLabel": "Pulverisateur",
+      "image": "pulverisateur/4.webp",
+      "hole": {
+        "x": 54.9,
+        "y": 9.26,
+        "w": 9.52,
+        "h": 84.42
+      }
+    },
+    {
+      "title": "Envelopes",
+      "body": "Filter and amp envelopes; <strong>loop</strong> repeats the decay.",
+      "viewLabel": "Pulverisateur",
+      "image": "pulverisateur/5.webp",
+      "hole": {
+        "x": 64.41,
+        "y": 9.26,
+        "w": 29.45,
+        "h": 71.89
+      }
+    },
+    {
+      "title": "Master",
+      "body": "Volume, mono or poly, glide and tuning.",
+      "viewLabel": "Pulverisateur",
+      "image": "pulverisateur/6.webp",
+      "hole": {
+        "x": 84.28,
+        "y": 6.42,
+        "w": 9.66,
+        "h": 74.32
+      }
+    }
+  ]
+}

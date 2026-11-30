@@ -15,7 +15,7 @@ export const ORIGIN = "https://audiotool.github.io/a-plugins";
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
-export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
+export const INSTRUMENTS = ["quack", "nitidawt", "tonematrix", "heisenberg", "pulverisateur", "space", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora"];
 /** Old page addresses that forward to a device's current one. */
 export const MOVED = { wt: "nitidawt" };
 export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "dome", "cents", "duckott", "nitida-fx", "tape-echo", "vocoder", "rhythm-wah"];
@@ -1054,6 +1054,106 @@ export const DEVICES = {
       { title: "Patterns", body: "Eight patterns; right-click one to copy it or paste into it.", box: [40, 54, 334, 40] },
       { title: "Clear and groove", body: "<strong>Clear</strong> empties the pattern; <strong>groove</strong> gives it a shuffle.", box: [376, 55, 334, 40] },
       { title: "The grid", body: "Each column is a step, each row a note of the scale, high at the top.", box: [40, 100, 670, 670] },
+    ],
+  },
+  heisenberg: {
+    plugin: null,
+    local: "../native-nxs/heisenberg/heisenberg.fmx",
+    name: "Heisenberg",
+    navLabel: "Heisenberg",
+    author: "Audiotool",
+    kind: "Phase modulation synth",
+    keys: "on",
+    lede: "Audiotool's own four-operator synth: operators modulate each other's phase, from glassy bells and electric pianos to growling basses.",
+    card: "Four operators, 49 waveforms, phase modulation from bells to growls.",
+    about: [
+      "Heisenberg is the phase modulation synth from Audiotool's studio as a plugin. Four operators, A to D, each play one of 49 waveforms at a ratio or a fixed offset of the note, and each can modulate the phase of any other, or of itself.",
+      "Three envelopes, a pitch envelope and two LFOs move the operators' levels and the filter. The filter morphs from low pass to high pass, with 12 to 48 dB slopes and keyboard tracking.",
+      "Unisono stacks up to four voices with detune and stereo spread; mono, legato and poly modes and glide set how notes follow each other.",
+    ],
+    specs: [
+      ["Operators", "4, each modulating any other"],
+      ["Waveforms", "49"],
+      ["Modulation", "3 envelopes, a pitch envelope, 2 LFOs"],
+      ["Filter", "Low pass to high pass, 12 to 48 dB"],
+      ["Voices", "Mono, legato or poly, unisono up to 4"],
+    ],
+    tour: [
+      { title: "Heisenberg", body: "A <strong>four-operator phase modulation synth</strong>.\nPlay the keyboard below and turn the mix knobs." },
+      { title: "Voices", body: "Poly, mono or legato, and <strong>unisono</strong> up to four voices with detune and spread.", box: [403, 41, 438, 71] },
+      { title: "Operators", body: "Each row is an operator: its waveform, its pitch as a <strong>ratio</strong> or in semitones, a fixed offset, and whether it follows the pitch envelope.", box: [73, 158, 321, 263] },
+      { title: "Phase modulation", body: "How much each column's operator <strong>bends the phase</strong> of the row's; the diagonal is feedback.", box: [395, 158, 287, 263] },
+      { title: "Mix", body: "Panning and level of each operator in the output.", box: [685, 158, 97, 263] },
+      { title: "Amplitude modulation", body: "Which envelope, LFO or velocity moves each operator's level, and the filter at the bottom.", box: [785, 158, 431, 314] },
+      { title: "Envelopes", body: "Main, two more and the <strong>pitch</strong> envelope: drag the points, bend the curves, loop the decay.", box: [71, 510, 449, 250] },
+      { title: "LFOs", body: "Two LFOs with any of the 49 waveforms, rate or sync, delay and fade in.", box: [571, 510, 224, 250] },
+      { title: "Filter", body: "The point sets cutoff and resonance; the slider morphs from <strong>low pass to high pass</strong>, 12 to 48 dB.", box: [854, 510, 365, 250] },
+      { title: "Glide and output", body: "Glide, tune, how much velocity counts, and the volume.", box: [933, 41, 270, 71] },
+    ],
+  },
+  pulverisateur: {
+    plugin: null,
+    local: "../native-nxs/pulverisateur/pulverisateur.fmx",
+    name: "Pulverisateur",
+    navLabel: "Pulverisateur",
+    author: "Audiotool",
+    kind: "Subtractive synth",
+    keys: "on",
+    lede: "Audiotool's own analog-style synth: three morphing oscillators, noise and two filters for fat basses, leads and pads.",
+    card: "Three oscillators, noise and two filters for basses, leads and pads.",
+    about: [
+      "Pulverisateur is the subtractive synth from Audiotool's studio as a plugin. Three oscillators morph smoothly between their waveforms, the second can sync to the first, and noise with its own colour fills in the air.",
+      "Two filters run as low pass into low pass or low pass into high pass, with the spacing between them, resonance and keyboard tracking. A filter envelope and an amp envelope, both with a looping decay, shape each note.",
+      "One LFO reaches the oscillators' pitch, the cutoff and the pulse width. Mono with glide or poly, and an audio input lets you run any sound through its filters.",
+    ],
+    specs: [
+      ["Oscillators", "3 morphing, sync, plus noise"],
+      ["Filter", "Two, low pass/low pass or low pass/high pass"],
+      ["Envelopes", "Filter and amp, with decay loop"],
+      ["LFO", "To pitch, cutoff and pulse width"],
+      ["Voices", "Mono with glide, or poly"],
+    ],
+    tour: [
+      { title: "Pulverisateur", body: "A <strong>three-oscillator subtractive synth</strong>.\nPlay the keyboard below and sweep the cutoff." },
+      { title: "Oscillators", body: "Three oscillators: pan, level, tune, octave, and a <strong>wave</strong> knob that morphs between shapes. Oscillator 2 can sync to 1.", box: [88, 61, 420, 829] },
+      { title: "Noise and audio in", body: "Noise with its own <strong>colour</strong>, and an audio input with drive to run any sound through the filter.", box: [509, 88, 280, 444] },
+      { title: "Filter", body: "Two filters, <strong>low pass into low pass</strong> or low pass into high pass; spacing sets the gap between them.", box: [509, 531, 280, 356] },
+      { title: "LFO", body: "Wave, rate, sync and retrigger; pick where it goes: the oscillators, the filter or the pulse width.", box: [796, 88, 138, 802] },
+      { title: "Envelopes", body: "Filter and amp envelopes; <strong>loop</strong> repeats the decay.", box: [934, 88, 427, 683] },
+      { title: "Master", body: "Volume, mono or poly, glide and tuning.", box: [1222, 61, 140, 706] },
+    ],
+  },
+  space: {
+    plugin: null,
+    local: "../native-nxs/space/space.fmx",
+    name: "Space",
+    navLabel: "Space",
+    author: "Audiotool",
+    kind: "Additive synth",
+    keys: "on",
+    lede: "Audiotool's own additive synth: two sounds built from harmonics, blended and moved, for shimmering pads, metallic tones and soft keys.",
+    card: "Two sounds made of harmonics, blended, for pads and metallic tones.",
+    about: [
+      "Space is the additive synth from Audiotool's studio as a plugin. Each of its two sounds, A and B, is built from harmonics: their number, brightness, dispersion, vaporisation, metal and separation, plus a comb filter on top.",
+      "The A/B mix blends the two, by hand, by velocity, by key or by modulation. An LFO and a modulation envelope move the mix, the pitch, the volume and the panning.",
+      "Amp and modulation envelopes have curved slopes and a looping decay; mono, legato or poly with glide.",
+    ],
+    specs: [
+      ["Sounds", "2, A and B, built from harmonics"],
+      ["Shaping", "Brightness, dispersion, metal, comb filter"],
+      ["Modulation", "LFO and modulation envelope"],
+      ["Envelopes", "Curved slopes, decay loop"],
+      ["Voices", "Mono, legato or poly"],
+    ],
+    tour: [
+      { title: "Space", body: "An <strong>additive synth</strong> with two sounds.\nPlay the keyboard below and move the A/B mix." },
+      { title: "Sound A", body: "A sound made of <strong>harmonics</strong>: disperse, vaporize, brighten, metal, separate, how many, and a comb filter on top. Randomize for a start.", box: [40, 136, 483, 611] },
+      { title: "Mix", body: "Blends <strong>A and B</strong>; below, how much modulation, the LFO, velocity and key move the blend.", box: [535, 136, 121, 611] },
+      { title: "Sound B", body: "The second sound, with the same controls; copy and swap between the two.", box: [667, 136, 483, 611] },
+      { title: "Envelopes", body: "Amp and modulation envelopes with curved slopes; <strong>loop</strong> repeats the decay.", box: [1170, 31, 355, 503] },
+      { title: "LFO", body: "Five waves, rate, phase and amount, free or synced.", box: [1170, 550, 355, 191] },
+      { title: "Tuning, glide, stereo", body: "Tune each sound, glide between notes, and spread them in stereo.", box: [40, 773, 833, 145] },
+      { title: "Output", body: "Mono, legato or poly, and the volume with its LFO and velocity amounts.", box: [887, 773, 635, 145] },
     ],
   },
   "nitida-fx": {

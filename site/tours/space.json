@@ -1,0 +1,102 @@
+{
+  "device": "space",
+  "name": "Space",
+  "source": "../native-nxs/space/space.fmx · lc61ac12",
+  "size": {
+    "width": 1242,
+    "height": 755
+  },
+  "steps": [
+    {
+      "title": "Space",
+      "body": "An <strong>additive synth</strong> with two sounds.\nPlay the keyboard below and move the A/B mix.",
+      "viewLabel": "Overview",
+      "image": "space/0.webp",
+      "hole": null
+    },
+    {
+      "title": "Sound A",
+      "body": "A sound made of <strong>harmonics</strong>: disperse, vaporize, brighten, metal, separate, how many, and a comb filter on top. Randomize for a start.",
+      "viewLabel": "Space",
+      "image": "space/1.webp",
+      "hole": {
+        "x": 2.56,
+        "y": 14.32,
+        "w": 30.92,
+        "h": 64.32
+      }
+    },
+    {
+      "title": "Mix",
+      "body": "Blends <strong>A and B</strong>; below, how much modulation, the LFO, velocity and key move the blend.",
+      "viewLabel": "Space",
+      "image": "space/2.webp",
+      "hole": {
+        "x": 34.25,
+        "y": 14.32,
+        "w": 7.75,
+        "h": 64.32
+      }
+    },
+    {
+      "title": "Sound B",
+      "body": "The second sound, with the same controls; copy and swap between the two.",
+      "viewLabel": "Space",
+      "image": "space/3.webp",
+      "hole": {
+        "x": 42.7,
+        "y": 14.32,
+        "w": 30.92,
+        "h": 64.32
+      }
+    },
+    {
+      "title": "Envelopes",
+      "body": "Amp and modulation envelopes with curved slopes; <strong>loop</strong> repeats the decay.",
+      "viewLabel": "Space",
+      "image": "space/4.webp",
+      "hole": {
+        "x": 74.9,
+        "y": 3.26,
+        "w": 22.73,
+        "h": 52.95
+      }
+    },
+    {
+      "title": "LFO",
+      "body": "Five waves, rate, phase and amount, free or synced.",
+      "viewLabel": "Space",
+      "image": "space/5.webp",
+      "hole": {
+        "x": 74.9,
+        "y": 57.89,
+        "w": 22.73,
+        "h": 20.11
+      }
+    },
+    {
+      "title": "Tuning, glide, stereo",
+      "body": "Tune each sound, glide between notes, and spread them in stereo.",
+      "viewLabel": "Space",
+      "image": "space/6.webp",
+      "hole": {
+        "x": 2.56,
+        "y": 81.37,
+        "w": 53.33,
+        "h": 15.26
+      }
+    },
+    {
+      "title": "Output",
+      "body": "Mono, legato or poly, and the volume with its LFO and velocity amounts.",
+      "viewLabel": "Space",
+      "image": "space/7.webp",
+      "hole": {
+        "x": 56.79,
+        "y": 81.37,
+        "w": 40.65,
+        "h": 15.26
+      }
+    }
+  ]
+}

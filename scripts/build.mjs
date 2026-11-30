@@ -507,7 +507,7 @@ const { pages, live } = makePages({ infos, versions, openUrl, today, maxPlayerHe
     writeFileSync(join(ogOut, `pack-${k}.jpg`), await page.screenshot({ type: "jpeg", quality: 82 }));
   }
   await browser.close();
-  if (need.length) console.log(`share images: ${need.length} devices, start page, build page, ${Object.keys(PACKS).length} packs`);
+  if (need.length) console.log(`share images: ${need.length} devices, start page, ${Object.keys(PACKS).length} packs`);
 }
 
 for (const name of readdirSync(toursOut)) {
