@@ -1,0 +1,169 @@
+// The mini mix on effect pages: Play track and the layers of a track (player/tracks.js) as a row of channel strips,
+// each with a switch "through the effect or past it", a level, mute (its name) and solo. The audio is
+// player/layered-track.js, created on the first Play inside the page's audio context.
+//
+// The source in the control bar's source slot (player/main.js). Anything else that plays through the effect can take
+// the slot with the same shape: `el`, setChoices(ids) (data-loops, or null on an instrument), toggle(), stop(),
+// `playing` and showEffect(on).
+//
+// Each layer plays into its own send of the effect bus (player/routing.js), so the effect's On/Off switch and the
+// layers' FX switches act on the same sends: Off takes every layer around the effect and keeps their choices, and
+// switching a layer through the effect while it is off switches the effect back on.
+import { LayeredTrack, layerDefaults } from "./layered-track.js";
+import { TRACKS } from "./tracks.js";
+
+/** Layers are mastered to −1 dBFS; this leaves the effect room to add level. */
+const LOOP_GAIN = 0.55;
+
+function el(tag, attrs = {}, ...children) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else e.setAttribute(k, v);
+  }
+  e.append(...children);
+  return e;
+}
+
+/**
+ * @param {object} o
+ * @param {object} o.S - the player's strings (pages.mjs PLAYER_STRINGS)
+ * @param {string} o.loopBase - absolute URL of site/media/loops/
+ * @param {string} o.build - cache key for the files
+ * @param {{ start(): Promise, ctx: AudioContext, bus: object }} o.audio - the player's audio, started on demand
+ * @param {(on: boolean) => void} o.setEffect - the effect's On/Off switch
+ * @param {(err: Error) => void} [o.onError]
+ * @param {string} [o.track]
+ */
+export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = console.warn, track: trackId = "groove" }) {
+  const track = TRACKS[trackId];
+  let state = layerDefaults(track);
+  let engine = null;
+  let playing = false;
+  let choices = null;
+  let effectOn = true;
+  const buffers = new Map();
+
+  const playButton = el("button", { type: "button", class: "player-loop-play player-play", "aria-pressed": "false", text: S.play });
+  const strips = new Map();
+  const list = el("div", { class: "mix-layers", role: "group", "aria-label": S.mix_label });
+  for (const l of track.layers) {
+    const name = el("button", { type: "button", class: "mix-name", "aria-pressed": "true", title: S.mix_mute, text: l.name });
+    const fx = el("button", { type: "button", class: "mix-fx", "aria-pressed": "false", title: S.mix_fx_title, "aria-label": `${l.name}: ${S.mix_fx_title}`, text: S.mix_fx });
+    const solo = el("button", { type: "button", class: "mix-solo", "aria-pressed": "false", title: S.mix_solo, "aria-label": `${l.name}: ${S.mix_solo}`, text: "S" });
+    const level = el("input", { type: "range", class: "mix-level", min: "0", max: "1", step: "0.01", "aria-label": `${l.name}: ${S.mix_level}` });
+    const strip = el("div", { class: "mix-layer", "data-layer": l.id }, name, el("span", { class: "mix-row" }, fx, solo), level);
+    name.addEventListener("click", () => change(l.id, { muted: !get(l.id).muted }));
+    fx.addEventListener("click", () => change(l.id, { through: !get(l.id).through }));
+    solo.addEventListener("click", () => change(l.id, { solo: !get(l.id).solo }));
+    level.addEventListener("input", () => change(l.id, { level: Number(level.value) }));
+    strips.set(l.id, { strip, name, fx, solo, level });
+    list.append(strip);
+  }
+  const credit = el(
+    "span",
+    { class: "mix-credit" },
+    el("span", { text: track.name }),
+    ...(track.placeholder ? [el("span", { class: "mix-badge", title: track.credit, text: S.mix_placeholder })] : []),
+  );
+  const mixEl = el("div", { class: "mix" }, list, credit);
+  const root = el("div", { class: "player-loops player-mix" }, playButton, mixEl);
+  playButton.addEventListener("click", () => toggle());
+
+  const get = (id) => state.find((s) => s.id === id);
+
+  function show() {
+    const anySolo = state.some((s) => s.solo);
+    mixEl.dataset.effect = effectOn ? "on" : "off";
+    for (const s of state) {
+      const u = strips.get(s.id);
+      const audible = !s.muted && (!anySolo || s.solo);
+      u.strip.dataset.through = String(s.through && effectOn);
+      u.strip.dataset.audible = String(audible);
+      u.name.setAttribute("aria-pressed", String(!s.muted));
+      u.fx.setAttribute("aria-pressed", String(s.through));
+      u.solo.setAttribute("aria-pressed", String(s.solo));
+      if (document.activeElement !== u.level) u.level.value = String(s.level);
+    }
+    playButton.setAttribute("aria-pressed", String(playing));
+    playButton.textContent = playing ? S.stop : S.play;
+  }
+
+  function change(id, changes) {
+    // Unmuting a layer by switching it through the effect is what the visitor means, and so is switching the effect on.
+    if (changes.through === true && get(id).muted) changes.muted = false;
+    state = state.map((s) => (s.id === id ? { ...s, ...changes } : s));
+    engine?.set(id, changes);
+    if (changes.through === true && !effectOn) setEffect(true);
+    show();
+  }
+
+  function fetchBuffer(ctx) {
+    return (id) => {
+      if (!buffers.has(id)) {
+        const p = fetch(`${loopBase}${id}.m4a?v=${build}`)
+          .then((r) => {
+            if (!r.ok) throw new Error(`${id}: HTTP ${r.status}`);
+            return r.arrayBuffer();
+          })
+          .then((b) => ctx.decodeAudioData(b));
+        p.catch(() => buffers.delete(id));
+        buffers.set(id, p);
+      }
+      return buffers.get(id);
+    };
+  }
+
+  async function play() {
+    playing = true;
+    show();
+    try {
+      await audio.start();
+      if (!playing || !choices) return;
+      if (!audio.bus) throw new Error("no audio");
+      engine ??= new LayeredTrack(audio.ctx, track, { fetchBuffer: fetchBuffer(audio.ctx), bus: audio.bus, gain: LOOP_GAIN, state });
+      await engine.play();
+    } catch (err) {
+      onError(err);
+    }
+  }
+
+  function stop() {
+    playing = false;
+    engine?.stop();
+    show();
+  }
+
+  function toggle() {
+    return playing ? stop() : play();
+  }
+
+  show();
+  return {
+    el: root,
+    get playing() {
+      return playing;
+    },
+    play,
+    stop,
+    toggle,
+    /** The effect's loop list (data-loops) sets the layers' defaults, null (an instrument) stops; a running track goes on. */
+    setChoices(ids) {
+      choices = ids;
+      if (!ids) {
+        if (playing) stop();
+        return;
+      }
+      state = layerDefaults(track, ids);
+      for (const s of state) engine?.set(s.id, s);
+      show();
+    },
+    /** The effect's On/Off switch changed (the bus already routes the sends): show the FX switches as held. */
+    showEffect(on) {
+      effectOn = on;
+      show();
+    },
+    state: () => state,
+  };
+}

@@ -1,24 +1,25 @@
 // The playable device at the top of a device page (site/<id>/index.html, written by scripts/build.mjs): a line that
 // names the device and says what to press, the real device with its own interface as wide as the page's content,
 // on-screen keys below it (on or off) and one control bar under everything, played from the keys, the computer keyboard
-// or a MIDI keyboard. Effects play a loop through them: the bar starts with the source (Play loop and the effect's
-// three loops, player/loops.js) and the effect's On/Off switch (the B key, player/routing.js). Effects that take no
-// notes hide the note controls. The interface loads at once; the sound (AudioWorklet and the device's wasm) only on
-// the first press inside the player, the first key or Play (autoplay rules, download size).
+// or a MIDI keyboard. Effects play a track of several layers through them: the bar starts with the source (Play track
+// and the mini mix, player/mini-mix.js: each layer through the effect or past it) and the effect's On/Off switch (the
+// B key, player/routing.js). Effects that take no notes hide the note controls. The interface loads at once; the sound
+// (AudioWorklet and the device's wasm) only on the first press inside the player, the first key or Play (autoplay
+// rules, download size).
 //
 // The player is built once per page load and only swaps the device: a link to another device page (navigate.js)
-// keeps the audio context, the keys, the tempo, a running loop and the MIDI connection.
+// keeps the audio context, the keys, the tempo, a running track and the MIDI connection.
 //
 // <section class="player" data-device="…" data-base="../play/" data-build="…" data-version="…" data-keys="on|off"
 //          data-size="W×H" data-crop="left,top,right,bottom" data-max-height="px" data-loops="id,id,id" data-octave="36"
 //          data-notes="off" data-loop-base="../media/loops/" data-plugin="uuid" data-name="…" data-kind="…"
 //          data-author="…" data-role="effect|instrument|drums" data-hint="…" data-potd data-login-origins="https://…,…"
-//          data-signup-origins="https://…" data-strings="{…}">
+//          data-signup-origins="https://…" data-tour="steps|own" data-strings="{…}">
 // One of Audiotool's own devices has data-native="id" instead of data-plugin: Studio gets the native device.
 import { denormalize, DeviceHost, fetchDsp, fetchUi, normalize } from "./host.js";
 import { Keyboard, keyLabels, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
-import { LoopSource } from "./loops.js";
 import { Midi, midiSupported } from "./midi.js";
+import { createMiniMix } from "./mini-mix.js";
 import { installNavigation } from "./navigate.js";
 import { NoteRouter } from "./notes.js";
 import { installOpen } from "./open.js";
@@ -107,10 +108,12 @@ function createPlayer(root) {
   const box = el("div", { class: "player-box" });
   const stage = el("div", { class: "player-stage" }, box, hint);
 
-  // The start line: what the device is and what to press. On a phone it carries the labelled full screen button.
+  // The start line: what the device is and what to press, and the guided tour where the device has one (site/tour.js
+  // starts it from data-tour-start). On a phone it carries the labelled full screen button.
   const stripText = el("p", { class: "player-strip-text" });
+  const tourStart = el("button", { type: "button", class: "player-strip-tour", "data-tour-start": "", hidden: "", text: S.tour_start });
   const fsPlay = el("button", { type: "button", class: "player-fs-play", text: S.fullscreen_play });
-  const strip = el("div", { class: "player-strip" }, stripText, fsPlay);
+  const strip = el("div", { class: "player-strip" }, stripText, tourStart, fsPlay);
 
   const octave = el("output", { class: "player-out", text: "C3" });
   const down = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} −`, text: "−" });
@@ -134,7 +137,17 @@ function createPlayer(root) {
       return bus;
     },
   };
-  const source = new LoopSource({ S, loopBase, build, audio: audioApi, onError: () => say(S.error_load) });
+  const source = createMiniMix({
+    S,
+    loopBase,
+    build,
+    audio: audioApi,
+    setEffect: (on) => setEffect(on),
+    onError: (err) => {
+      console.warn(err);
+      say(S.error_load);
+    },
+  });
   const sourceSlot = el("div", { class: "player-source" }, source.el);
   const bypass = el(
     "button",
@@ -195,6 +208,8 @@ function createPlayer(root) {
       ...(ds.kind ? [el("span", { class: "player-strip-kind", text: fill(S.strip_by, { kind: ds.kind, author: ds.author || "" }) })] : []),
       el("span", { class: "player-strip-do" }, ...rich(fill(todo, { keys: hintKeys }))),
     );
+    tourStart.hidden = !ds.tour;
+    tourStart.title = ds.tour && ds.tour !== "own" ? fill(S.tour_steps, { n: ds.tour }) : S.tour_start;
     keyHint.replaceChildren(...rich(fill(S[touch ? "keys_hint_touch" : "keys_hint"], { keys: hintKeys })));
     keyHint.hidden = played || !cfg.notes || !keysOn;
   }
@@ -393,6 +408,7 @@ function createPlayer(root) {
     bypass.setAttribute("aria-pressed", String(on));
     bypass.querySelector(".player-bypass-state").textContent = on ? S.effect_on : S.effect_off;
     root.classList.toggle("is-bypassed", !on);
+    source.showEffect(on);
   }
   function setEffect(on) {
     if (bus) bus.setEnabled(on);
@@ -427,7 +443,7 @@ function createPlayer(root) {
     fitSize = cfg.size;
     say("");
 
-    // Effects: this effect's loops (a running loop goes on), and every new effect starts switched on.
+    // Effects: this effect's layer defaults (a running track goes on), and every new effect starts switched on.
     fxCtl.hidden = !cfg.loops;
     source.setChoices(cfg.loops);
     setEffect(true);

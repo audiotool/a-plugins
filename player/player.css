@@ -20,6 +20,10 @@
 .player-strip-kind::before { content: "·"; margin: 0 0.45em; }
 .player-strip-do { flex: none; color: #b8c1cd; }
 .player-strip-do::before { content: "—"; margin: 0 0.5em; color: #8e9aa9; }
+.player-strip-tour { flex: none; height: 28px; padding: 0 12px; border: 1px solid #323a49; border-radius: 999px; background: none; color: #cbedff; font: 500 13px var(--sans); cursor: pointer; white-space: nowrap; }
+.player-strip-tour:hover,
+.player-strip-tour:focus-visible { background: #323a49; }
+.player-strip-tour[hidden] { display: none; }
 .player-fs-play { display: none; flex: none; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: #323a49; color: #cbedff; font: 500 13px var(--sans); cursor: pointer; }
 .player-fs-play::before { content: ""; width: 10px; height: 10px; border: 1.6px solid currentColor; border-radius: 2px; }
 @media (max-width: 900px) {
@@ -51,10 +55,11 @@
 /* The control bar in Audiotool's colours and type (tribe: src/lib/css/imported-vars.css, typography.css). */
 .player-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 8px 10px; background: #1d1e26; border-top: 1px solid #292d3a; font-family: var(--mono); font-size: 11px; font-weight: 500; color: #8e9aa9; }
 .player-bar > [hidden] { display: none; }
-/* Effects: the source slot (player/loops.js, or anything else that plays through the effect) and the On/Off switch
-   lead the bar, set off from the device's own controls. */
-.player-fx { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-right: 18px; border-right: 1px solid #292d3a; }
-.player-source { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+/* Effects: the source slot (the mini mix, player/mini-mix.js) and the On/Off switch lead the bar on a row of their
+   own, set off from the device's own controls. */
+.player-fx { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 8px; border-bottom: 1px solid #292d3a; }
+.player-source { display: flex; flex: 1 1 520px; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.player-source > .player-loops { flex: 1 1 auto; min-width: 0; }
 .player-bypass { display: inline-flex; align-items: center; gap: 8px; height: 30px; }
 .player-bypass-state { min-width: 2.4em; text-align: left; }
 .player-bypass kbd { padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; font: inherit; font-size: 10px; line-height: 14px; opacity: 0.7; }
@@ -95,7 +100,6 @@
   .player-strip { align-items: flex-start; padding: 8px 10px; font-size: 13px; }
   .player-fs-play { display: inline-flex; }
   .player:not(.is-full) .player-bar .player-fs { display: none; }
-  .player-fx { flex: 1 1 100%; padding: 0 0 8px; border-right: 0; border-bottom: 1px solid #292d3a; }
 }
 /* Touch only: no computer keyboard to name, and rarely a MIDI keyboard. */
 @media (hover: none) and (pointer: coarse) {

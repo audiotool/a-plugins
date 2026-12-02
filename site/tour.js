@@ -54,7 +54,7 @@
 
   const L = {
     start: "Start playing",
-    startEffect: "Pick a loop and press Play loop, then turn any knob.",
+    startEffect: "Press Play track below the device, then turn any knob.",
     startInstrument: "Click a key below the device, or type A S D F on your computer keyboard. A MIDI keyboard works too.",
     tryIt: "The lit controls work while this card is open: try them now.",
     back: "← Back",

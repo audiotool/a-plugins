@@ -4,7 +4,7 @@
 // All links are relative, so the site works wherever it is served from (GitHub Pages now, a path on audiotool.com
 // later, behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
 import { createHash } from "node:crypto";
-import { ALIASES, LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, SIGNUP_ORIGINS, TUTORIALS } from "./data.mjs";
+import { ALIASES, LOGIN_ORIGINS, MORE_PLUGINS_URL, ORIGIN, PACKS, SIGNUP_ORIGINS, TUTORIALS } from "./data.mjs";
 import { ALL, CATEGORIES, ids, isEffect, pickOf, pickRule, recentPicks, related } from "./model.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -27,10 +27,15 @@ const date = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric"
 export const PLAYER_STRINGS = {
   octave: "Octave",
   tempo: "Tempo",
-  loop: "Loops",
-  play: "Play loop",
+  play: "Play track",
   stop: "Stop",
-  loops: LOOPS,
+  mix_label: "Layers of the track",
+  mix_mute: "Click to mute or unmute",
+  mix_fx: "FX",
+  mix_fx_title: "Through the effect",
+  mix_solo: "Solo",
+  mix_level: "Level",
+  mix_placeholder: "Placeholder",
   midi_label: "MIDI input",
   midi_connect: "MIDI connect",
   midi_all: "All MIDI inputs",
@@ -52,19 +57,21 @@ export const PLAYER_STRINGS = {
   effect: "Effect",
   effect_on: "On",
   effect_off: "Off",
-  effect_title: "Hear the loop with and without the effect (B)",
+  effect_title: "Hear the track with and without the effect (B)",
   // The start line over the device: "{name} · {kind} by {author} — what to press". **…** is bold; {keys} the keys of
   // the visitor's keyboard layout that play C to F.
   potd: "Plugin of the day",
   strip_by: "{kind} by {author}",
-  start_effect: "Press **Play loop**, turn a knob, press **B** to compare.",
-  start_effect_touch: "Tap **Play loop**, then turn any knob.",
+  start_effect: "Press **Play track**, turn a knob, press **B** to compare.",
+  start_effect_touch: "Tap **Play track**, then turn any knob.",
   start_instrument: "Click a key or type **{keys}** to play.",
   start_instrument_touch: "Tap a key to play.",
   start_drums: "Hit a key or type **{keys}** to play the drums.",
   start_drums_touch: "Tap a key to play the drums.",
   keys_hint: "Press a key, or type **{keys}**",
   keys_hint_touch: "Tap a key to play",
+  tour_start: "Take the tour",
+  tour_steps: "Guided tour · {n} steps",
 };
 
 /** What the start line tells the visitor to press: a loop through an effect, notes, or drum pads. */
@@ -242,7 +249,7 @@ ${main}
       d.plugin ? `data-plugin="${d.plugin}"` : "",
       d.local ? `data-native="${id}"` : "",
       `data-login-origins="${LOGIN_ORIGINS.join(",")}" data-signup-origins="${SIGNUP_ORIGINS.join(",")}"`,
-      d.nitida ? `data-help="own"` : "",
+      d.nitida ? `data-help="own" data-tour="own"` : hasTour(id) ? `data-tour="${infos[id].tour.steps}"` : "",
       `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
     ].filter(Boolean).join(" ");
     return `<section ${attrs}>

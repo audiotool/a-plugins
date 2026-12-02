@@ -652,7 +652,7 @@ export const DEVICES = {
       ["Modulation", "Envelope and LFO to cutoff, resonance and drive, drag to assign"],
     ],
     tour: [
-      { title: "TEETH", body: "A <strong>comb, flanger and phaser filter</strong>.\nPick a loop below the device and press Play loop, then turn the knobs." },
+      { title: "TEETH", body: "A <strong>comb, flanger and phaser filter</strong>.\nPress Play track below the device, then turn the knobs." },
       { title: "Graph and EQ", body: "<strong>Graph</strong> shows the filter's response, <strong>EQ</strong> sets the level of every harmonic of the comb.", box: [16, 16, 180, 32] },
       { title: "Filter shape", body: "Ten shapes: combs, a comb chord, flangers, phasers and a screaming filter. The arrows step through them.", box: [242, 16, 260, 32] },
       { title: "Response", body: "The filter curve for left and right. Drag in the graph to set the cutoff.", box: [16, 56, 712, 180] },
@@ -690,7 +690,7 @@ export const DEVICES = {
       ["Controls", "Input, low cut, high cut, band width, tilt, mix, gain, bypass"],
     ],
     tour: [
-      { title: "EQ Galaxy Deluxe", body: "An <strong>equalizer with 500 bands</strong>.\nPick a loop below the device and press Play loop, then try the curves." },
+      { title: "EQ Galaxy Deluxe", body: "An <strong>equalizer with 500 bands</strong>.\nPress Play track below the device, then try the curves." },
       { title: "The spiral", body: "500 bands, <strong>20 Hz in the middle, 20 kHz at the outer rim</strong>. Turn a knob to boost or cut its band.", box: [100, 45, 580, 490] },
       { title: "Status", body: "How many bands are active, and the band you touched last.", box: [188, 4, 350, 38] },
       { title: "Curves", body: "Flat, smile, vocal and air in one click; <strong>Inv</strong> turns the curve upside down.", box: [536, 6, 252, 36] },
@@ -725,7 +725,7 @@ export const DEVICES = {
       ["Output", "Mix"],
     ],
     tour: [
-      { title: "B-SIDE", body: "A <strong>vinyl simulator</strong>.\nPick a loop below the device and press Play loop, then grab the record." },
+      { title: "B-SIDE", body: "A <strong>vinyl simulator</strong>.\nPress Play track below the device, then grab the record." },
       { title: "The record", body: "Your audio plays off this record. <strong>Grab it to scratch</strong>, up to 2.5 seconds back, and let go.", box: [55, 55, 340, 340] },
       { title: "Speed", body: "33, 45 or 78 rpm with the slider; the display shows the speed.", box: [410, 20, 275, 350] },
       { title: "Mix", body: "How much record character goes in.", box: [548, 140, 100, 105] },
@@ -758,7 +758,7 @@ export const DEVICES = {
       ["Output", "Pan and level"],
     ],
     tour: [
-      { title: "XY Stereo", body: "A <strong>stereo tool with an XY oscilloscope</strong>.\nPick a loop below the device and press Play loop, then change the width." },
+      { title: "XY Stereo", body: "A <strong>stereo tool with an XY oscilloscope</strong>.\nPress Play track below the device, then change the width." },
       { title: "Left and right", body: "Input gain and delay of each channel. A few milliseconds of delay make a sound wider.", box: [30, 205, 482, 132] },
       { title: "Width", body: "0 % is mono, 100 % unchanged, 200 % twice as wide. Watch the trail turn from a line into a cloud.", box: [218, 365, 106, 105] },
       { title: "Pan", body: "Where the sound sits between left and right.", box: [218, 468, 106, 48] },
@@ -794,7 +794,7 @@ export const DEVICES = {
       ["Meters", "Two VU meters, record or output, and a transfer curve"],
     ],
     tour: [
-      { title: "Tape Saturator", body: "A <strong>tape machine</strong> for warmth and glue.\nPick a loop below the device and press Play loop, then turn up the drive." },
+      { title: "Tape Saturator", body: "A <strong>tape machine</strong> for warmth and glue.\nPress Play track below the device, then turn up the drive." },
       { title: "Presets", body: "19 presets. The arrows step through them.", box: [1028, 22, 519, 94] },
       { title: "The machine", body: "Reels, the <strong>transfer curve</strong> from input to output, and two VU meters.", box: [50, 141, 1500, 367] },
       { title: "Speed", body: "<strong>7.5 ips</strong> is bassy and soft, <strong>15 ips</strong> the studio standard, <strong>30 ips</strong> clean and open.", box: [50, 525, 469, 88] },
@@ -830,7 +830,7 @@ export const DEVICES = {
       ["Audio", "Passes unchanged"],
     ],
     tour: [
-      { title: "HUM", body: "A <strong>pet that lives on your mix</strong>.\nPick a loop below the device and press Play loop: the egg starts to listen." },
+      { title: "HUM", body: "A <strong>pet that lives on your mix</strong>.\nPress Play track below the device: the egg starts to listen." },
       { title: "The screen", body: "Your pet and how it feels about the music right now.", box: [50, 52, 420, 316] },
       { title: "Status", body: "Sound, health, mood, age and alerts at the top.", box: [66, 66, 390, 30] },
       { title: "Actions", body: "Feed it, pet it, open its checkup, and more along the bottom.", box: [66, 306, 390, 30] },
@@ -860,7 +860,7 @@ export const DEVICES = {
     ],
     crop: [0, 0, 400, 200],
     tour: [
-      { title: "a-Atlas", body: "A <strong>spectral gate</strong>.\nPick a loop below the device and press Play loop, then turn the controls." },
+      { title: "a-Atlas", body: "A <strong>spectral gate</strong>.\nPress Play track below the device, then turn the controls." },
       { title: "FFT size", body: "Small sizes sound <strong>watery</strong>, large ones clean and smeared (with more latency).", box: [173, 30, 272, 24] },
       { title: "The spectrum", body: "The energy of each harmonic. Switch <strong>Harmonics</strong> on and press Randomize for new shapes.", box: [21, 103, 757, 319] },
       { title: "The gate", body: "Threshold and ratio decide what passes; tilt, attack, release and mix shape it.", box: [23, 463, 755, 114] },
@@ -889,7 +889,7 @@ export const DEVICES = {
       ["Display", "Noise profile against the signal"],
     ],
     tour: [
-      { title: "Noise Remover", body: "<strong>Noise reduction</strong> that learns the noise first.\nPick a loop below the device and press Play loop." },
+      { title: "Noise Remover", body: "<strong>Noise reduction</strong> that learns the noise first.\nPress Play track below the device." },
       { title: "Presets", body: "Starting points for voice, tape, vinyl and more.", box: [1008, 23, 520, 89] },
       { title: "Profile", body: "The learned noise in 16 bands against the signal.", box: [75, 137, 1449, 285] },
       { title: "Learn", body: "Press <strong>Learn</strong> while only noise plays to take its fingerprint.", box: [94, 461, 219, 297] },
@@ -919,7 +919,7 @@ export const DEVICES = {
       ["Best on", "Vocals and monophonic lines"],
     ],
     tour: [
-      { title: "Pitch Tuner", body: "<strong>Pitch correction</strong> onto your scale.\nPick a loop below the device and press Play loop." },
+      { title: "Pitch Tuner", body: "<strong>Pitch correction</strong> onto your scale.\nPress Play track below the device." },
       { title: "The meter", body: "The note it hears, how many cents it is off, and the note it pulls to.", box: [50, 137, 1497, 305] },
       { title: "Key and scale", body: "Choose the key on the keyboard, then chromatic, major or minor.", box: [62, 477, 594, 297] },
       { title: "Correction", body: "<strong>Retune speed</strong>: fast for the robotic snap, slow for a natural touch. Amount sets how strong.", box: [742, 477, 375, 273] },
@@ -949,7 +949,7 @@ export const DEVICES = {
       ["Confinement", "Amount, speed, mix"],
     ],
     tour: [
-      { title: "DOME", body: "A <strong>reverb under control</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "DOME", body: "A <strong>reverb under control</strong>.\nPress Play track below the device." },
       { title: "Substance", body: "The reverb: size, decay and tone.", box: [19, 103, 174, 115] },
       { title: "Confinement", body: "<strong>Duck</strong>, <strong>Crush</strong> or <strong>Gate</strong>, and how hard: amount, speed and mix.", box: [506, 103, 174, 167] },
       { title: "The specimen", body: "It swells with every hit and is squashed when the tail is held back.", box: [212, 12, 275, 273] },
@@ -979,7 +979,7 @@ export const DEVICES = {
       ["Audio", "Passes unchanged"],
     ],
     tour: [
-      { title: "CENTS", body: "A <strong>tuner that hears chords</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "CENTS", body: "A <strong>tuner that hears chords</strong>.\nPress Play track below the device." },
       { title: "The notes", body: "Up to six notes, each with its name, cents off and a wave that stands still when in tune.", box: [43, 33, 413, 352] },
       { title: "The chord", body: "The name of the chord you play.", box: [485, 34, 175, 86] },
       { title: "Ref", body: "Sets A4 from 415 to 465 Hz.", box: [535, 213, 75, 89] },
@@ -1008,7 +1008,7 @@ export const DEVICES = {
       ["Range", "Vintage, wide, bass"],
     ],
     tour: [
-      { title: "Rhythm Wah", body: "A <strong>wah</strong> you play, trigger or sequence.\nPick a loop below the device and press Play loop." },
+      { title: "Rhythm Wah", body: "A <strong>wah</strong> you play, trigger or sequence.\nPress Play track below the device." },
       { title: "The pedal", body: "Where the pedal stands right now, from heel to toe.", box: [23, 94, 680, 484] },
       { title: "Mode", body: "Manual, envelope, LFO or <strong>rhythm</strong>, with the frequency and the pedal position.", box: [1047, 16, 525, 62] },
       { title: "Controls", body: "Foot, wah voicing and range, the rhythm timing, how it reacts to playing, the LFO and levels.", box: [742, 106, 839, 472] },
@@ -1067,7 +1067,7 @@ export const DEVICES = {
       ["Floor", "Keeps noise below the threshold down"],
     ],
     tour: [
-      { title: "DUCKott", body: "A <strong>three-band compressor</strong> that works down and up.\nPick a loop below the device and press Play loop." },
+      { title: "DUCKott", body: "A <strong>three-band compressor</strong> that works down and up.\nPress Play track below the device." },
       { title: "Amount", body: "<strong>Amount</strong> sets how hard it works; time, up and down balance it; input and output set the levels.", box: [16, 72, 137, 713] },
       { title: "Three bands", body: "Low, mid and high, each with where it pushes down (pink) and lifts up (green).", box: [170, 75, 590, 521] },
       { title: "Per band", body: "Gain, on and solo for each band.", box: [176, 606, 534, 94] },
@@ -1129,7 +1129,7 @@ export const DEVICES = {
       ["Movement", "Vibrato amount and rate"],
     ],
     tour: [
-      { title: "Quasar", body: "A <strong>plate reverb</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "Quasar", body: "A <strong>plate reverb</strong>.\nPress Play track below the device." },
       { title: "The tail", body: "<strong>Decay</strong> sets how long the plate rings, pre-delay when it starts, damp how dark it gets.", box: [238, 225, 322, 116] },
       { title: "Diffusion", body: "Input and tank diffusion: from grainy single echoes to a smooth wash.", box: [64, 48, 193, 129] },
       { title: "Filters", body: "High pass and low pass in front of the reverb, 12 to 48 dB.", box: [64, 396, 193, 161] },
@@ -1163,7 +1163,7 @@ export const DEVICES = {
       ["Movement", "LFO on the delay time"],
     ],
     tour: [
-      { title: "Pulsar", body: "A <strong>stereo delay</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "Pulsar", body: "A <strong>stereo delay</strong>.\nPress Play track below the device." },
       { title: "Pre-delay", body: "Each side starts with its own pre-delay: a note value plus milliseconds, panned anywhere.", box: [33, 90, 220, 399] },
       { title: "Feedback delay", body: "The delay time of the loop, in note values plus milliseconds; <strong>rate</strong> and depth wobble it.", box: [285, 81, 176, 416] },
       { title: "Feedback", body: "How long the echoes go on, up to forever.", box: [570, 94, 179, 208] },
@@ -1196,7 +1196,7 @@ export const DEVICES = {
       ["Dynamics and drive", "Compressor with side chain, Tube, Crusher"],
     ],
     tour: [
-      { title: "Stompbox", body: "<strong>Twelve effect pedals</strong> in one device.\nPick a loop below the device, press Play loop and switch pedals." },
+      { title: "Stompbox", body: "<strong>Twelve effect pedals</strong> in one device.\nPress Play track below the device and switch pedals." },
       { title: "Switch pedals", body: "The arrows, a dot or a click on the name pick one of the <strong>twelve pedals</strong>.", box: [16, 8, 329, 101] },
       { title: "Controls", body: "Each pedal has its own knobs; double-click one to type a value.", box: [32, 114, 297, 204] },
       { title: "Footswitch", body: "Switches the pedal on and off; the light shows it.", box: [45, 473, 271, 173] },
@@ -1225,7 +1225,7 @@ export const DEVICES = {
       ["Output", "Dry/wet mix, oversampling"],
     ],
     tour: [
-      { title: "Waveshaper", body: "A <strong>waveshaper</strong>.\nPick a loop below the device, press Play loop and draw the curve." },
+      { title: "Waveshaper", body: "A <strong>waveshaper</strong>.\nPress Play track below the device and draw the curve." },
       { title: "The curve", body: "Input left to right, output bottom to top. <strong>Drag points</strong> to bend it; the sine shows the result on a wave.", box: [31, 24, 555, 567] },
       { title: "Pre-gain", body: "How far into the curve the sound reaches.", box: [37, 612, 69, 84] },
       { title: "Envelope", body: "Louder sound, or the side chain, pushes the <strong>drive</strong> further; sensitivity, attack and release shape it, invert turns it around.", box: [150, 612, 312, 116] },
@@ -1255,7 +1255,7 @@ export const DEVICES = {
       ["Output", "Gain and dry/wet mix"],
     ],
     tour: [
-      { title: "Helmholtz", body: "<strong>Five tuned resonators</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "Helmholtz", body: "<strong>Five tuned resonators</strong>.\nPress Play track below the device." },
       { title: "Filters", body: "Switch each of the five resonators on or off.", box: [91, 69, 546, 85] },
       { title: "Notes", body: "Drag a display up or down to pick the <strong>note</strong> it rings at.", box: [91, 184, 546, 48] },
       { title: "Tune, gain, pan", body: "Fine tune up to seven semitones, and each filter's level and place in the stereo field.", box: [88, 266, 553, 259] },
@@ -1285,7 +1285,7 @@ export const DEVICES = {
       ["Mix", "Dry to fully excited"],
     ],
     tour: [
-      { title: "Exciter", body: "A <strong>harmonic exciter</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "Exciter", body: "A <strong>harmonic exciter</strong>.\nPress Play track below the device." },
       { title: "Tone", body: "Only what lies <strong>above this frequency</strong> gets new harmonics; the lows stay as they are.", box: [67, 77, 115, 133] },
       { title: "Power", body: "Lifts the band before it is shaped, up to 8 dB.", box: [52, 217, 60, 78] },
       { title: "Mix", body: "From a hint of air to an edgy crunch.", box: [132, 217, 60, 78] },
@@ -1315,7 +1315,7 @@ export const DEVICES = {
       ["Display", "Transfer curve, input, reduction and output meters"],
     ],
     tour: [
-      { title: "Gravity", body: "A <strong>compressor</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "Gravity", body: "A <strong>compressor</strong>.\nPress Play track below the device." },
       { title: "Threshold", body: "Above this level the compressor starts to work; the bar shows the input, or the side chain when one is connected.", box: [13, 13, 151, 432] },
       { title: "Transfer curve", body: "How input level turns into output level; the meter on the left shows the <strong>gain reduction</strong>.", box: [167, 13, 470, 432] },
       { title: "Ratio and knee", body: "<strong>Ratio</strong> sets how hard it pushes down, knee how softly it starts, sensing whether it reacts to peaks or the average.", box: [13, 456, 312, 131] },
@@ -1347,7 +1347,7 @@ export const DEVICES = {
       ["Detector", "Peak to RMS"],
     ],
     tour: [
-      { title: "Quantum", body: "A <strong>four-band compressor</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "Quantum", body: "A <strong>four-band compressor</strong>.\nPress Play track below the device." },
       { title: "Crossovers", body: "Drag the three lines to set where the <strong>bands</strong> split; the spectrum shows the sound behind them.", box: [13, 13, 926, 310] },
       { title: "Spectrum", body: "Off, before or after the compressor.", box: [84, 13, 146, 27] },
       { title: "A band", body: "Threshold slider, ratio, knee, attack, release and makeup, with the band's <strong>gain reduction</strong> next to the slider.", box: [25, 339, 221, 336] },
@@ -1378,7 +1378,7 @@ export const DEVICES = {
       ["Output", "Gain with level meters"],
     ],
     tour: [
-      { title: "Curve", body: "A <strong>seven-band equalizer</strong>.\nPick a loop below the device, press Play loop and drag the handles." },
+      { title: "Curve", body: "A <strong>seven-band equalizer</strong>.\nPress Play track below the device and drag the handles." },
       { title: "The curve", body: "Drag a handle to move its band in <strong>frequency and gain</strong>; the line is the sum of all bands.", box: [11, 11, 775, 402] },
       { title: "Spectrum", body: "Shows the sound before (pre) or after (post) the EQ.", box: [80, 11, 149, 31] },
       { title: "Bands", body: "Each band's switch and values: low cut, low shelf, three peaks, high shelf and high cut. Drag a value or double-click to type.", box: [46, 434, 708, 132] },
@@ -1408,7 +1408,7 @@ export const DEVICES = {
       ["Output", "Dry/wet, gain and peak meters"],
     ],
     tour: [
-      { title: "Graphical EQ", body: "A <strong>two-band stereo equalizer</strong>.\nPick a loop below the device, press Play loop and drag the handles." },
+      { title: "Graphical EQ", body: "A <strong>two-band stereo equalizer</strong>.\nPress Play track below the device and drag the handles." },
       { title: "The curve", body: "Drag a handle to move its band in <strong>frequency and gain</strong>; one line per channel.", box: [15, 11, 776, 402] },
       { title: "First band", body: "Gain, frequency and width (Q); <strong>pan</strong> moves the boost to one side and the cut to the other.", box: [19, 432, 348, 149] },
       { title: "Second band", body: "The same for the second band.", box: [444, 432, 348, 149] },
@@ -1440,7 +1440,7 @@ export const DEVICES = {
       ["Side chain", "Another track can drive the filter"],
     ],
     tour: [
-      { title: "Auto Filter", body: "An <strong>envelope filter</strong>.\nPick a loop below the device and press Play loop." },
+      { title: "Auto Filter", body: "An <strong>envelope filter</strong>.\nPress Play track below the device." },
       { title: "Display", body: "The cutoff moving with the sound, over a live spectrum.", box: [12, 12, 577, 283] },
       { title: "Spectrum", body: "Off, before or after the filter.", box: [395, 12, 145, 27] },
       { title: "Envelope", body: "Above the <strong>threshold</strong> the filter moves; attack, hold and release shape how.", box: [12, 306, 165, 282] },
@@ -1697,7 +1697,7 @@ export const DEVICES = {
       ["Reverb", "Spring"],
     ],
     tour: [
-      { title: "Tape Echo", body: "A <strong>tape echo</strong> with spring reverb.\nPick a loop below the device and press Play loop." },
+      { title: "Tape Echo", body: "A <strong>tape echo</strong> with spring reverb.\nPress Play track below the device." },
       { title: "Mode", body: "Twelve settings: which playback heads sound, with or without the <strong>spring reverb</strong>.", box: [451, 26, 335, 309] },
       { title: "Echo", body: "Repeat rate and intensity set speed and feedback; turned up far it self-oscillates. Echo and reverb volume.", box: [863, 71, 644, 193] },
       { title: "Tape", body: "The VU meter and the heads that are playing.", box: [71, 45, 348, 322] },
@@ -1720,7 +1720,7 @@ export const DEVICES = {
     about: [
       "The vocoder splits a voice into bands and imposes their movement on a carrier, the robot voice of 70s and 80s electronic music. The voice shapes the sound; the carrier decides what it sounds like.",
       "The carrier can be the built-in synth playing a note or a chord in the chosen key, noise for whispers, MIDI notes or an external input. Choose from 8 to 32 bands, shift the formants, add ensemble, glide and breath, and freeze a vowel to hold it.",
-      "Sibilance and brightness keep the words intelligible. Try it on the spoken loop first, then on drums for talking rhythms.",
+      "Sibilance and brightness keep the words intelligible. Try it on the spoken vocal first, then on drums for talking rhythms.",
     ],
     specs: [
       ["Bands", "8 to 32"],
@@ -1729,7 +1729,7 @@ export const DEVICES = {
       ["Clarity", "Sibilance, brightness"],
     ],
     tour: [
-      { title: "Vocoder", body: "A <strong>channel vocoder</strong> that makes a synth talk.\nPress Play loop to hear the spoken vocal." },
+      { title: "Vocoder", body: "A <strong>channel vocoder</strong> that makes a synth talk.\nPress Play track below the device to hear the spoken vocal." },
       { title: "Bands", body: "The level of every band of the voice, over the keyboard the carrier plays.", box: [52, 142, 1497, 332] },
       { title: "Carrier", body: "What talks: the synth <strong>following the voice</strong>, a chord, noise for whispers, an external input or MIDI notes; with wave and octave.", box: [52, 502, 490, 251] },
       { title: "Key and harmony", body: "The key and scale the carrier snaps to, and what it plays: one note, octaves, fifths, a triad, sevenths or wide.", box: [564, 502, 470, 238] },
@@ -1857,10 +1857,10 @@ export const TUTORIALS = {
     device: "vocoder",
     title: "Vocoder tutorial: make a synth talk, free in your browser",
     query: "free vocoder tutorial",
-    lede: "A vocoder lays the shape of a voice over a synth, the robot voice of electronic music since the 1970s. Try it with a spoken loop and learn what each part does.",
+    lede: "A vocoder lays the shape of a voice over a synth, the robot voice of electronic music since the 1970s. Try it with a spoken vocal and learn what each part does.",
     params: { Carrier: 0, Key: 1, Scale: 2, Chord: 3, Bands: 9, Freeze: 14, Sibilance: 15, Bright: 16 },
     steps: [
-      ["Play the spoken loop", "Press Play loop: the voice is the modulator, and the built-in synth is the carrier that talks."],
+      ["Play the spoken vocal", "Press Play track below the vocoder: the voice is the modulator, and the built-in synth is the carrier that talks."],
       ["Choose the carrier", "<strong>Voice</strong> lets the synth follow the pitch of the voice, <strong>Chord</strong> plays a chord in the key you set, <strong>Noise</strong> turns it into a whisper.", { Carrier: 1 }],
       ["Set the key", "Pick a key and scale and how many notes the carrier plays: one, octaves, fifths, a triad, sevenths or wide.", { Key: 9, Scale: 2, Chord: 4 }],
       ["Choose the bands", "More bands make the words clearer, fewer bands make the sound more robotic. 16 to 24 is a good start.", { Bands: 2 }],

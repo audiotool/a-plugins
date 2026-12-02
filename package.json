@@ -8,7 +8,7 @@
     "build": "node scripts/build.mjs",
     "samples": "node scripts/samples.mjs",
     "templates": "node scripts/templates.mjs",
-    "test": "node scripts/test-routing.mjs",
+    "test": "node scripts/test-routing.mjs && node --test player/*.test.js",
     "serve": "python3 -m http.server 8095 --bind 127.0.0.1 --directory site"
   },
   "devDependencies": {
