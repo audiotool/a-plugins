@@ -3,6 +3,7 @@
 // all-plugins page, and the conversions for analytics (dataLayer, read by Audiotool's tag manager).
 
 const LIKES = "aplugins.likes";
+const LIKE_TIP = "aplugins.likes.tip";
 const SCOPE = "aplugins.menu.scope";
 const TOKENS = "aplugins.audiotool.tokens";
 const RPC = "https://rpc.audiotool.com";
@@ -55,6 +56,9 @@ async function syncLike(plugin, on) {
   }
 }
 
+/** Site ids of the liked plugins. */
+const likedIds = () => new Set(Object.values(likes).filter((v) => typeof v === "string"));
+
 function paintLikes(scope = document) {
   for (const b of scope.querySelectorAll("[data-like]")) {
     const on = !!likes[b.dataset.like];
@@ -63,6 +67,30 @@ function paintLikes(scope = document) {
     const label = b.querySelector(".like-n");
     if (label) label.textContent = n ? String(n) : "";
   }
+  const liked = likedIds();
+  for (const menu of document.querySelectorAll(".nav-menu")) {
+    const link = menu.querySelector(".nav-menu-liked");
+    if (!link) continue;
+    const n = [...menu.querySelectorAll(".nav-menu-list a[data-id]")].filter((a) => liked.has(a.dataset.id)).length;
+    link.hidden = !n;
+    link.querySelector("span").textContent = `(${n})`;
+  }
+  for (const s of document.querySelectorAll(".catalog-bar .liked-n")) s.textContent = liked.size ? `(${liked.size})` : "";
+}
+
+/** The first like tells once where it went: this browser only, until Audiotool's sign-in reaches this site. */
+function likeTip() {
+  if (read(LIKE_TIP, false)) return;
+  write(LIKE_TIP, true);
+  const base = document.querySelector(".nav-search")?.dataset.base ?? "";
+  const tip = document.createElement("div");
+  tip.className = "like-tip";
+  tip.setAttribute("role", "status");
+  tip.innerHTML = `<span>Saved in this browser. Find your likes under <a href="${base}plugins/?scope=liked">All plugins → Liked</a>.</span><button type="button" aria-label="Close">×</button>`;
+  document.body.append(tip);
+  const close = () => tip.remove();
+  tip.querySelector("button").addEventListener("click", close);
+  setTimeout(close, 8000);
 }
 
 document.addEventListener("click", (e) => {
@@ -76,6 +104,7 @@ document.addEventListener("click", (e) => {
   write(LIKES, likes);
   paintLikes();
   if (document.querySelector(".catalog-grid")) applyCatalog();
+  if (on) likeTip();
   syncLike(plugin, on);
   track({ event: "plugin_like", plugin: b.dataset.likeId, liked: on });
 });
@@ -95,7 +124,21 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   write(SCOPE, b.dataset.scope);
   paintScope();
+  paintCue(b.closest(".nav-menu"));
 });
+
+/** The fade at the bottom of a menu list that scrolls, with how many entries are below it. */
+function paintCue(menu) {
+  const list = menu?.querySelector(".nav-menu-list");
+  const cue = list?.querySelector(".nav-menu-cue");
+  if (!cue || !menu.open) return;
+  const bottom = list.scrollTop + list.clientHeight;
+  const below = [...list.querySelectorAll("a[data-id]")].filter((a) => a.offsetParent && a.offsetTop + a.offsetHeight / 2 > bottom);
+  cue.hidden = !below.length;
+  cue.textContent = below.length ? `+${below.length} more ↓` : "";
+}
+document.addEventListener("toggle", (e) => e.target.matches?.(".nav-menu") && paintCue(e.target), true);
+document.addEventListener("scroll", (e) => e.target instanceof Element && e.target.matches(".nav-menu-list") && paintCue(e.target.closest(".nav-menu")), true);
 document.addEventListener("click", (e) => {
   const inside = e.target instanceof Element ? e.target.closest("details.nav-menu") : null;
   for (const d of document.querySelectorAll("details.nav-menu[open]")) if (d !== inside) d.open = false;
@@ -108,27 +151,51 @@ document.addEventListener("keydown", (e) => {
 
 let index = null;
 const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const catsOf = (form) => {
+  try {
+    return JSON.parse(form.dataset.cats || "[]");
+  } catch {
+    return [];
+  }
+};
 function loadIndex(form) {
+  const cats = Object.fromEntries(catsOf(form));
   index ??= fetch(new URL(form.dataset.index, location.href))
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-    .then((list) => list.map((p) => ({ ...p, n: fold(p.name), t: p.tags.map(fold), k: fold(p.kind), d: fold(p.text) })))
+    .then((list) => list.map((p) => ({ ...p, n: fold(p.name), a: (p.alias ?? []).flatMap((a) => [fold(a), ...fold(a).split(/\s+/)]), t: p.tags.map(fold), k: fold(p.kind), c: fold(cats[p.cat] ?? ""), d: fold(p.text) })))
     .catch(() => ((index = null), []));
   return index;
 }
-/** Every word has to match somewhere; a hit in the name counts most, then tags, the kind, the description. */
+/** Below this a word matched only in the description. */
+const STRONG = 20;
+/** Every word has to match somewhere; a hit in the name or an alias (808, rhodes) counts most, then tags, the kind,
+ *  the description. `weak` is a hit that some word reaches only through the description. */
 function score(p, words) {
   let total = 0;
+  let weak = false;
   for (const w of words) {
+    // One or two letters ("ep") only count at the start of a name, alias or tag, never inside a word.
+    const inside = w.length > 2;
+    const inCat = inside && p.c.includes(w);
     const s = Math.max(
-      p.n.startsWith(w) ? 100 : p.n.includes(w) ? 60 : 0,
-      p.t.some((t) => t === w) ? 45 : p.t.some((t) => t.includes(w)) ? 30 : 0,
-      p.k.includes(w) ? 20 : 0,
-      new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(p.d) ? 10 : p.d.includes(w) ? 4 : 0,
+      p.n.startsWith(w) ? 100 : inside && p.n.includes(w) ? 60 : 0,
+      p.a.includes(w) ? 90 : w.length > 1 && p.a.some((a) => a.startsWith(w)) ? 50 : 0,
+      p.t.some((t) => t === w) ? 45 : p.t.some((t) => (inside ? t.includes(w) : t.startsWith(w))) ? 30 : 0,
+      inside && p.k.includes(w) ? 20 : 0,
+      inCat ? 20 : 0,
+      new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(p.d) ? 10 : inside && p.d.includes(w) ? 4 : 0,
     );
-    if (!s) return 0;
-    total += s;
+    if (!s) return { s: 0, weak };
+    if (s < STRONG) weak = true;
+    total += s + (inCat ? 15 : 0);
   }
-  return total;
+  return { s: total, weak };
+}
+/** Categories to offer when nothing matches: those whose name starts like a word of the query, else the big ones. */
+function suggestCats(form, words) {
+  const cats = catsOf(form);
+  const near = cats.filter(([, label]) => fold(label).split(/[\s,]+/).some((l) => l.length > 2 && l !== "and" && words.some((w) => w.length > 2 && (l.startsWith(w.slice(0, 3)) || w.startsWith(l.slice(0, 3))))));
+  return near.length ? near.slice(0, 3) : cats.filter(([c]) => ["synth", "drums", "keys", "space"].includes(c));
 }
 const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function closeSearch(form) {
@@ -145,20 +212,28 @@ async function runSearch(form) {
   if (!words.length) return closeSearch(form);
   const all = await loadIndex(form);
   if (fold(input.value).split(/\s+/).filter(Boolean).join(" ") !== words.join(" ")) return;
-  const hits = all
-    .map((p) => ({ p, s: score(p, words) }))
+  let hits = all
+    .map((p) => ({ p, ...score(p, words) }))
     .filter((h) => h.s)
-    .sort((a, b) => b.s - a.s || a.p.name.localeCompare(b.p.name))
-    .slice(0, 8);
+    .sort((a, b) => b.s - a.s || a.p.name.localeCompare(b.p.name));
+  // Plugins that only mention a word in their text are noise once enough plugins match it by name, alias, tag or kind.
+  if (hits.filter((h) => !h.weak).length >= 3) hits = hits.filter((h) => !h.weak);
+  hits = hits.slice(0, 8);
   const base = form.dataset.base;
+  const browse = () => {
+    const cats = suggestCats(form, words);
+    return `<li class="nav-search-empty">No plugin matches “${escHtml(input.value.trim())}”.${cats.length ? ` Browse ${cats.map(([c, label]) => `<a href="${base}plugins/?scope=all&amp;cat=${c}">${escHtml(label)}</a>`).join(", ")} →` : ""}</li>`;
+  };
+  const firstWeak = hits.findIndex((h) => h.weak);
+  const mentions = firstWeak > 0 ? `<li role="presentation" class="nav-search-group">Mentions “${escHtml(input.value.trim())}”</li>` : "";
   list.innerHTML = hits.length
     ? hits
         .map(
           ({ p }, i) =>
-            `<li role="option" id="search-hit-${i}" aria-selected="false"><a href="${base}${p.id}/" data-spa data-id="${p.id}" tabindex="-1"><img src="${base}media/covers/${p.id}.webp" alt="" width="32" height="32" /><span><b>${escHtml(p.name)}</b><small>${escHtml(p.kind)} by ${escHtml(p.author)}</small></span></a></li>`,
+            `${i === firstWeak ? mentions : ""}<li role="option" id="search-hit-${i}" aria-selected="false"><a href="${base}${p.id}/" data-spa data-id="${p.id}" tabindex="-1"><img src="${base}media/covers/${p.id}.webp" alt="" width="32" height="32" /><span><b>${escHtml(p.name)}</b><small>${escHtml(p.kind)} by ${escHtml(p.author)}</small></span></a></li>`,
         )
         .join("")
-    : `<li class="nav-search-empty">No plugin matches “${escHtml(input.value.trim())}”</li>`;
+    : browse();
   list.hidden = false;
   input.setAttribute("aria-expanded", "true");
   input.removeAttribute("aria-activedescendant");
@@ -221,24 +296,28 @@ document.addEventListener("click", (e) => {
   for (const f of document.querySelectorAll(".nav-search")) if (f !== form) closeSearch(f);
   const hit = e.target instanceof Element ? e.target.closest(".nav-search-results a") : null;
   if (hit && form) {
-    if (e.isTrusted) track({ event: "search_select", search_term: form.querySelector("input").value.trim(), plugin: hit.dataset.id });
+    if (e.isTrusted && hit.dataset.id) track({ event: "search_select", search_term: form.querySelector("input").value.trim(), plugin: hit.dataset.id });
     closeSearch(form);
   }
 });
 
 // --- all plugins: show, type, sort ---------------------------------------------------------------------------------
 
-const state = { scope: "featured", type: "", sort: "" };
+const state = { scope: "featured", type: "", cat: "", sort: "" };
+const catOption = (c) => (c ? document.querySelector(`.catalog-bar [data-cat] option[value="${CSS.escape(c)}"]`) : null);
 function readQuery() {
   const q = new URLSearchParams(location.search);
-  state.scope = ["featured", "all"].includes(q.get("scope")) ? q.get("scope") : q.get("sort") || q.get("type") ? "all" : "featured";
+  state.scope = ["featured", "all", "liked"].includes(q.get("scope")) ? q.get("scope") : q.get("sort") || q.get("type") || q.get("cat") ? "all" : "featured";
   state.type = ["instrument", "effect"].includes(q.get("type")) ? q.get("type") : "";
+  state.cat = catOption(q.get("cat")) ? q.get("cat") : "";
+  if (state.cat) state.type = catOption(state.cat).dataset.catType;
   state.sort = ["newest", "popular", "name"].includes(q.get("sort")) ? q.get("sort") : "";
 }
 function writeQuery() {
   const q = new URLSearchParams();
   if (state.scope !== "featured") q.set("scope", state.scope);
   if (state.type) q.set("type", state.type);
+  if (state.cat) q.set("cat", state.cat);
   if (state.sort) q.set("sort", state.sort);
   const s = q.toString();
   history.replaceState(history.state, "", `${location.pathname}${s ? `?${s}` : ""}`);
@@ -253,34 +332,52 @@ function applyCatalog() {
     popular: (a, b) => b.dataset.likes - a.dataset.likes || a.dataset.order - b.dataset.order,
     name: (a, b) => a.dataset.name.localeCompare(b.dataset.name),
   }[state.sort];
+  const liked = likedIds();
   let shown = 0;
   for (const c of cards.sort(by)) {
-    const ok = (state.scope === "all" || (state.scope === "featured" && c.dataset.featured === "true")) && (!state.type || c.dataset.type === state.type);
+    const inScope = state.scope === "all" || (state.scope === "featured" ? c.dataset.featured === "true" : liked.has(c.dataset.id));
+    const ok = inScope && (!state.type || c.dataset.type === state.type) && (!state.cat || c.dataset.category === state.cat);
     c.hidden = !ok;
     if (ok) shown++;
     grid.append(c);
   }
   for (const b of document.querySelectorAll(".catalog-bar [data-scope]")) b.setAttribute("aria-pressed", String(b.dataset.scope === state.scope));
   for (const b of document.querySelectorAll(".catalog-bar [data-type]")) b.setAttribute("aria-pressed", String(b.dataset.type === state.type));
+  const cat = document.querySelector(".catalog-bar [data-cat]");
+  if (cat) cat.value = state.cat;
   const select = document.querySelector(".catalog-bar [data-sort]");
   if (select) select.value = state.sort;
+  // "Featured effects 13", "All drum machines 9", "Liked plugins 2".
+  const what = state.cat ? catOption(state.cat).dataset.plural : { instrument: "instruments", effect: "effects" }[state.type] ?? "plugins";
+  const title = `${{ featured: "Featured", all: "All", liked: "Liked" }[state.scope]} ${what}`;
+  const head = document.querySelector(".catalog-title");
+  if (head) head.textContent = title;
   const count = document.querySelector(".catalog-count");
-  if (count) count.textContent = `${shown} plugin${shown === 1 ? "" : "s"}`;
-  const empty = document.querySelector(".catalog-empty");
-  if (empty) empty.hidden = shown > 0;
+  if (count) count.textContent = String(shown);
+  const status = document.querySelector("[data-catalog-status]");
+  if (status) status.textContent = `${title}: ${shown}`;
+  for (const p of document.querySelectorAll(".catalog-empty")) p.hidden = shown > 0 || (p.dataset.empty === "liked") !== (state.scope === "liked" && !liked.size);
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest?.(".catalog-bar [data-scope], .catalog-bar [data-type]");
   if (!b) return;
   if (b.dataset.scope !== undefined) state.scope = b.dataset.scope;
-  else state.type = b.dataset.type;
+  else {
+    state.type = b.dataset.type;
+    if (state.cat && catOption(state.cat).dataset.catType !== state.type) state.cat = "";
+  }
   writeQuery();
   applyCatalog();
 });
 document.addEventListener("change", (e) => {
-  if (!e.target.matches?.(".catalog-bar [data-sort]")) return;
-  state.sort = e.target.value;
-  if (state.sort && state.scope === "featured") state.scope = "all";
+  if (e.target.matches?.(".catalog-bar [data-cat]")) {
+    state.cat = e.target.value;
+    if (state.cat) state.type = catOption(state.cat).dataset.catType;
+    if (state.cat && state.scope === "featured") state.scope = "all";
+  } else if (e.target.matches?.(".catalog-bar [data-sort]")) {
+    state.sort = e.target.value;
+    if (state.sort && state.scope === "featured") state.scope = "all";
+  } else return;
   writeQuery();
   applyCatalog();
 });
