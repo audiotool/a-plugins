@@ -27,6 +27,31 @@ export const EFFECTS = ["teeth", "bside", "xystereo", "tape", "hum", "atlas", "d
 export const MORE_INSTRUMENTS = ["tonematrix", "beatbox9", "bassline"];
 export const MORE_EFFECTS = ["quasar", "pulsar", "stompbox", "gravity", "quantum", "curve", "graphical-eq", "auto-filter", "waveshaper", "helmholtz", "exciter"];
 
+/** Names visitors search for that a device's own text doesn't use: the classics it is modelled on, nicknames. */
+export const ALIASES = {
+  beatbox8: ["808", "tr-808", "tr808"],
+  bd8: ["808", "kick", "sub"],
+  beatbox9: ["909", "tr-909", "tr909"],
+  bassline: ["303", "tb-303", "tb303", "acid"],
+  bassmaschine: ["303", "tb-303", "tb303"],
+  lmdrum: ["linndrum", "linn", "lm-1"],
+  "nitida-keys": ["rhodes", "ep", "e-piano", "epiano", "electric piano", "wurlitzer", "wurli", "clav", "clavinet"],
+  "nitida-organ": ["hammond", "b3", "b-3", "leslie"],
+  "rotary-speaker": ["leslie"],
+  "model-d": ["moog", "minimoog"],
+  "juniz-8": ["juno"],
+  opal: ["dx7", "dx-7"],
+  sid: ["c64", "commodore"],
+  caticom: ["gameboy", "nes", "8bit", "8-bit"],
+  "76-compressor": ["1176"],
+  "leveling-amplifier": ["la-2a", "la2a"],
+  "g-bus-compressor": ["ssl"],
+  "program-equalizer": ["pultec"],
+  "pitch-tuner": ["autotune", "auto-tune"],
+  "horst-formant-filter": ["talkbox"],
+  tempc: ["mpc"],
+};
+
 /** Loops the effect pages play through the effect (scripts/samples.mjs renders them to site/media/loops/<id>.m4a). */
 export const LOOPS = {
   drums: "Drum loop",

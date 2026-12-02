@@ -98,6 +98,9 @@ body { font-size: 16px; }
 .nav-search-results b { overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .nav-search-results small { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .nav-search-empty { padding: 10px 8px; color: var(--muted); font-size: 13px; }
+.nav-search-empty a { display: inline; padding: 0; color: var(--color-brand-130); text-decoration: underline; }
+.nav-search-empty a:hover { background: none; color: var(--color-brand-140); }
+.nav-search-group { margin-top: 4px; padding: 8px 8px 4px; border-top: 1px solid var(--color-gray-80); color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
 .nav-menus { display: flex; gap: 6px; }
 .nav-menu { position: relative; }
 .nav-menu summary { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 6px; background: var(--color-gray-60); font-size: 13px; font-weight: 500; color: var(--color-gray-120); cursor: pointer; list-style: none; user-select: none; }
@@ -230,11 +233,19 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* The menus open a panel: featured or all at the top, the list, the way to sorting at the bottom. */
-.nav-menu-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; display: grid; gap: 6px; width: max-content; max-width: min(560px, calc(100vw - 32px)); padding: 6px; border: 1px solid var(--color-gray-80); border-radius: 8px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); }
-.nav-menu-panel .nav-menu-list { position: static; max-height: min(60vh, 560px); padding: 0; border: 0; box-shadow: none; max-width: none; }
+.nav-menu-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: min(560px, calc(100vw - 32px)); padding: 6px; border: 1px solid var(--color-gray-80); border-radius: 8px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); }
+.nav-menu-panel .nav-menu-list { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; max-width: none; max-height: min(60vh, 560px); padding: 0; border: 0; box-shadow: none; }
 .nav-menu:not(.show-all) .nav-menu-list [data-all] { display: none; }
-.nav-menu-more { padding: 8px; border-top: 1px solid var(--color-gray-80); color: var(--color-brand-130); font-size: 13px; text-decoration: none; }
-.nav-menu-more:hover { color: var(--color-brand-140); }
+.nav-menu-divider { grid-column: 1 / -1; margin: 6px 0 2px; padding: 8px 8px 4px; border-top: 1px solid var(--color-gray-80); color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.nav-menu-cue { position: sticky; bottom: 0; grid-column: 1 / -1; margin-top: -36px; padding: 28px 8px 6px; background: linear-gradient(to bottom, transparent, var(--color-gray-60) 70%); color: var(--muted); font-size: 12px; text-align: center; pointer-events: none; }
+.nav-menu-cue[hidden] { display: none; }
+.nav-menu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-top: 1px solid var(--color-gray-80); }
+.nav-menu-more,
+.nav-menu-liked { padding: 8px; color: var(--color-brand-130); font-size: 13px; text-decoration: none; }
+.nav-menu-liked { color: #ff5c7a; }
+.nav-menu-liked[hidden] { display: none; }
+.nav-menu-more:hover,
+.nav-menu-liked:hover { color: var(--color-brand-140); }
 .scope,
 .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--color-gray-40); justify-self: start; }
 .scope button,
@@ -257,9 +268,13 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 .pcard-link { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; padding: 10px 44px 10px 10px; color: inherit; text-decoration: none; }
 .pcard-link img { flex: none; width: 56px; height: 56px; border-radius: 8px; }
 .pcard-text { display: grid; gap: 2px; min-width: 0; }
-.pcard-name { margin: 0; overflow: hidden; font-size: 16px; font-weight: 500; letter-spacing: 0; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.pcard-name { display: -webkit-box; margin: 0; overflow: hidden; font-size: 16px; font-weight: 500; letter-spacing: 0; line-height: 1.25; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .pcard-kind,
 .pcard-note { overflow: hidden; color: var(--muted); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+/* The maker gives way before the kind. */
+.pcard-kind { display: flex; min-width: 0; }
+.pcard-kind > span:first-child { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.pcard-by { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .pcard-note { color: var(--accent); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
 .pcard .like { position: absolute; top: 6px; right: 6px; }
 
@@ -272,6 +287,10 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 .like-btn { min-width: 0; height: 36px; padding: 0 14px; color: var(--color-gray-130); font-size: 14px; }
 .like-btn.like[aria-pressed="true"] { color: #ff5c7a; }
 .like-n:empty { display: none; }
+.like-tip { position: fixed; z-index: 50; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); padding: 10px 10px 10px 16px; border: 1px solid var(--color-gray-80); border-radius: 10px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); color: var(--text); font-size: 14px; transform: translateX(-50%); }
+.like-tip a { color: var(--color-brand-130); }
+.like-tip button { flex: none; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: inherit; font-size: 18px; cursor: pointer; }
+.like-tip button:hover { background: var(--color-gray-80); color: var(--text); }
 
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .section-more { color: var(--color-brand-130); font-size: 14px; text-decoration: none; white-space: nowrap; }
@@ -344,7 +363,8 @@ main section + section { margin-top: 56px; }
 .catalog-bar { position: sticky; top: 54px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; padding: 10px 0; background: var(--color-gray-20); }
 .sort { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 .sort select { height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--color-gray-60); color: var(--text); font: inherit; font-size: 13px; }
-.catalog-count { margin-left: auto; color: var(--faint); font-family: var(--mono); font-size: 12px; }
+.catalog-count { color: var(--faint); font-family: var(--mono); font-size: 0.5em; letter-spacing: 0; vertical-align: middle; }
+.liked-n { color: var(--muted); }
 .catalog-empty { margin: 32px 0; color: var(--muted); }
 .catalog .pcard-name { font-size: 16px; }
 
