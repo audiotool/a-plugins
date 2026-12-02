@@ -9,7 +9,7 @@
 // `local` plays an .fmx from disk (a path from the repo root) that is not in the registry yet; `state` is its custom
 // state at the start. `values` (parameter name → plain value) override parameter defaults in the start sound.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 export const ORIGIN = "https://audiotool.github.io/a-plugins";
 /** Origins Audiotool's sign-in may return to (redirect addresses of the app 83100fb3, any port on 127.0.0.1). The
@@ -44,9 +44,11 @@ function tonematrixState(steps) {
   return { p, s: 0 };
 }
 
-/** The custom state of a local device's factory preset (its patterns), to start the page with. */
+/** The custom state of a local device's factory preset (its patterns), to start the page with. Without the native-nxs
+ *  checkout next to this repo there is none; only `build.mjs --pages` runs like that (scripts/model.mjs). */
 function presetState(dir, index) {
-  return JSON.parse(readFileSync(new URL(`../../native-nxs/${dir}/presets.json`, import.meta.url), "utf8")).presets[index].state;
+  const file = new URL(`../../native-nxs/${dir}/presets.json`, import.meta.url);
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).presets[index].state : undefined;
 }
 
 export const DEVICES = {

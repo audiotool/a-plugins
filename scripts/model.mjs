@@ -143,6 +143,12 @@ const curatedIds = new Set(Object.keys(DEVICES));
 
 const more = [...MORE_INSTRUMENTS, ...MORE_EFFECTS];
 
+let built = null;
+const lastBuild = () => (built ??= (() => {
+  const file = join(repoRoot, "site", "play", "build.json");
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).devices ?? {} : {};
+})());
+
 /** All devices: featured first in their menu order, then Audiotool's own unfeatured ones, then the rest by likes. */
 export const ALL = {};
 for (const id of [...featured, ...more]) ALL[id] = DEVICES[id];
@@ -160,6 +166,12 @@ for (const [id, d] of Object.entries(ALL)) {
   // new asset.
   if (d.local) {
     const file = resolve(repoRoot, d.local);
+    if (!existsSync(file)) {
+      // No native-nxs checkout beside this repo: the asset of the last build, enough for `build.mjs --pages`.
+      d.presetsFile = null;
+      d.asset = lastBuild()[id]?.asset ?? null;
+      continue;
+    }
     const hash = createHash("sha1").update(readFileSync(file));
     d.presetsFile = join(dirname(file), "presets.json");
     if (existsSync(d.presetsFile)) hash.update(readFileSync(d.presetsFile));
