@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "DUCKflock",
-      "body": "DUCKflock. Listens to what just played and plays it back as a cloud of grains, in key, and on the beat when you ask.\nPick a loop below the device and press Play loop.",
+      "body": "DUCKflock. Listens to what just played and plays it back as a cloud of grains, in key, and on the beat when you ask.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "duckflock/0.webp",
       "hole": null

@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "DUCKbloom",
-      "body": "DUCKbloom. A reverb and a delay in one device, and the wet sound blooms open after the note.\nPick a loop below the device and press Play loop.",
+      "body": "DUCKbloom. A reverb and a delay in one device, and the wet sound blooms open after the note.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "duckbloom/0.webp",
       "hole": null

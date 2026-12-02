@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Quantum",
-      "body": "A <strong>four-band compressor</strong>.\nPick a loop below the device and press Play loop.",
+      "body": "A <strong>four-band compressor</strong>.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "quantum/0.webp",
       "hole": null

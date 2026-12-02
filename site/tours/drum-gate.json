@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Drum Gate",
-      "body": "A noise gate built for drums: it opens for the hit and closes before the spill from the rest of the kit gets in.\nPick a loop below the device and press Play loop.",
+      "body": "A noise gate built for drums: it opens for the hit and closes before the spill from the rest of the kit gets in.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "drum-gate/0.webp",
       "hole": null

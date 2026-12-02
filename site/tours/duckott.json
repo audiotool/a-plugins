@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "DUCKott",
-      "body": "A <strong>three-band compressor</strong> that works down and up.\nPick a loop below the device and press Play loop.",
+      "body": "A <strong>three-band compressor</strong> that works down and up.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "duckott/0.webp",
       "hole": null

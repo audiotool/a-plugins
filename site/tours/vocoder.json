@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Vocoder",
-      "body": "A <strong>channel vocoder</strong> that makes a synth talk.\nPlay the spoken loop below the device.",
+      "body": "A <strong>channel vocoder</strong> that makes a synth talk.\nPress Play track below the device to hear the spoken vocal.",
       "viewLabel": "Overview",
       "image": "vocoder/0.webp",
       "hole": null

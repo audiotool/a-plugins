@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Tape Echo",
-      "body": "A <strong>tape echo</strong> with spring reverb.\nPick a loop below the device and press Play loop.",
+      "body": "A <strong>tape echo</strong> with spring reverb.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "tape-echo/0.webp",
       "hole": null

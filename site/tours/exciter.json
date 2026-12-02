@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Exciter",
-      "body": "A <strong>harmonic exciter</strong>.\nPick a loop below the device and press Play loop.",
+      "body": "A <strong>harmonic exciter</strong>.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "exciter/0.webp",
       "hole": null

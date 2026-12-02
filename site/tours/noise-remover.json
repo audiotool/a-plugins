@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Noise Remover",
-      "body": "<strong>Noise reduction</strong> that learns the noise first.\nPick a loop below the device and press Play loop.",
+      "body": "<strong>Noise reduction</strong> that learns the noise first.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "noise-remover/0.webp",
       "hole": null

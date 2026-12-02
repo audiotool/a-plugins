@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Pitch Tuner",
-      "body": "<strong>Pitch correction</strong> onto your scale.\nPick a loop below the device and press Play loop.",
+      "body": "<strong>Pitch correction</strong> onto your scale.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "pitch-tuner/0.webp",
       "hole": null

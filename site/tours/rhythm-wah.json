@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Rhythm Wah",
-      "body": "A <strong>wah</strong> you play, trigger or sequence.\nPick a loop below the device and press Play loop.",
+      "body": "A <strong>wah</strong> you play, trigger or sequence.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "rhythm-wah/0.webp",
       "hole": null

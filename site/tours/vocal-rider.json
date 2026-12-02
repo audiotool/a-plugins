@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Vocal Rider",
-      "body": "An automatic level rider that does what an engineer does with a fader: it turns a vocal up when it gets quiet and down when it gets loud, before any compressor touches it.\nPick a loop below the device and press Play loop.",
+      "body": "An automatic level rider that does what an engineer does with a fader: it turns a vocal up when it gets quiet and down when it gets loud, before any compressor touches it.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "vocal-rider/0.webp",
       "hole": null

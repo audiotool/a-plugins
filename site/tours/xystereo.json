@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "XY Stereo",
-      "body": "A <strong>stereo tool with an XY oscilloscope</strong>.\nPick a loop below the device and press Play loop, then change the width.",
+      "body": "A <strong>stereo tool with an XY oscilloscope</strong>.\nPress Play track below the device, then change the width.",
       "viewLabel": "Overview",
       "image": "xystereo/0.webp",
       "hole": null

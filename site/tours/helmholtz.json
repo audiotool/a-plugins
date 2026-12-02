@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Helmholtz",
-      "body": "<strong>Five tuned resonators</strong>.\nPick a loop below the device and press Play loop.",
+      "body": "<strong>Five tuned resonators</strong>.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "helmholtz/0.webp",
       "hole": null

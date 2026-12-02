@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Graphical EQ",
-      "body": "A <strong>two-band stereo equalizer</strong>.\nPick a loop below the device, press Play loop and drag the handles.",
+      "body": "A <strong>two-band stereo equalizer</strong>.\nPress Play track below the device and drag the handles.",
       "viewLabel": "Overview",
       "image": "graphical-eq/0.webp",
       "hole": null

@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "G Bus Compressor",
-      "body": "A bus compressor in the spirit of the compressor built into the large-format mixing consoles of the 1980s, the famous glue on countless mixes.\nPick a loop below the device and press Play loop.",
+      "body": "A bus compressor in the spirit of the compressor built into the large-format mixing consoles of the 1980s, the famous glue on countless mixes.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "g-bus-compressor/0.webp",
       "hole": null

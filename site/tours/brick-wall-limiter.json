@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Brick Wall Limiter",
-      "body": "A transparent limiter that sets a ceiling and makes sure nothing ever crosses it.\nPick a loop below the device and press Play loop.",
+      "body": "A transparent limiter that sets a ceiling and makes sure nothing ever crosses it.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "brick-wall-limiter/0.webp",
       "hole": null

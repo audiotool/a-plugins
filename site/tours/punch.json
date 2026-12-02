@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Punch",
-      "body": "A transient shaper that changes how a sound hits and how long it rings, without thresholds or ratios to worry about.\nPick a loop below the device and press Play loop.",
+      "body": "A transient shaper that changes how a sound hits and how long it rings, without thresholds or ratios to worry about.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "punch/0.webp",
       "hole": null
