@@ -434,6 +434,8 @@ function createPlayer(root) {
     presetSelect.replaceChildren(el("option", { value: "", text: S.preset_default }), ...list.map((p, i) => el("option", { value: String(i), text: p.name })));
     presetSelect.value = "";
   }
+  /** The page's start sound as [id, plain value] pairs. */
+  const startValues = (host) => Object.entries(host.manifest.start ?? {}).map(([id, n]) => [Number(id), denormalize(host.params.get(Number(id)), n)]);
   presetSelect.addEventListener("change", () => {
     const host = shown;
     if (!host) return;
@@ -441,12 +443,19 @@ function createPlayer(root) {
     const chosen = presetSelect.value === "" ? null : m.presets?.[Number(presetSelect.value)];
     if (chosen) host.applyPreset({ values: chosen.values, state: chosen.state });
     else {
-      const start = Object.entries(m.start ?? {}).map(([id, n]) => [Number(id), denormalize(host.params.get(Number(id)), n)]);
       const stateful = m.presets?.some((p) => p.state !== undefined);
-      host.applyPreset({ values: start, state: m.customState ?? (stateful ? null : undefined) });
+      host.applyPreset({ values: startValues(host), state: m.customState ?? (stateful ? null : undefined) });
     }
     presetSelect.blur();
   });
+
+  /** The start sound with `values` ([id, plain value] pairs) on top, as a tutorial step sets it. */
+  async function applySettings(values) {
+    await ready;
+    if (!shown) return;
+    shown.applyPreset({ values: [...startValues(shown), ...values] });
+    presetSelect.value = "";
+  }
 
   function setTempo() {
     const bpm = Math.max(40, Math.min(240, Math.round(Number(tempo.value) || 120)));
@@ -508,8 +517,20 @@ function createPlayer(root) {
     return { plugin: root.dataset.plugin, name, values: Object.fromEntries(shown.normalized), state: shown.customState };
   }
 
+  // In a tutorial's frame: the page sets a step's sound ("Set it for me") and sizes the frame to the player.
+  if (root.hasAttribute("data-embed") && window.parent !== window) {
+    window.addEventListener("message", (e) => {
+      const d = e.data;
+      if (e.source !== window.parent || e.origin !== location.origin || d?.np !== "a-plugins") return;
+      if (d.t === "set" && Array.isArray(d.values)) applySettings(d.values);
+    });
+    // The body's own height, not the frame's: the frame may be taller than the player and must be able to shrink.
+    const report = () => window.parent.postMessage({ np: "a-plugins", t: "height", h: Math.ceil(document.body.getBoundingClientRect().height) + 8 }, location.origin);
+    new ResizeObserver(report).observe(document.body);
+  }
+
   load(root.dataset);
-  return { root, load, snapshot };
+  return { root, load, snapshot, applySettings };
 }
 
 const root = document.querySelector(".player[data-device]");

@@ -1,17 +1,77 @@
-// Guided tour viewer of the device pages (taken over from the Nitida site). No framework, no build step.
+// Guided tour on the live device of a page (the player, player/main.js). No framework, no build step.
 //
-//   <div class="tourv" data-tour-device="cascade" data-tour-base="../tours/"></div>
+// A ring over the real interface marks each step's area (the step's `hole`, in percent of the interface as the player
+// crops it) and dims the rest; a card beside it explains the step. The device keeps working while the card is open,
+// so the visitor turns the lit control as they read. Steps come from <site>/tours/<device>.json (scripts/build.mjs);
+// the screenshots in there are only the noscript and search fallback of the page's tour section.
 //
-// Reads <base><device>.json (steps, screenshots and the highlighted box, written by scripts/build.mjs) and
-// <base>links.json (the "Open in Audiotool" link per device; no link, no button). A step's body may use <strong>,
-// <em> and <br> and starts a new paragraph at a line break; any other markup shows as text. If the tour fails to
-// load, its <section> is hidden.
+//   window.aPluginsTour.start()   starts the tour of the device the player shows; resolves to false if it has none
+//   window.aPluginsTour.stop()    closes it
+//   any element with data-tour-start starts it on click (a link's href stays the fallback without this script)
+//
+// A device with its own built-in tour (data-help="own" on the player, the Nitida devices) gets one card that points
+// to it instead, so the page never runs two tours. A page opened at #tour starts the tour once the player is there.
 
 (() => {
-  const NAMES = { wt: "Nitida WT", keys: "Nitida Keys", organ: "Nitida Organ", fx: "Nitida FX", chords: "Nitida Chords" };
-  const STACK_BELOW = 720;
+  const SHEET_BELOW = 720;
   const GAP = 14;
   const PAD = 12;
+  const SITE = new URL(".", document.currentScript?.src || document.baseURI);
+  const TOURS = new URL("tours/", SITE);
+
+  // Area names that recur across the tours, as the action the step is about. Other titles stay as they are.
+  const ACTIONS = {
+    presets: "Pick a preset",
+    "factory sounds": "Pick a factory sound",
+    bypass: "Switch the effect off and on",
+    active: "Switch the effect off and on",
+    footswitch: "Switch the effect off and on",
+    output: "Set the output level",
+    volume: "Set the volume",
+    filter: "Shape the filter",
+    envelope: "Shape the envelope",
+    envelopes: "Shape the envelopes",
+    "loudness contour": "Shape the envelope",
+    lfo: "Add movement with the LFO",
+    lfos: "Add movement with the LFOs",
+    mix: "Balance the mix",
+    mixer: "Balance the mix",
+    patterns: "Pick a pattern",
+    steps: "Set the steps",
+    oscillators: "Choose the oscillators",
+    oscillator: "Choose the oscillator",
+    pads: "Hit the pads",
+    spectrum: "Watch the spectrum",
+    "the curve": "Shape the curve",
+    speed: "Change the speed",
+    meters: "Watch the meters",
+    sound: "Shape the sound",
+    effects: "Add effects",
+    macros: "Turn the macros",
+    tone: "Set the tone",
+    width: "Set the width",
+  };
+
+  const L = {
+    start: "Start playing",
+    startEffect: "Pick a loop and press Play loop, then turn any knob.",
+    startInstrument: "Click a key below the device, or type A S D F on your computer keyboard. A MIDI keyboard works too.",
+    tryIt: "The lit controls work while this card is open: try them now.",
+    back: "← Back",
+    next: "Next →",
+    done: "Finish",
+    close: "Close the tour",
+    step: "Step {i} of {n}",
+    end: "End of the tour",
+    endText: "Keep playing, or open {name} in Audiotool to make a track with it.",
+    endTextPlain: "Keep playing, or start the tour again.",
+    restart: "Start again",
+    open: "Open in Audiotool ↗",
+    ownKicker: "Guided tour",
+    ownTitle: "Use the tour inside the device",
+    ownText: "{name} has its own guided tour. Press the help button (?) on the device to start it.",
+    ok: "Got it",
+  };
 
   const cache = new Map();
   const getJson = (url) => {
@@ -25,8 +85,6 @@
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
     return node;
   };
-
-  const viewers = [];
 
   /** Fills `node` with paragraphs of `text`, keeping only <strong>, <em> and <br>. */
   function rich(node, text) {
@@ -51,142 +109,118 @@
   }
   const plain = (text) => String(text).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 
-  function openLink(href, device, label, external = true) {
-    const a = el("a", "btn tourv-open", external ? { href, target: "_blank", rel: "noopener", "data-cta": `tour-${device}` } : { href, "data-cta": `tour-${device}` });
-    a.textContent = label;
-    return a;
+  /**
+   * The steps as the live tour tells them. The overview (the step without a box) describes the device in its first
+   * paragraph, which the page's lede already does; its second paragraph says how to start playing, so that becomes the
+   * first step. Recurring area names become actions and move to the kicker.
+   */
+  function liveSteps(tour, isEffect) {
+    return tour.steps.map((s, i) => {
+      if (i === 0 && !s.hole) {
+        const how = String(s.body).split(/\n+/).slice(1).join("\n");
+        return { title: L.start, area: null, body: how || (isEffect ? L.startEffect : L.startInstrument), hole: null };
+      }
+      const action = ACTIONS[plain(s.title).toLowerCase()];
+      return { title: action || s.title, area: action ? s.title : null, body: s.body, hole: s.hole };
+    });
   }
 
-  function build(root, device, tour, base, href) {
-    const name = tour.name || NAMES[device] || device;
-    const L = {
-      back: "← Back",
-      next: "Next →",
-      done: "Finish",
-      end: "End of the tour",
-      endText: href ? `Open ${name} in Audiotool to try it, or start the tour again.` : "Start the tour again to see it once more.",
-      restart: "Start again",
-      open: "Open in Audiotool ↗",
-      step: "Step {i} of {n}",
-      steps: "Tour steps",
-      ...(tour.labels || {}),
-    };
-    if (!href && !tour.open && L.endTextPlain) L.endText = L.endTextPlain;
-    L.endText = L.endText.replace("{name}", name);
-    const external = !tour.open;
-    if (tour.open) href = tour.open.href;
-    const stepText = (i) => L.step.replace("{i}", i).replace("{n}", total);
-    const steps = tour.steps;
-    const total = steps.length;
-    const imageUrl = (i) => new URL(steps[i].image, base).href;
+  const player = () => document.querySelector(".player[data-device]");
+  const navOffset = () => {
+    const nav = document.querySelector("header.nav");
+    return nav && getComputedStyle(nav).position === "sticky" ? nav.offsetHeight : 0;
+  };
+  const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let active = null;
+
+  function stop() {
+    if (!active) return;
+    active.dispose();
+    active = null;
+  }
+
+  /** The card and ring over the player; `steps` null shows the pointer to a device's own tour. */
+  function open(root, { name, steps, href }) {
+    const stage = root.querySelector(".player-stage");
+    const box = root.querySelector(".player-box");
+    if (!stage || !box) return false;
+
+    const ring = el("div", "ltour-ring", { "aria-hidden": "true" });
+    ring.hidden = true;
+    box.append(ring);
+
+    const card = el("div", "ltour-card", { role: "dialog", "aria-modal": "false", "aria-label": `Guided tour of ${name}` });
+    const progress = el("div", "ltour-progress", { "aria-hidden": "true" });
+    const bar = el("span");
+    progress.append(bar);
+    const closeBtn = el("button", "ltour-close", { type: "button", "aria-label": L.close, title: L.close });
+    closeBtn.textContent = "×";
+    const text = el("div", "ltour-text", { "aria-live": "polite", "aria-atomic": "true" });
+    const kicker = el("div", "ltour-kicker");
+    const title = el("h3");
+    const body = el("div", "ltour-body");
+    const hint = el("p", "ltour-hint");
+    text.append(kicker, title, body, hint);
+    const nav = el("div", "ltour-nav");
+    card.append(progress, closeBtn, text, nav);
+    stage.append(card);
+    root.classList.add("is-touring");
+
+    const total = steps ? steps.length : 0;
     let index = -1;
     let ended = false;
 
-    root.setAttribute("role", "region");
-    root.setAttribute("aria-roledescription", "guided tour");
-    root.setAttribute("aria-label", `Guided tour of ${name}`);
-
-    const frame = el("div", "tourv-frame");
-    const stage = el("div", "tourv-stage");
-    if (tour.size) stage.style.aspectRatio = `${tour.size.width} / ${tour.size.height}`;
-    const img = el("img", "tourv-img", { alt: "", decoding: "async" });
-    if (tour.size) {
-      img.width = tour.size.width;
-      img.height = tour.size.height;
-    }
-    const ring = el("div", "tourv-ring", { "aria-hidden": "true" });
-
-    const card = el("div", "tourv-card");
-    const progress = el("div", "tourv-progress", { "aria-hidden": "true" });
-    const bar = el("span");
-    progress.append(bar);
-    const kicker = el("div", "tourv-kicker");
-    const text = el("div", "tourv-text", { "aria-live": "polite", "aria-atomic": "true" });
-    const title = el("h3");
-    const body = el("div", "tourv-body");
-    text.append(kicker, title, body);
-    const navRow = el("div", "tourv-nav");
-    const back = el("button", "tourv-back", { type: "button" });
-    back.textContent = L.back;
-    const next = el("button", "tourv-next", { type: "button" });
-    navRow.append(back, next);
-    card.append(progress, text, navRow);
-    if (href) card.append(openLink(href, device, L.open, external));
-
-    const end = el("div", "tourv-end");
-    end.hidden = true;
-    const endBox = el("div", "tourv-end-box", { role: "group", "aria-label": L.end });
-    const endHead = el("h3");
-    endHead.textContent = L.end;
-    const endText = el("p");
-    endText.textContent = L.endText;
-    const endActions = el("div", "tourv-end-actions");
-    const restart = el("button", "btn ghost tourv-restart", { type: "button" });
-    restart.textContent = L.restart;
-    if (href) endActions.append(openLink(href, device, L.open, external));
-    endActions.append(restart);
-    endBox.append(endHead, endText, endActions);
-    end.append(endBox);
-
-    stage.append(ring);
-    frame.append(stage, card, end);
-
-    const dots = el("div", "tourv-dots", { role: "group", "aria-label": L.steps });
-    const dotButtons = steps.map((s, i) => {
-      const b = el("button", "tourv-dot", { type: "button", "aria-label": `${stepText(i + 1)}: ${plain(s.title)}` });
-      b.addEventListener("click", () => show(i));
-      dots.append(b);
+    const button = (cls, label, onClick) => {
+      const b = el("button", cls, { type: "button" });
+      b.textContent = label;
+      b.addEventListener("click", onClick);
       return b;
-    });
-
-    root.replaceChildren(frame, dots);
-
-    const loading = new Map();
-    const load = (i) => {
-      if (i < 0 || i >= total) return Promise.resolve(null);
-      if (!loading.has(i)) {
-        loading.set(
-          i,
-          new Promise((resolve) => {
-            const pre = new Image();
-            pre.decoding = "async";
-            pre.onload = () => resolve(pre);
-            pre.onerror = () => resolve(null);
-            pre.src = imageUrl(i);
-          }),
-        );
-      }
-      return loading.get(i);
     };
+    const back = button("ltour-back", L.back, () => (ended ? show(total - 1) : show(index - 1)));
+    const next = button("ltour-next", L.next, () => (index === total - 1 ? finish() : show(index + 1)));
+    const restart = button("ltour-back", L.restart, () => show(0));
+    const done = button("ltour-next", L.ok, stop);
+    const openLink = href ? el("a", "ltour-open", { href, target: "_blank", rel: "noopener", "data-cta": `tour-${root.dataset.device}` }) : null;
+    if (openLink) openLink.textContent = L.open;
+
+    /** Keeps the ring (or the device) in view, clear of the sticky menu and of the card when it sits at the bottom. */
+    function reveal() {
+      const target = ring.hidden ? box : ring;
+      const r = target.getBoundingClientRect();
+      const top = navOffset() + PAD;
+      const bottom = innerHeight - (card.classList.contains("is-sheet") ? card.offsetHeight + PAD : PAD);
+      if (r.top >= top && r.bottom <= bottom) return;
+      const room = bottom - top;
+      const dy = r.height > room || r.top < top ? r.top - top : r.bottom - bottom;
+      window.scrollBy({ top: dy, behavior: reducedMotion() ? "auto" : "smooth" });
+    }
 
     function layout() {
       const W = stage.clientWidth;
       const H = stage.clientHeight;
-      if (ended) {
-        root.classList.toggle("is-stacked", W < STACK_BELOW);
-        return;
-      }
-      const s = steps[index];
-      const h = s.hole;
-      if (h) Object.assign(ring.style, { left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%`, height: `${h.h}%` });
+      const h = !ended && steps ? steps[index]?.hole : null;
       ring.hidden = !h;
+      if (h) Object.assign(ring.style, { left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%`, height: `${h.h}%` });
 
-      const stack = () => {
-        root.classList.add("is-stacked");
+      const sheet = () => {
+        card.classList.add("is-sheet");
         card.style.left = card.style.top = "";
       };
-      if (W < STACK_BELOW) return stack();
-      root.classList.remove("is-stacked");
+      if (W < SHEET_BELOW) return sheet();
+      card.classList.remove("is-sheet");
       const cw = card.offsetWidth;
       const ch = card.offsetHeight;
-      if (ch > H - 2 * PAD) return stack();
-      let left = (W - cw) / 2;
-      let top = (H - ch) / 2;
+      if (ch > H - 2 * PAD) return sheet();
+      let left = W - cw - PAD;
+      let top = PAD;
       if (h) {
-        const x = (h.x / 100) * W;
-        const y = (h.y / 100) * H;
-        const w = (h.w / 100) * W;
-        const hh = (h.h / 100) * H;
+        const bx = box.offsetLeft;
+        const by = box.offsetTop;
+        const x = bx + (h.x / 100) * box.clientWidth;
+        const y = by + (h.y / 100) * box.clientHeight;
+        const w = (h.w / 100) * box.clientWidth;
+        const hh = (h.h / 100) * box.clientHeight;
         const options = [
           { left: x + w + GAP, top: y, room: W - x - w, need: cw + GAP },
           { left: x - GAP - cw, top: y, room: x, need: cw + GAP },
@@ -201,130 +235,126 @@
       card.style.top = `${Math.round(Math.min(Math.max(top, PAD), H - ch - PAD))}px`;
     }
 
-    function setImage(i) {
-      load(i).then((pic) => {
-        if (i !== index || !pic) return;
-        img.src = pic.src;
-        img.alt = `${name} with “${steps[i].title}” highlighted`;
-        if (!img.isConnected) stage.prepend(img);
-        load(i + 1);
-        load(i - 1);
-      });
-    }
-
     function show(i) {
-      i = Math.min(Math.max(i, 0), total - 1);
       ended = false;
-      end.hidden = true;
-      card.hidden = false;
-      root.classList.remove("is-ended");
-      index = i;
-      const s = steps[i];
-      kicker.textContent = `${s.viewLabel ? `${s.viewLabel} · ` : ""}${stepText(i + 1)}`;
+      index = Math.min(Math.max(i, 0), total - 1);
+      const s = steps[index];
+      const count = L.step.replace("{i}", index + 1).replace("{n}", total);
+      kicker.textContent = s.area ? `${s.area} · ${count}` : count;
       title.textContent = s.title;
       rich(body, s.body);
-      bar.style.transform = `scaleX(${(i + 1) / total})`;
-      back.disabled = i === 0;
-      next.textContent = i === total - 1 ? L.done : L.next;
-      dotButtons.forEach((b, k) => {
-        if (k === i) b.setAttribute("aria-current", "step");
-        else b.removeAttribute("aria-current");
-      });
-      setImage(i);
+      const firstLit = steps.findIndex((x) => x.hole);
+      hint.textContent = index === firstLit ? L.tryIt : "";
+      hint.hidden = index !== firstLit;
+      bar.style.transform = `scaleX(${(index + 1) / total})`;
+      back.disabled = index === 0;
+      next.textContent = index === total - 1 ? L.done : L.next;
+      nav.replaceChildren(back, next);
       layout();
       ring.classList.remove("is-pulsing");
       void ring.offsetWidth;
       ring.classList.add("is-pulsing");
+      reveal();
     }
 
     function finish() {
       ended = true;
-      card.hidden = true;
-      ring.hidden = true;
-      end.hidden = false;
-      root.classList.add("is-ended");
+      kicker.textContent = L.step.replace("{i}", total).replace("{n}", total);
+      title.textContent = L.end;
+      rich(body, (href ? L.endText : L.endTextPlain).replace("{name}", name));
+      hint.hidden = true;
+      bar.style.transform = "scaleX(1)";
+      nav.replaceChildren(restart, ...(openLink ? [openLink] : [button("ltour-next", L.ok, stop)]));
       layout();
-      dotButtons.forEach((b) => b.removeAttribute("aria-current"));
-      (endBox.querySelector(".tourv-open") || restart).focus({ preventScroll: true });
+      (openLink || restart).focus({ preventScroll: true });
     }
 
-    const forward = () => (ended ? null : index === total - 1 ? finish() : show(index + 1));
-    const backward = () => (ended ? show(total - 1) : show(index - 1));
+    function own() {
+      kicker.textContent = L.ownKicker;
+      title.textContent = L.ownTitle;
+      rich(body, L.ownText.replace("{name}", name));
+      hint.hidden = true;
+      progress.hidden = true;
+      nav.replaceChildren(done);
+      layout();
+      reveal();
+    }
 
-    back.addEventListener("click", backward);
-    next.addEventListener("click", forward);
-    restart.addEventListener("click", () => {
-      show(0);
-      next.focus({ preventScroll: true });
-    });
+    closeBtn.addEventListener("click", stop);
+    const onKey = (e) => {
+      if (e.key === "Escape" && !e.defaultPrevented) stop();
+    };
+    document.addEventListener("keydown", onKey);
 
     let touch = null;
-    frame.addEventListener("touchstart", (e) => {
+    card.addEventListener("touchstart", (e) => {
       if (e.touches.length === 1) touch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     }, { passive: true });
-    frame.addEventListener("touchend", (e) => {
-      if (!touch) return;
+    card.addEventListener("touchend", (e) => {
+      if (!touch || !steps) return;
       const dx = e.changedTouches[0].clientX - touch.x;
       const dy = e.changedTouches[0].clientY - touch.y;
       touch = null;
       if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      if (dx < 0) forward();
-      else backward();
+      if (dx < 0 && !ended) index === total - 1 ? finish() : show(index + 1);
+      else if (dx > 0) ended ? show(total - 1) : show(index - 1);
     }, { passive: true });
 
-    new ResizeObserver(layout).observe(stage);
+    const ro = new ResizeObserver(() => layout());
+    ro.observe(stage);
+    ro.observe(box);
 
-    viewers.push({ root, forward, backward });
-    show(0);
-  }
-
-  async function start(root) {
-    const device = root.dataset.tourDevice;
-    const base = new URL(root.dataset.tourBase || "tours/", document.baseURI);
-    const section = root.closest("section");
-    const links = await getJson(new URL("links.json", base).href);
-    const href = (links && links[device]) || null;
-    const lang = (document.documentElement.lang || "en").toLowerCase();
-    const go = async () => {
-      const own = lang !== "en" && !device.includes("-") ? await getJson(new URL(`${device}-${lang}.json`, base).href) : null;
-      const tour = own || (await getJson(new URL(`${device}.json`, base).href));
-      if (tour && tour.steps && tour.steps.length) build(root, device, tour, base, href);
-      else if (section) section.hidden = true;
+    active = {
+      root,
+      dispose() {
+        ro.disconnect();
+        document.removeEventListener("keydown", onKey);
+        ring.remove();
+        card.remove();
+        root.classList.remove("is-touring");
+      },
     };
-    if (!("IntersectionObserver" in window)) return go();
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      go();
-    }, { rootMargin: "600px 0px" });
-    io.observe(root);
+
+    if (steps) show(0);
+    else own();
+    (steps ? next : done).focus({ preventScroll: true });
+    return true;
   }
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const active = document.activeElement;
-    const v =
-      viewers.find((x) => x.root.contains(active)) ||
-      (active === document.body || active === null
-        ? viewers.find((x) => {
-            const r = x.root.getBoundingClientRect();
-            const visible = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-            return visible > Math.min(r.height, innerHeight) / 2;
-          })
-        : null);
-    if (!v) return;
+  /** Starts the tour of the device the player shows now. */
+  async function start() {
+    const root = player();
+    if (!root) return false;
+    const device = root.dataset.device;
+    stop();
+    const name = root.dataset.name || device;
+    if (root.dataset.help === "own") return open(root, { name, steps: null, href: null });
+    const [tour, links] = await Promise.all([getJson(new URL(`${device}.json`, TOURS).href), getJson(new URL("links.json", TOURS).href)]);
+    if (root.dataset.device !== device || !tour?.steps || tour.steps.length < 2) return false;
+    stop();
+    return open(root, { name: tour.name || name, steps: liveSteps(tour, !!root.dataset.loops), href: (links && links[device]) || null });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const trigger = e.target instanceof Element ? e.target.closest("[data-tour-start]") : null;
+    if (!trigger || !player()) return;
     e.preventDefault();
-    if (e.key === "ArrowRight") v.forward();
-    else v.backward();
+    start();
   });
 
-  // Device pages swap their content without a reload (player/navigate.js): the new tour starts from here.
+  const startFromHash = () => {
+    if (location.hash === "#tour") start();
+  };
+
+  // Device pages swap their content without a reload (player/navigate.js): a running tour belongs to the old device.
   window.aPluginsTour = {
-    scan(scope) {
-      for (let i = viewers.length - 1; i >= 0; i--) if (!viewers[i].root.isConnected) viewers.splice(i, 1);
-      scope.querySelectorAll(".tourv[data-tour-device]").forEach(start);
+    start,
+    stop,
+    scan() {
+      stop();
+      startFromHash();
     },
   };
-  document.querySelectorAll(".tourv[data-tour-device]").forEach(start);
+  startFromHash();
 })();

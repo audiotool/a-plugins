@@ -65,7 +65,7 @@ const HOME_LEDE = "Play free synthesizers, drum machines and effects right in yo
 const ANALYTICS = `<script type="module">if (location.protocol === "https:") import("https://cdn.audiotool.com/website-assets/cookie-banner/latest/cookie-banner.js").then((m) => m.banner()).catch(() => {});</script>`;
 
 export function makePages(ctx) {
-  const { infos, versions, openUrl, today } = ctx;
+  const { infos, versions, openUrl, today, tourOf } = ctx;
   const live = ids.filter((id) => infos[id]);
   const featured = live.filter((id) => ALL[id].featured);
   const instruments = featured.filter((id) => !isEffect(id));
@@ -206,6 +206,7 @@ ${main}
       `data-loop-base="${up}media/loops/"`,
       d.plugin ? `data-plugin="${d.plugin}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
       d.local ? `data-native="${id}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
+      d.nitida ? `data-help="own"` : "",
       `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
     ].filter(Boolean).join(" ");
     return `<section ${attrs}>
@@ -228,18 +229,41 @@ ${main}
       ${arrow("side-next", nextOf(id, 1), "Next plugin")}`;
   };
   const openButton = (id) => `<a class="btn" href="${utm(openUrl(id), id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>`;
-  /** The tour where a device has one, else its interface as a picture. */
+  /** A tour step's text for the page: its <strong> and <em> kept, everything else as text, on one line. */
+  const tourText = (s) => esc(String(s).replace(/<br\s*\/?>|\n+/g, " ")).replace(/&lt;(\/?)(strong|em)&gt;/g, "<$1$2>");
+  const hasTour = (id) => infos[id].tour.steps > 1;
+  /** The start page's and the start strip's label for a device's tour. */
+  const tourLabel = (id) => (ALL[id].nitida ? "Guided tour" : `Guided tour · ${infos[id].tour.steps} steps`);
+
+  /**
+   * The tour where a device has one, else its interface as a picture. The tour itself runs on the player (tour.js); the
+   * section says what it covers and starts it. Its screenshots are only for visitors and crawlers without scripts.
+   */
   function tourOrShot(id, up) {
     const d = ALL[id];
     const t = infos[id].tour;
-    if (t.steps > 1)
+    const [w, h] = t.ratio.split("/").map((s) => Number(s.trim()));
+    if (hasTour(id)) {
+      const steps = tourOf(id).steps;
+      const intro = d.nitida
+        ? `${esc(d.name)} has its own guided tour inside the device: press its help button (?) to start it.`
+        : `${steps.length} steps on the live device above. Each step lights up one part of ${esc(d.name)}, and the lit controls keep working while you read.`;
       return `<section class="tour" id="tour" aria-labelledby="tour-head">
         <div class="section-head">
           <h2 id="tour-head">Guided tour of ${esc(d.name)}</h2>
         </div>
-        <div class="tourv" data-tour-device="${id}" data-tour-base="${up}tours/" style="--tourv-ratio: ${t.ratio}"></div>
+        <p class="tour-intro">${intro}</p>${d.nitida ? "" : `\n        <div class="hero-actions"><button type="button" class="btn" data-tour-start>Start the guided tour</button></div>`}
+        <details class="tour-list">
+          <summary>${d.nitida ? `The parts of ${esc(d.name)}` : "What the tour covers"}</summary>
+          <ol>
+${steps.map((s) => `            <li><b>${tourText(s.title)}</b>: ${tourText(s.body)}</li>`).join("\n")}
+          </ol>
+        </details>
+        <noscript><div class="tour-shots">
+${steps.map((s, i) => `          <figure><img src="${up}tours/${id}/${i}.webp" alt="${esc(d.name)} with “${esc(s.title)}” highlighted" width="${w}" height="${h}" loading="lazy" /><figcaption>${tourText(s.title)}</figcaption></figure>`).join("\n")}
+        </div></noscript>
       </section>`;
-    const [w, h] = t.ratio.split("/").map((s) => Number(s.trim()));
+    }
     return `<section class="shot" aria-labelledby="shot-head">
         <div class="section-head">
           <h2 id="shot-head">The ${esc(d.name)} interface</h2>
@@ -430,7 +454,7 @@ ${deviceBody(id, up)}
           <p class="lede">${esc(d.lede)}</p>
           <div class="hero-actions">
             ${openButton(id)}
-            <a class="btn ghost" href="${id}/" data-spa>Guided tour and specs</a>
+            ${hasTour(id) ? `<a class="btn ghost" href="${id}/#tour" data-tour-start>${tourLabel(id)}</a>` : `<a class="btn ghost" href="${id}/" data-spa>Details and specs</a>`}
             ${likeButton(id, "btn ghost like like-btn")}
           </div>
         </div>
@@ -589,6 +613,17 @@ ${Object.entries(TUTORIALS).map(([k, t]) => `          <a class="learn-card" hre
     const d = ALL[id];
     const up = "../../";
     const ld = { "@context": "https://schema.org", "@type": "HowTo", name: t.title, description: t.lede, url: `${ORIGIN}/learn/${k}/`, tool: { "@type": "HowToTool", name: d.name }, step: t.steps.map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text: text.replace(/<[^>]+>/g, "") })) };
+    // "Set it for me": each step's values on top of the steps before it, as [parameter id, plain value].
+    const sound = {};
+    const sets = t.steps.map(([name, , set]) => {
+      if (!set) return null;
+      for (const [param, v] of Object.entries(set)) {
+        if (!(param in (t.params ?? {}))) throw new Error(`tutorial ${k}, "${name}": unknown parameter "${param}"`);
+        sound[t.params[param]] = v;
+      }
+      return JSON.stringify(Object.entries(sound).map(([pid, v]) => [Number(pid), v]));
+    });
+    const [w, h] = infos[id].size;
     return page({
       head: { title: `${t.title}, with a free plugin in your browser | a-plugins`, description: t.lede, path: `learn/${k}/`, image: ogOf(id), ld, type: "article" },
       up,
@@ -596,12 +631,14 @@ ${Object.entries(TUTORIALS).map(([k, t]) => `          <a class="learn-card" hre
         <nav class="crumbs" aria-label="Breadcrumb"><a href="${up}">a-plugins</a><span aria-hidden="true">/</span><a href="${up}learn/">Tutorials</a></nav>
         <h1>${esc(t.title)}</h1>
         <p class="lede">${esc(t.lede)}</p>
-        <div class="tutorial-player">
-          <iframe src="${up}embed/${id}/" title="${esc(d.name)}, playable" width="100%" height="${Math.min(720, Math.round((960 * infos[id].size[1]) / infos[id].size[0]) + 120)}" allow="autoplay; midi; fullscreen" loading="lazy"></iframe>
+        <div class="tutorial-body">
+          <div class="tutorial-player">
+            <iframe src="${up}embed/${id}/" title="${esc(d.name)}, playable" width="100%" height="${Math.min(720, Math.round((960 * h) / w) + 120)}" style="aspect-ratio: ${w} / ${h + Math.round(w / 5)}" allow="autoplay; midi; fullscreen"></iframe>
+          </div>
+          <ol class="tutorial-steps">
+${t.steps.map(([name, text], i) => `            <li><h2>${esc(name)}</h2><p>${text}</p>${sets[i] ? `<button type="button" class="btn ghost tutorial-set" data-set="${esc(sets[i])}" data-done="Set. Now play it">Set it for me</button>` : ""}</li>`).join("\n")}
+          </ol>
         </div>
-        <ol class="tutorial-steps">
-${t.steps.map(([name, text]) => `          <li><h2>${esc(name)}</h2><p>${text}</p></li>`).join("\n")}
-        </ol>
         <div class="hero-actions">${openButton(id)}<a class="btn ghost" href="${up}${id}/">More about ${esc(d.name)}</a></div>
       </article>`,
     });

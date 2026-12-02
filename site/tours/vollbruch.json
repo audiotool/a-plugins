@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "VOLLBRUCH",
-      "body": "A <strong>modular synth rack</strong>.\nThe sound browser opens first: click a sound to hear it, double-click to load it.",
+      "body": "A <strong>modular synth rack</strong>.\nThe sound browser opens first: click a sound to hear it, double-click to load it. Close the browser to follow the tour on the rack.",
       "viewLabel": "Overview",
       "image": "vollbruch/0.webp",
       "hole": null

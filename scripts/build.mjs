@@ -514,7 +514,8 @@ if (todo.length) {
 }
 
 const today = process.env.A_PLUGINS_DATE ?? new Date().toISOString().slice(0, 10);
-const { pages, live } = makePages({ infos, versions, openUrl, today, maxPlayerHeight: MAX_PLAYER_HEIGHT });
+const tourOf = (id) => JSON.parse(readFileSync(join(toursOut, `${id}.json`), "utf8"));
+const { pages, live } = makePages({ infos, versions, openUrl, today, tourOf, maxPlayerHeight: MAX_PLAYER_HEIGHT });
 
 // Share images: every device processed now or without one yet, and the site's own pages.
 {
