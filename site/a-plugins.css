@@ -298,6 +298,8 @@ main section + section { margin-top: 56px; }
 .potd h2 a { color: inherit; text-decoration: none; }
 .potd-kind { margin: 6px 0 12px; color: var(--muted); }
 .potd .lede { max-width: 620px; margin: 0 0 18px; }
+.potd-today { margin: 16px 0 0; color: var(--muted); }
+.potd-today a { color: inherit; }
 .potd-cover { flex: none; width: 160px; height: 160px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
 @media (max-width: 640px) {
   .potd { flex-direction: column-reverse; align-items: flex-start; padding: 20px; }

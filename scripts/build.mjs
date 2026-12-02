@@ -7,6 +7,8 @@
 //   node scripts/build.mjs                 everything
 //   node scripts/build.mjs --only=a,b      these devices from scratch, the others from the last build
 //   node scripts/build.mjs --pages         only the pages, every device from the last build
+//   ... --no-share-images                  keep the share images from the last build (no Chrome needed with --pages;
+//                                          the Pages workflow builds this way each day for the plugin of the day)
 //   A_PLUGINS_DATE=2026-12-01 ...          the day the plugin of the day is picked for (default: today)
 //
 // - Each plugin's pinned asset from Audiotool's public plugin registry (cached in /tmp/a-plugins-cache), split into
@@ -417,6 +419,7 @@ const fileHash = (...paths) => {
 
 const args = process.argv.slice(2);
 const pagesOnly = args.includes("--pages");
+const shareImages = !args.includes("--no-share-images");
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const ogOut = join(site, "media", "og");
 for (const dir of [devicesOut, toursOut, coversOut, ogOut]) mkdirSync(dir, { recursive: true });
@@ -532,7 +535,7 @@ const today = process.env.A_PLUGINS_DATE ?? new Date().toISOString().slice(0, 10
 const { pages, live } = makePages({ infos, versions, openUrl, today, maxPlayerHeight: MAX_PLAYER_HEIGHT });
 
 // Share images: every device processed now or without one yet, and the site's own pages.
-{
+if (shareImages) {
   const need = live.filter((id) => todo.includes(id) || !existsSync(join(ogOut, `${id}.jpg`)));
   const { chromium } = await import("/tmp/lumen-demo/node_modules/playwright/index.mjs");
   const browser = await chromium.launch({ channel: "chrome", headless: true });
