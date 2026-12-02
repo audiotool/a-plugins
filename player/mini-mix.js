@@ -14,6 +14,7 @@
 // layers' FX switches act on the same sends: Off takes every layer around the effect and keeps their choices, and
 // switching a layer through the effect while it is off switches the effect back on.
 import { LayeredTrack, layerDefaults } from "./layered-track.js";
+import { icon } from "./icons.js";
 import { TRACKS } from "./tracks.js";
 
 /** Layers are mastered to −1 dBFS; this leaves the effect room to add level. */
@@ -50,13 +51,13 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
   const buffers = new Map();
 
   const playLabel = el("span", { class: "visually-hidden", text: S.play });
-  const playButton = el("button", { type: "button", class: "player-loop-play player-play", "aria-pressed": "false" }, playLabel);
+  const playButton = el("button", { type: "button", class: "player-loop-play player-play", "aria-pressed": "false" }, icon("play-filled"), playLabel);
   const strips = new Map();
   const list = el("div", { class: "mix-layers", role: "group", "aria-label": S.mix_label });
   for (const l of track.layers) {
     // The name is the layer's switch: its lamp lit while the layer plays.
     const on = el("button", { type: "button", class: "mix-on", "aria-pressed": "false", title: `${l.name}: ${S.mix_on}`, "aria-label": l.name }, el("span", { class: "mix-name", text: l.short ?? l.name }));
-    const fx = el("button", { type: "button", class: "mix-fx", "aria-pressed": "false", title: S.mix_fx_title, "aria-label": `${l.name}: ${S.mix_fx_title}`, text: S.mix_fx });
+    const fx = el("button", { type: "button", class: "mix-fx", "aria-pressed": "false", title: S.mix_fx_title, "aria-label": `${l.name}: ${S.mix_fx_title}` }, icon("fx-chain"));
     const strip = el("div", { class: "mix-layer", "data-layer": l.id }, on, fx);
     on.addEventListener("click", () => change(l.id, { muted: !get(l.id).muted }));
     fx.addEventListener("click", () => change(l.id, { through: !get(l.id).through }));
@@ -92,6 +93,7 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
     }
     playButton.setAttribute("aria-pressed", String(playing));
     playLabel.textContent = playButton.title = playing ? S.stop : S.play;
+    if (playing !== wasPlaying) playButton.replaceChildren(icon(playing ? "stop-filled" : "play-filled"), playLabel);
     if (playing !== wasPlaying) onPlaying((wasPlaying = playing));
   }
 

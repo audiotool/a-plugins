@@ -22,6 +22,9 @@ class FakeElement {
   append(...nodes) {
     this.children.push(...nodes);
   }
+  replaceChildren(...nodes) {
+    this.children = [...nodes];
+  }
   addEventListener(type, fn) {
     (this.listeners[type] ??= []).push(fn);
   }
@@ -37,7 +40,7 @@ class FakeElement {
     return null;
   }
 }
-globalThis.document = { createElement: (tag) => new FakeElement(tag), activeElement: null };
+globalThis.document = { createElement: (tag) => new FakeElement(tag), createElementNS: (_, tag) => new FakeElement(tag), activeElement: null };
 
 const { createMiniMix } = await import("./mini-mix.js");
 
@@ -104,4 +107,23 @@ test("on an instrument the track plays along: all dry, the instrument's part off
   assert.equal(strip("drums").find("mix-fx").disabled, false);
   mix.stop();
   assert.deepEqual(playing, [true, false]);
+});
+
+test("Play is an icon button: play while stopped, stop while playing, its name for screen readers", () => {
+  const { mix } = make();
+  const play = mix.el.find("player-loop-play");
+  const iconOf = () => play.children[0].children[0].attributes.href;
+  assert.equal(iconOf(), "#tribe-play-filled");
+  assert.equal(play.title, "Play track");
+  mix.play();
+  assert.equal(iconOf(), "#tribe-stop-filled");
+  assert.equal(play.title, "Stop");
+  mix.stop();
+  assert.equal(iconOf(), "#tribe-play-filled");
+});
+
+test("a layer pill: its name only, FX as the effect-chain icon", () => {
+  const { strip } = make();
+  assert.equal(strip("drums").find("mix-name").textContent, "Drums");
+  assert.equal(strip("drums").find("mix-fx").children[0].children[0].attributes.href, "#tribe-fx-chain");
 });

@@ -29,6 +29,7 @@ export const PLAYER_STRINGS = {
   tempo: "Tempo",
   tempo_track: "The track's tempo while it plays",
   bar_more: "Octave, keys, MIDI and presets",
+  tempo_hint: "Tempo: drag up or down, or click to type",
   notes_na: "This device doesn't play notes",
   keys_off: "On-screen keys are off: switch them on in settings, or play with your computer or MIDI keyboard",
   presets_na: "This device has no presets",

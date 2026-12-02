@@ -18,7 +18,9 @@
 //          data-signup-origins="https://…" data-tour="steps" data-strings="{…}">
 // One of Audiotool's own devices has data-native="id" instead of data-plugin: Studio gets the native device.
 import { denormalize, DeviceHost, fetchDsp, fetchUi, normalize } from "./host.js";
+import { icon, injectIcons } from "./icons.js";
 import { Keyboard, keyLabels, keysRow, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
+import { DRAG_SLOP, dragTempo, parseTempo, TEMPO_MAX, TEMPO_MIN } from "./tempo.js";
 import { Midi, midiSupported } from "./midi.js";
 import { createMiniMix } from "./mini-mix.js";
 import { installNavigation } from "./navigate.js";
@@ -106,8 +108,8 @@ function createPlayer(root) {
   // --- markup ---------------------------------------------------------------------------------------------------
   // Only loading progress and errors, over the device's lower left corner: nothing below the device moves when it shows.
   const hint = el("span", { class: "player-status", role: "status", "aria-live": "polite", hidden: "" });
-  const fsButton = el("button", { type: "button", class: "player-fs", "aria-label": S.fullscreen, title: S.fullscreen });
-  fsButton.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  injectIcons();
+  const fsButton = el("button", { type: "button", class: "player-fs", "aria-label": S.fullscreen, title: S.fullscreen }, icon("fullscreen"));
   const box = el("div", { class: "player-box" });
   const stage = el("div", { class: "player-stage" }, box, hint);
 
@@ -119,9 +121,18 @@ function createPlayer(root) {
   const strip = el("div", { class: "player-strip" }, stripText, tourStart, fsPlay);
 
   const octave = el("output", { class: "player-out", text: "C3" });
-  const down = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} −`, text: "−" });
-  const up = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} +`, text: "+" });
-  const tempo = el("input", { type: "number", min: "40", max: "240", step: "1", value: "120", class: "player-num", "aria-label": S.tempo });
+  const down = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} −` }, icon("minus"));
+  const up = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} +` }, icon("plus"));
+  // Tempo: a readout (drag it, or click to type in the field that opens in its place).
+  const tempo = el("input", { type: "text", inputmode: "numeric", value: "120", class: "player-num", "aria-label": S.tempo, hidden: "" });
+  const tempoValue = el("span", { class: "tempo-value", text: "120" });
+  const tempoReadout = el(
+    "div",
+    { class: "player-tempo", role: "spinbutton", tabindex: "0", "aria-label": S.tempo, "aria-valuemin": String(TEMPO_MIN), "aria-valuemax": String(TEMPO_MAX), "aria-valuenow": "120", title: S.tempo_hint },
+    tempoValue,
+    el("span", { class: "tempo-label", "aria-hidden": "true", text: "BPM" }),
+    tempo,
+  );
   const panic = el("button", { type: "button", class: "player-btn", text: S.panic });
   const midiBox = el("div", { class: "player-ctl player-midi" });
   // The device's factory presets (manifest.presets), where it has some; "Default" is the sound the page starts with.
@@ -157,10 +168,10 @@ function createPlayer(root) {
   const sourceSlot = el("div", { class: "player-source" }, source.el);
   const bypass = el(
     "button",
-    { type: "button", class: "player-btn player-bypass", "aria-pressed": "true", "aria-keyshortcuts": "B", title: S.effect_title },
-    el("span", { class: "visually-hidden", text: S.effect }),
-    el("span", { class: "player-bypass-state", "aria-hidden": "true" }),
-    el("kbd", { "aria-hidden": "true", text: "B" }),
+    { type: "button", class: "player-bypass", "aria-pressed": "true", "aria-keyshortcuts": "B", title: S.effect_title },
+    icon("power"),
+    el("span", { class: "visually-hidden", text: `${S.effect} ` }),
+    el("span", { class: "visually-hidden player-bypass-state" }),
   );
   const effectGroup = group("effect", bypass);
   const keysEl = el("div", { class: "player-keys", role: "group", "aria-label": S.keys_label });
@@ -168,10 +179,8 @@ function createPlayer(root) {
   const keyZone = el("div", { class: "player-keyzone" }, keysEl, keyHint);
   const keysGroup = group("keys", keyZone);
   // The controls that are set now and then (octave, on-screen keys, MIDI, notes off, presets) wait behind one button.
-  const moreButton = el("summary", { class: "player-fs bar-more-button", "aria-label": S.bar_more, title: S.bar_more });
-  moreButton.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h1M7 12h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const moreButton = el("summary", { class: "player-fs bar-more-button", "aria-label": S.bar_more, title: S.bar_more }, icon("more-vertical"));
   const more = el("details", { class: "bar-more" }, moreButton, el("div", { class: "bar-pop", role: "group", "aria-label": S.bar_more }, octaveCtl, keysToggle, midiBox, panic, presetBox));
-  const moreGroup = group("more", more);
   let hasPresets = false;
   /** The bar looks the same on every device: what doesn't apply to this one is disabled, its tooltip says why. */
   function paintApplies() {
@@ -202,8 +211,8 @@ function createPlayer(root) {
       moreButton.focus();
     }
   });
-  // One dense row (player.css): the track and its layers, the effect's switch, tempo, the settings and full screen; on a
-  // device that plays notes, the keys under it.
+  // One row as Studio's top bar (player.css): the track and its layers, the effect's switch, tempo with the settings
+  // button beside it (as Studio's ⋮ beside its metronome), full screen; the keys under it on every device.
   const bar = el(
     "div",
     { class: "player-bar", role: "group", "aria-label": S.bar_label },
@@ -212,8 +221,7 @@ function createPlayer(root) {
       { class: "player-bar-in" },
       sourceSlot,
       effectGroup,
-      group("tempo", el("label", { class: "player-ctl player-tempo" }, tempo, el("span", { class: "player-unit", text: "BPM" }))),
-      moreGroup,
+      group("tempo", tempoReadout, more),
       group("view", fsButton),
       keysGroup,
     ),
@@ -302,7 +310,7 @@ function createPlayer(root) {
     paintApplies();
   });
   if (midiSupported()) {
-    const connect = el("button", { type: "button", class: "player-btn", text: S.midi_connect });
+    const connect = el("button", { type: "button", class: "player-btn" }, icon("midi"), S.midi_connect);
     const denied = () => {
       midi.forget();
       midiBox.replaceChildren(el("span", { class: "player-note", text: S.midi_denied }));
@@ -565,20 +573,83 @@ function createPlayer(root) {
     presetSelect.value = "";
   }
 
-  function setTempo() {
-    const bpm = Math.max(40, Math.min(240, Math.round(Number(tempo.value) || 120)));
+  let tempoLocked = false;
+  function setTempo(bpm) {
     tempo.value = String(bpm);
+    tempoValue.textContent = tempo.value;
+    tempoReadout.setAttribute("aria-valuenow", tempo.value);
     shown?.setTempo(bpm);
   }
-  tempo.addEventListener("change", setTempo);
+  const bpmNow = () => parseTempo(tempo.value) ?? 120;
+  // Drag up or down; a press that doesn't move opens the field.
+  let drag = null;
+  tempoReadout.addEventListener("pointerdown", (e) => {
+    if (tempoLocked || !tempo.hidden || (e.pointerType === "mouse" && e.button !== 0)) return;
+    e.preventDefault();
+    tempoReadout.focus();
+    tempoReadout.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, y: e.clientY, start: bpmNow(), moved: false };
+  });
+  tempoReadout.addEventListener("pointermove", (e) => {
+    if (drag?.id !== e.pointerId) return;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(dy) > DRAG_SLOP) drag.moved = true;
+    if (drag.moved) setTempo(dragTempo(drag.start, dy));
+    tempoReadout.classList.toggle("is-dragging", drag.moved);
+  });
+  const endDrag = (e, cancelled) => {
+    if (drag?.id !== e.pointerId) return;
+    const click = !drag.moved && !cancelled;
+    drag = null;
+    tempoReadout.classList.remove("is-dragging");
+    if (click) editTempo();
+  };
+  tempoReadout.addEventListener("pointerup", (e) => endDrag(e, false));
+  tempoReadout.addEventListener("pointercancel", (e) => endDrag(e, true));
+  tempoReadout.addEventListener("dblclick", () => editTempo());
+  tempoReadout.addEventListener("keydown", (e) => {
+    if (e.target !== tempoReadout || tempoLocked) return;
+    const step = e.shiftKey ? 10 : 1;
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") setTempo(dragTempo(bpmNow(), e.key === "ArrowUp" ? -step : step));
+    else if (e.key === "Enter" || e.key === " ") editTempo();
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  let tempoBefore = 120;
+  function editTempo() {
+    if (tempoLocked || !tempo.hidden) return;
+    tempoBefore = bpmNow();
+    tempo.hidden = false;
+    tempoReadout.classList.add("is-editing");
+    tempo.focus();
+    tempo.select();
+  }
+  function closeTempo(keep) {
+    if (tempo.hidden) return;
+    const typed = parseTempo(tempo.value);
+    setTempo(keep && typed !== null ? typed : tempoBefore);
+    tempo.hidden = true;
+    tempoReadout.classList.remove("is-editing");
+  }
+  tempo.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === "Escape") {
+      e.preventDefault();
+      closeTempo(e.key === "Enter");
+      tempoReadout.focus();
+    }
+  });
+  tempo.addEventListener("blur", () => closeTempo(true));
   /** While the track plays, the device runs at its tempo (synced delays, arpeggios and LFOs stay with the music). */
   function holdTempo(on) {
     if (on) {
-      tempo.value = String(source.track?.bpm ?? tempo.value);
-      setTempo();
+      closeTempo(false);
+      setTempo(source.track?.bpm ?? bpmNow());
     }
-    tempo.disabled = on;
-    tempo.title = on ? S.tempo_track : "";
+    tempoLocked = on;
+    tempoReadout.classList.toggle("is-locked", on);
+    tempoReadout.setAttribute("aria-disabled", String(on));
+    tempoReadout.title = on ? S.tempo_track : S.tempo_hint;
   }
 
   // --- input --------------------------------------------------------------------------------------------------------

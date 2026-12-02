@@ -22,8 +22,10 @@
 }
 
 :root {
+  --color-gray-10: #0f0f12;
   --color-gray-20: #121116;
   --color-gray-30: #15151a;
+  --color-gray-40: #19191f;
   --color-gray-50: #1d1e26;
   --color-gray-60: #23252f;
   --color-gray-70: #292d3a;
@@ -33,12 +35,34 @@
   --color-gray-110: #8e9aa9;
   --color-gray-120: #b8c1cd;
   --color-gray-130: #d5dce5;
+  --color-gray-140: #e9eef4;
   --color-gray-150: #f7fbff;
   --color-brand-110: #6ad0e5;
   --color-brand-130: #cbedff;
   --color-brand-140: #eaf9ff;
   --color-brand-150: #f7feff;
   --base-print-key: #e1b03c;
+  /* Tribe's semantic tokens the control bar uses (tribe: src/lib/css/imported-vars.css), set to the scales above. */
+  --base-embed: var(--color-gray-20);
+  --base-print-subtle: var(--color-gray-110);
+  --base-print-light: var(--color-brand-150);
+  --input-ghost-border-hover: var(--color-gray-80);
+  --button-accented-print: var(--color-gray-120);
+  --button-accented-print-hover: var(--color-gray-150);
+  --button-more-print: var(--base-print-subtle);
+  --button-primary-bg: var(--color-brand-130);
+  --button-primary-bg-hover: var(--color-brand-140);
+  --button-primary-bg-active: var(--base-print-light);
+  --button-primary-print: var(--color-gray-30);
+  --button-primary-print-hover: var(--color-gray-10);
+  --button-primary-print-active: var(--color-gray-30);
+  --button-light-bg-active: var(--base-print-light);
+  --button-light-print-active: var(--color-gray-10);
+  --button-power-bg: var(--color-gray-20);
+  --button-power-off-print: var(--color-gray-90);
+  --button-power-off-print-hover: var(--color-gray-100);
+  --button-power-on-print: var(--button-primary-bg);
+  --button-power-on-print-hover: var(--button-primary-bg-hover);
   /* The page: darker than Audiotool's gray-20, so the device and the control bar read as the lit things on it. */
   --color-page: #0a0a0d;
 
