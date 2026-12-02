@@ -4,7 +4,7 @@
 // All links are relative, so the site works wherever it is served from (GitHub Pages now, a path on audiotool.com
 // later, behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
 import { createHash } from "node:crypto";
-import { LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, TUTORIALS } from "./data.mjs";
+import { LOGIN_ORIGINS, MORE_PLUGINS_URL, ORIGIN, PACKS, TUTORIALS } from "./data.mjs";
 import { ALL, ids, isEffect, pickOf, recentPicks, related } from "./model.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -27,10 +27,15 @@ const date = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric"
 export const PLAYER_STRINGS = {
   octave: "Octave",
   tempo: "Tempo",
-  loop: "Loops",
-  play: "Play loop",
+  play: "Play track",
   stop: "Stop",
-  loops: LOOPS,
+  mix_label: "Layers of the track",
+  mix_mute: "Click to mute or unmute",
+  mix_fx: "FX",
+  mix_fx_title: "Through the effect",
+  mix_solo: "Solo",
+  mix_level: "Level",
+  mix_placeholder: "Placeholder",
   midi_label: "MIDI input",
   midi_connect: "MIDI connect",
   midi_all: "All MIDI inputs",
