@@ -31,6 +31,11 @@ class FakeGain extends FakeNode {
   gain = new FakeParam(1);
 }
 class FakeSource extends FakeNode {
+  playbackRate = Object.assign(new FakeParam(1), {
+    setValueAtTime(v) {
+      this.value = v;
+    },
+  });
   start(when, offset) {
     this.started = { when, offset };
   }
@@ -196,4 +201,30 @@ test("defaults: play along with no layer to stand in for keeps the core layers, 
   const s = layerDefaults(groove, [], { playAlong: "" });
   assert.deepEqual(s.filter((l) => !l.muted).map((l) => l.id), ["drums", "bass", "keys"]);
   assert.ok(s.every((l) => !l.through));
+});
+
+test("a chosen tempo: the track plays faster or slower, every layer at the new rate and in phase", async () => {
+  const ctx = new FakeContext();
+  const fetchBuffer = (id) => (id === "voice" ? new Promise(() => {}) : Promise.resolve(new FakeBuffer(2, 48000 * 8, 48000)));
+  const t = new LayeredTrack(ctx, groove, { fetchBuffer, bus: busOf(ctx) });
+  t.setRate(1.5);
+  t.load().catch(() => {});
+  await new Promise((r) => setTimeout(r, 0));
+  t.play();
+  assert.ok(ctx.sources.every((s) => s.playbackRate.value === 1.5));
+  // 2 s at 1.5× is 3 s into the loop; from there at 0.5×, 4 s more is another 2 s.
+  ctx.currentTime = t.t0 + 2;
+  t.setRate(0.5);
+  assert.ok(Math.abs(t.at - 3) < 1e-9);
+  assert.ok(ctx.sources.every((s) => s.playbackRate.value === 0.5));
+  ctx.currentTime += 4;
+  const late = t.layers.find((l) => l.id === "drums");
+  t.set("drums", { muted: false });
+  assert.ok(Math.abs(phase(ctx.currentTime, t.t0, t.loop, t.rate, t.at).offset - 5) < 1e-9);
+  assert.ok(late.source);
+});
+
+test("phase at a rate: offsets count in the track's own seconds", () => {
+  assert.deepEqual(phase(4, 2, 8, 2, 1), { when: 4, offset: 5 });
+  assert.deepEqual(phase(1, 2, 8, 2, 1), { when: 2, offset: 1 });
 });

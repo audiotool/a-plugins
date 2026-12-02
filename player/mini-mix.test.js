@@ -47,12 +47,11 @@ const { createMiniMix } = await import("./mini-mix.js");
 const S = { mix_meta: "{key} · {bpm} BPM", mix_along: "Play along in {key}", play: "Play track", stop: "Stop", mix_label: "Layers", mix_on: "On or off", mix_fx: "FX", mix_fx_title: "Through the effect", mix_fx_na: "No effect here", mix_placeholder: "Placeholder" };
 function make() {
   const calls = [];
-  const playing = [];
-  const mix = createMiniMix({ S, loopBase: "/", build: "", audio: { start: async () => {} }, setEffect: (on) => calls.push(on), onPlaying: (on) => playing.push(on) });
+  const mix = createMiniMix({ S, loopBase: "/", build: "", audio: { start: async () => {} }, setEffect: (on) => calls.push(on) });
   mix.setChoices(["drums"]);
   const layers = mix.el.find("mix-layers");
   const strip = (id) => layers.children.find((s) => s.attributes["data-layer"] === id);
-  return { mix, calls, playing, strip, btn: (id, cls) => strip(id).find(cls) };
+  return { mix, calls, strip, btn: (id, cls) => strip(id).find(cls) };
 }
 
 test("the bar gets two groups: the track and the layers, every layer named (in full in its tooltip)", () => {
@@ -89,7 +88,7 @@ test("Effect Off holds the FX choices; FX on a layer while Off switches the effe
 });
 
 test("on an instrument the track plays along: all dry, the instrument's part off, a running track goes on", () => {
-  const { mix, strip, playing } = make();
+  const { mix, strip } = make();
   mix.play();
   mix.setChoices(null, { playAlong: "keys" });
   assert.equal(mix.playing, true);
@@ -106,7 +105,7 @@ test("on an instrument the track plays along: all dry, the instrument's part off
   mix.setChoices(["drums"]);
   assert.equal(strip("drums").find("mix-fx").disabled, false);
   mix.stop();
-  assert.deepEqual(playing, [true, false]);
+  assert.equal(mix.playing, false);
 });
 
 test("Play is an icon button: play while stopped, stop while playing, its name for screen readers", () => {
@@ -122,8 +121,21 @@ test("Play is an icon button: play while stopped, stop while playing, its name f
   assert.equal(iconOf(), "#tribe-play-filled");
 });
 
-test("a layer pill: its name only, FX as the effect-chain icon", () => {
-  const { strip } = make();
+test("a layer pill: its name only; FX with its lamp ahead of the label, lit while the layer goes through", () => {
+  const { mix, strip } = make();
   assert.equal(strip("drums").find("mix-name").textContent, "Drums");
-  assert.equal(strip("drums").find("mix-fx").children[0].children[0].attributes.href, "#tribe-fx-chain");
+  const fx = strip("drums").find("mix-fx");
+  assert.deepEqual(fx.children.map((c) => c.className), ["mix-led", "mix-fx-label"]);
+  assert.equal(fx.children[1].textContent, "FX");
+  mix.setChoices(["drums"]);
+  assert.equal(strip("drums").dataset.through, "true");
+  mix.showEffect(false);
+  assert.equal(strip("drums").dataset.through, "false", "the lamp goes dark while the effect is Off");
+});
+
+test("the track follows the player's tempo: its readout shows it", () => {
+  const { mix } = make();
+  mix.setChoices(["drums"]);
+  mix.setTempo(96);
+  assert.equal(mix.el.find("mix-key").textContent, "A minor · 96 BPM");
 });

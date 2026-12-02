@@ -14,12 +14,12 @@ const RAMP = 0.015;
 const START_DELAY = 0.06;
 
 /**
- * Where a layer's source starts so it plays in phase with a track that started (or starts) at `t0`: `when` in context
- * time and `offset` into the loop.
+ * Where a layer's source starts so it plays in phase with the track: `when` in context time and `offset` into the loop.
+ * The track was (or will be) at `at` seconds into the loop at context time `t0`, and runs at `rate` since.
  */
-export function phase(now, t0, loop) {
-  if (now <= t0) return { when: t0, offset: 0 };
-  return { when: now, offset: (now - t0) % loop };
+export function phase(now, t0, loop, rate = 1, at = 0) {
+  if (now <= t0) return { when: t0, offset: at };
+  return { when: now, offset: (at + (now - t0) * rate) % loop };
 }
 
 /**
@@ -73,6 +73,13 @@ export class LayeredTrack {
     this.fetchBuffer = fetchBuffer;
     this.playing = false;
     this.t0 = 0;
+    /** Seconds into the loop at t0. */
+    this.at = 0;
+    /**
+     * Playback speed (chosen tempo / the track's). Web Audio has no time-stretch, so the pitch moves with it, as on a
+     * turntable.
+     */
+    this.rate = 1;
     /** Called after every change of state, with the layers' state. */
     this.onChange = null;
 
@@ -121,6 +128,7 @@ export class LayeredTrack {
     if (this.playing) return this.load();
     this.playing = true;
     this.t0 = this.ctx.currentTime + START_DELAY;
+    this.at = 0;
     for (const l of this.layers) if (l.buffer) this.#startSource(l);
     this.#changed();
     return this.load();
@@ -130,6 +138,18 @@ export class LayeredTrack {
     this.playing = false;
     for (const l of this.layers) this.#stopSource(l);
     this.#changed();
+  }
+
+  /** Plays at `rate` times the track's speed from now on, every layer in step. */
+  setRate(rate) {
+    if (!(rate > 0) || rate === this.rate) return;
+    const now = this.ctx.currentTime;
+    if (this.playing && now > this.t0) {
+      this.at = phase(now, this.t0, this.loop, this.rate, this.at).offset;
+      this.t0 = now;
+    }
+    this.rate = rate;
+    for (const l of this.layers) l.source?.playbackRate.setValueAtTime(rate, Math.max(now, this.t0));
   }
 
   /** Changes a layer: `{ through, level, muted }`, any of them. */
@@ -160,8 +180,9 @@ export class LayeredTrack {
     const src = this.ctx.createBufferSource();
     src.buffer = layer.buffer;
     src.loop = true;
+    src.playbackRate.value = this.rate;
     src.connect(layer.levelNode);
-    const { when, offset } = phase(this.ctx.currentTime, this.t0, this.loop);
+    const { when, offset } = phase(this.ctx.currentTime, this.t0, this.loop, this.rate, this.at);
     src.start(when, offset);
     layer.source = src;
   }

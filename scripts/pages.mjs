@@ -27,9 +27,8 @@ const date = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric"
 export const PLAYER_STRINGS = {
   octave: "Octave",
   tempo: "Tempo",
-  tempo_track: "The track's tempo while it plays",
   bar_more: "Octave, keys, MIDI and presets",
-  tempo_hint: "Tempo: drag up or down, or click to type",
+  tempo_hint: "Tempo: drag up or down, or click to type. The track follows, and its pitch moves with it",
   notes_na: "This device doesn't play notes",
   keys_off: "On-screen keys are off: switch them on in settings, or play with your computer or MIDI keyboard",
   presets_na: "This device has no presets",
@@ -103,7 +102,8 @@ const LOGO_PLUG = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 
 const svgMark = (cls) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${LOGO_PLUG}"/></svg>`;
 const HEART = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5 4.2 12.9a4.9 4.9 0 0 1 6.9-6.9l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9Z" fill="var(--heart-fill, none)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
-const CLAIM = "Try here. Open in Audiotool.";
+/** The header's primary action (open.js on a page with a device: one click signed in, else sign-up or sign-in and back). */
+const CTA_TITLE = "Opens in Audiotool Studio, free";
 export const HOME_TITLE = "Free synths and effects for your browser";
 const HOME_LEDE = "Play free synthesizers, drum machines and effects right in your browser, then open them in Audiotool and make a track.";
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -175,6 +175,13 @@ export function makePages(ctx) {
 
   /** The header: the mark, the instruments and effects menus (featured first, all at a switch), the plugin search in the
    * middle (site-ui.js, over search.json) and the claim beside it. */
+  /** "Make a track with {Plugin}" where the page plays a device (its sound goes along), else "Open Audiotool". */
+  function navCta(current, up) {
+    if (!ALL[current] || !infos[current]) return `<a class="nav-cta" href="${utm(`${AT}/studio`, "nav")}" target="_blank" rel="noopener" data-cta="nav" title="${CTA_TITLE}">Open Audiotool</a>`;
+    const name = esc(ALL[current].name);
+    return `<a class="nav-cta" href="${utm(openUrl(current), `nav-${current}`)}" target="_blank" rel="noopener" data-cta="${current}" title="${CTA_TITLE}" aria-label="Make a track with ${name}"><span class="nav-cta-long" aria-hidden="true">Make a track with <span class="nav-cta-name">${name}</span></span><span class="nav-cta-short" aria-hidden="true">Make a track</span></a>`;
+  }
+
   function nav(current, up) {
     const item = (k) => `<a href="${up}${k}/" data-spa data-id="${k}"${k === current ? ' aria-current="page"' : ""}${ALL[k].featured ? "" : " data-all"}><img src="${cover(k, up)}" alt="" width="28" height="28" loading="lazy" /><span><b>${esc(ALL[k].name)}</b><span>${esc(ALL[k].kind)}</span></span></a>`;
     const menu = (label, type, list) => {
@@ -204,7 +211,7 @@ ${rest.map((k) => `            ${item(k)}`).join("\n")}
       <input type="search" name="q" placeholder="Search plugins" aria-label="Search plugins" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
       <ul class="nav-search-results" id="search-results" role="listbox" hidden></ul>
     </form>
-    <p class="nav-claim">${esc(CLAIM)}</p>`;
+    ${navCta(current, up)}`;
   }
 
   /** Audiotool's footer (tribe: global-footer.svelte), with the site's own links first. */

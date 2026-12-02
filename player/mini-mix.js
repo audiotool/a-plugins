@@ -8,7 +8,7 @@
 // and tempo) and the layers; the bar lays them out.
 //
 // On an instrument the track keeps playing for the visitor to play along: every layer dry, the instrument's own part
-// (playAlong) off, the FX switches disabled. onPlaying(playing) lets the player hold its tempo at the track's.
+// (playAlong) off, the FX switches disabled. setTempo(bpm) sets the track's speed to the player's tempo.
 //
 // Each layer plays into its own send of the effect bus (player/routing.js), so the effect's On/Off switch and the
 // layers' FX switches act on the same sends: Off takes every layer around the effect and keeps their choices, and
@@ -41,13 +41,14 @@ function el(tag, attrs = {}, ...children) {
  * @param {(err: Error) => void} [o.onError]
  * @param {string} [o.track]
  */
-export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying = () => {}, onError = console.warn, track: trackId = "groove" }) {
+export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = console.warn, track: trackId = "groove" }) {
   const track = TRACKS[trackId];
   let state = layerDefaults(track);
   let engine = null;
   let playing = false;
   let choices = null;
   let effectOn = true;
+  let bpm = track.bpm;
   const buffers = new Map();
 
   const playLabel = el("span", { class: "visually-hidden", text: S.play });
@@ -57,7 +58,8 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
   for (const l of track.layers) {
     // The name is the layer's switch: its lamp lit while the layer plays.
     const on = el("button", { type: "button", class: "mix-on", "aria-pressed": "false", title: `${l.name}: ${S.mix_on}`, "aria-label": l.name }, el("span", { class: "mix-name", text: l.short ?? l.name }));
-    const fx = el("button", { type: "button", class: "mix-fx", "aria-pressed": "false", title: S.mix_fx_title, "aria-label": `${l.name}: ${S.mix_fx_title}` }, icon("fx-chain"));
+    // FX with its lamp ahead of the label, lit while the layer goes through the effect.
+    const fx = el("button", { type: "button", class: "mix-fx", "aria-pressed": "false", title: S.mix_fx_title, "aria-label": `${l.name}: ${S.mix_fx_title}` }, el("span", { class: "mix-led", "aria-hidden": "true" }), el("span", { class: "mix-fx-label", text: S.mix_fx }));
     const strip = el("div", { class: "mix-layer", "data-layer": l.id }, on, fx);
     on.addEventListener("click", () => change(l.id, { muted: !get(l.id).muted }));
     fx.addEventListener("click", () => change(l.id, { through: !get(l.id).through }));
@@ -81,7 +83,7 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
   function show() {
     root.dataset.effect = effectOn ? "on" : "off";
     root.dataset.mode = choices ? "effect" : "along";
-    meta.textContent = (choices ? S.mix_meta : S.mix_along).replace("{key}", track.key).replace("{bpm}", String(track.bpm));
+    meta.textContent = (choices ? S.mix_meta : S.mix_along).replace("{key}", track.key).replace("{bpm}", String(bpm));
     for (const s of state) {
       const u = strips.get(s.id);
       u.strip.dataset.through = String(s.through && effectOn);
@@ -93,8 +95,7 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
     }
     playButton.setAttribute("aria-pressed", String(playing));
     playLabel.textContent = playButton.title = playing ? S.stop : S.play;
-    if (playing !== wasPlaying) playButton.replaceChildren(icon(playing ? "stop-filled" : "play-filled"), playLabel);
-    if (playing !== wasPlaying) onPlaying((wasPlaying = playing));
+    if (playing !== wasPlaying) playButton.replaceChildren(icon((wasPlaying = playing) ? "stop-filled" : "play-filled"), playLabel);
   }
 
   function change(id, changes) {
@@ -130,6 +131,7 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
       if (!playing) return;
       if (!audio.bus) throw new Error("no audio");
       engine ??= new LayeredTrack(audio.ctx, track, { fetchBuffer: fetchBuffer(audio.ctx), bus: audio.bus, gain: LOOP_GAIN, state });
+      engine.setRate(bpm / track.bpm);
       await engine.play();
     } catch (err) {
       onError(err);
@@ -168,6 +170,12 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
     /** The effect's On/Off switch changed (the bus already routes the sends): show the FX switches as held. */
     showEffect(on) {
       effectOn = on;
+      show();
+    },
+    /** The player's tempo: the track follows it (its pitch with it, see LayeredTrack.setRate). */
+    setTempo(value) {
+      bpm = value;
+      engine?.setRate(bpm / track.bpm);
       show();
     },
     state: () => state,

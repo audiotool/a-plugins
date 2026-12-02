@@ -27,6 +27,7 @@ import { installNavigation } from "./navigate.js";
 import { NoteRouter } from "./notes.js";
 import { installOpen } from "./open.js";
 import { EffectBus } from "./routing.js";
+import { OPEN_PAGE_UI, spacePlays } from "./space.js";
 
 /** Audiotool Studio grants a device at most this width; wider interfaces lay out to it. */
 const STUDIO_MAX_WIDTH = 1600;
@@ -34,8 +35,16 @@ const STUDIO_MAX_WIDTH = 1600;
 const DEFAULT_OCTAVE = 48;
 /** The effect's On/Off switch; relayed from the device frame like the note keys. */
 const BYPASS_CODE = "KeyB";
+/** Play track and Stop, from anywhere on the page (space.js); relayed from the device frame too. */
+const SPACE_CODE = "Space";
 /** The keys the start line and the key hint name. */
 const HINT_CODES = ["KeyA", "KeyS", "KeyD", "KeyF"];
+/** Fitting to the window never makes a device smaller than this (px): a very short window scrolls instead. */
+const MIN_FIT_HEIGHT = 200;
+/** Space kept clear between the start line and the bar (px). */
+const STRIP_ROOM = 12;
+/** The start line never gets narrower than this (px) to follow a device scaled down to fit. */
+const STRIP_MIN_WIDTH = 520;
 
 function el(tag, attrs = {}, ...children) {
   const e = document.createElement(tag);
@@ -159,7 +168,6 @@ function createPlayer(root) {
     build,
     audio: audioApi,
     setEffect: (on) => setEffect(on),
-    onPlaying: (on) => holdTempo(on),
     onError: (err) => {
       console.warn(err);
       say(S.error_load);
@@ -169,7 +177,7 @@ function createPlayer(root) {
   const bypass = el(
     "button",
     { type: "button", class: "player-bypass", "aria-pressed": "true", "aria-keyshortcuts": "B", title: S.effect_title },
-    icon("power"),
+    icon("instrument-fx"),
     el("span", { class: "visually-hidden", text: `${S.effect} ` }),
     el("span", { class: "visually-hidden player-bypass-state" }),
   );
@@ -234,7 +242,10 @@ function createPlayer(root) {
   if (!root.hasAttribute("data-embed")) {
     const html = document.documentElement;
     html.classList.add("has-player-bar");
-    new ResizeObserver(() => html.style.setProperty("--player-bar-h", `${bar.offsetHeight}px`)).observe(bar);
+    new ResizeObserver(() => {
+      html.style.setProperty("--player-bar-h", `${bar.offsetHeight}px`);
+      fit();
+    }).observe(bar);
   }
 
   const keyboard = new Keyboard(keysEl, router, (s) => {
@@ -340,14 +351,18 @@ function createPlayer(root) {
       boxH = cfg.maxHeight;
       boxW = Math.round((cfg.maxHeight * cw) / ch);
     }
-    if (isFull()) {
-      const height = Math.max(120, root.clientHeight - bar.offsetHeight);
-      const s = Math.min(width / cw, height / ch);
-      boxW = Math.floor(cw * s);
-      boxH = Math.floor(ch * s);
+    // The whole device in view, kept to its shape: in full screen above the bar; on the page below the sticky header,
+    // with the line under it and above the fixed bar. A tutorial's frame grows to the player instead.
+    const height = isFull() ? root.clientHeight - bar.offsetHeight : root.hasAttribute("data-embed") ? Infinity : pageRoom();
+    if (boxH > height) {
+      const s = Math.max(MIN_FIT_HEIGHT, height) / ch;
+      boxW = Math.min(width, Math.floor(cw * s));
+      boxH = Math.floor((boxW * ch) / cw);
     }
     box.style.width = `${boxW}px`;
     box.style.height = `${boxH}px`;
+    // The line about the device stays under it: as wide as the device, unless that's too narrow to read.
+    strip.style.maxWidth = boxW < width ? `${Math.max(boxW, STRIP_MIN_WIDTH)}px` : "";
     const frame = shown?.frame;
     if (!frame) return;
     const s = boxW / cw;
@@ -355,7 +370,17 @@ function createPlayer(root) {
     frame.style.height = `${H}px`;
     frame.style.transform = `translate(${-cl * s}px, ${-ct * s}px) scale(${s})`;
   }
+  /** The window's height for the device on the page: below the sticky header, above the start line and the bar. */
+  function pageRoom() {
+    const header = document.querySelector(".nav");
+    const headerH = header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
+    const gap = parseFloat(getComputedStyle(root).marginTop) || 0;
+    const stripH = strip.offsetHeight ? strip.offsetHeight + STRIP_ROOM : 0;
+    return window.innerHeight - headerH - gap - stripH - bar.offsetHeight;
+  }
   new ResizeObserver(fit).observe(root);
+  new ResizeObserver(fit).observe(strip);
+  window.addEventListener("resize", fit);
 
   // --- full screen -------------------------------------------------------------------------------------------------
   // Where the browser has no full screen for elements (iPhone), the player covers the window instead.
@@ -533,7 +558,7 @@ function createPlayer(root) {
       host.onFrameEvent = onFrameEvent;
       shown = host;
       showPresets(manifest);
-      host.showUi(box, html, [...RELAYED_CODES, BYPASS_CODE]);
+      host.showUi(box, html, [...RELAYED_CODES, BYPASS_CODE, SPACE_CODE]);
       fit();
       if (running) await startDevice(host, gen);
     })().catch((err) => {
@@ -573,18 +598,19 @@ function createPlayer(root) {
     presetSelect.value = "";
   }
 
-  let tempoLocked = false;
+  /** The device's tempo and the track's: the track follows it (mini-mix.js setTempo). It holds through Play. */
   function setTempo(bpm) {
     tempo.value = String(bpm);
     tempoValue.textContent = tempo.value;
     tempoReadout.setAttribute("aria-valuenow", tempo.value);
     shown?.setTempo(bpm);
+    source.setTempo?.(bpm);
   }
   const bpmNow = () => parseTempo(tempo.value) ?? 120;
   // Drag up or down; a press that doesn't move opens the field.
   let drag = null;
   tempoReadout.addEventListener("pointerdown", (e) => {
-    if (tempoLocked || !tempo.hidden || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (!tempo.hidden || (e.pointerType === "mouse" && e.button !== 0)) return;
     e.preventDefault();
     tempoReadout.focus();
     tempoReadout.setPointerCapture(e.pointerId);
@@ -608,17 +634,17 @@ function createPlayer(root) {
   tempoReadout.addEventListener("pointercancel", (e) => endDrag(e, true));
   tempoReadout.addEventListener("dblclick", () => editTempo());
   tempoReadout.addEventListener("keydown", (e) => {
-    if (e.target !== tempoReadout || tempoLocked) return;
+    if (e.target !== tempoReadout) return;
     const step = e.shiftKey ? 10 : 1;
     if (e.key === "ArrowUp" || e.key === "ArrowDown") setTempo(dragTempo(bpmNow(), e.key === "ArrowUp" ? -step : step));
-    else if (e.key === "Enter" || e.key === " ") editTempo();
+    else if (e.key === "Enter") editTempo();
     else return;
     e.preventDefault();
     e.stopPropagation();
   });
   let tempoBefore = 120;
   function editTempo() {
-    if (tempoLocked || !tempo.hidden) return;
+    if (!tempo.hidden) return;
     tempoBefore = bpmNow();
     tempo.hidden = false;
     tempoReadout.classList.add("is-editing");
@@ -640,17 +666,6 @@ function createPlayer(root) {
     }
   });
   tempo.addEventListener("blur", () => closeTempo(true));
-  /** While the track plays, the device runs at its tempo (synced delays, arpeggios and LFOs stay with the music). */
-  function holdTempo(on) {
-    if (on) {
-      closeTempo(false);
-      setTempo(source.track?.bpm ?? bpmNow());
-    }
-    tempoLocked = on;
-    tempoReadout.classList.toggle("is-locked", on);
-    tempoReadout.setAttribute("aria-disabled", String(on));
-    tempoReadout.title = on ? S.tempo_track : S.tempo_hint;
-  }
 
   // --- input --------------------------------------------------------------------------------------------------------
   const typing = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -663,8 +678,31 @@ function createPlayer(root) {
     if (type === "keydown" && code in NOTE_CODES) startAudio();
     return keyboard.key(type, code, repeat);
   };
+  // Space: a keydown the track took takes its keyup too, so a clicked button under the focus doesn't press as well.
+  let spaceTaken = false;
+  const pageOpen = () => !!document.querySelector(OPEN_PAGE_UI);
+  const keyboardFocus = (t) => {
+    try {
+      return t instanceof Element && t.matches(":focus-visible");
+    } catch {
+      return false;
+    }
+  };
+  const onSpace = (e) => {
+    if (e.type === "keyup") {
+      if (spaceTaken) e.preventDefault();
+      spaceTaken = false;
+      return;
+    }
+    if (!spacePlays(e.target, { keyboardFocus: keyboardFocus(e.target), open: pageOpen() })) return;
+    e.preventDefault();
+    spaceTaken = true;
+    if (!e.repeat) source.toggle();
+  };
   const onKey = (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.code === SPACE_CODE) return onSpace(e);
+    if (typing(e.target)) return;
     if (playKey(e.type, e.code, e.repeat)) e.preventDefault();
   };
   window.addEventListener("keydown", onKey);
@@ -679,6 +717,8 @@ function createPlayer(root) {
     if (d.np === "gesture") startAudio();
     else if (d.np === "blur") {
       if (!document.hasFocus()) keyboard.releaseKeys();
+    } else if (d.code === SPACE_CODE) {
+      if (d.type === "keydown" && !d.repeat && !pageOpen()) source.toggle();
     } else playKey(d.type, d.code, d.repeat);
   }
 

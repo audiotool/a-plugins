@@ -93,15 +93,31 @@ body { font-size: 16px; }
 .brand { display: inline-flex; flex: none; align-items: center; gap: 8px; color: var(--color-gray-150); text-decoration: none; }
 .brand-mark { width: 26px; height: 26px; }
 .brand-word { width: auto; height: 20px; }
-.nav-claim { justify-self: end; margin: 0; color: var(--color-gray-110); font-size: 12px; font-weight: 500; white-space: nowrap; }
+/* The page's primary action (Tribe's primary button): "Make a track with {Plugin}", "Make a track" when narrow, always
+ * one line. */
+.nav-cta { box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-self: end; max-width: 100%; height: 32px; padding: 0 16px; border-radius: 999px; background: var(--button-primary-bg); color: var(--button-primary-print); font-size: 13px; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color 50ms, color 50ms; }
+.nav-cta:hover { background: var(--button-primary-bg-hover); color: var(--button-primary-print-hover); }
+.nav-cta:active { background: var(--button-primary-bg-active); color: var(--button-primary-print-active); }
+.nav-cta:focus-visible { outline: 2px solid var(--base-print-light); outline-offset: 2px; }
+.nav-cta-long { display: inline-flex; min-width: 0; }
+.nav-cta-name { display: inline-block; max-width: 14em; margin-left: 0.3em; overflow: hidden; text-overflow: ellipsis; }
+.nav-cta-short { display: none; }
 @media (max-width: 1320px) {
-  .nav-claim { display: none; }
+  .nav-cta-long { display: none; }
+  .nav-cta-short { display: inline; }
 }
 @media (max-width: 1080px) {
-  .nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .nav { display: flex; flex-wrap: nowrap; gap: 8px 16px; }
   .nav-start { flex-wrap: wrap; }
   .nav-menus { flex-wrap: wrap; }
-  .nav-search { flex: 1 1 220px; max-width: 440px; margin-left: auto; }
+  .nav-search { flex: 1 1 220px; min-width: 0; max-width: 440px; margin-left: auto; }
+}
+/* Narrow: the mark, the menus and the button in one row, the search in its own. */
+@media (max-width: 720px) {
+  .nav { flex-wrap: wrap; }
+  .nav-start { flex: 1 1 0; }
+  .nav-cta { order: 2; margin-left: auto; padding: 0 14px; }
+  .nav-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
 }
 @media (max-width: 560px) {
   .nav-search { flex-basis: 100%; max-width: none; margin-left: 0; }
