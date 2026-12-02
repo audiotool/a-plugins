@@ -583,7 +583,7 @@ export const DEVICES = {
       ["Patching", "Cables between all modules"],
     ],
     tour: [
-      { title: "VOLLBRUCH", body: "A <strong>modular synth rack</strong>.\nThe sound browser opens first: click a sound to hear it, double-click to load it." },
+      { title: "VOLLBRUCH", body: "A <strong>modular synth rack</strong>.\nThe sound browser opens first: click a sound to hear it, double-click to load it. Close the browser to follow the tour on the rack." },
       { title: "Sounds", body: "Browse sounds and patterns, undo and redo.", box: [232, 25, 561, 32] },
       { title: "Sound modules", body: "Oscillators, mixer, filter, amp and voice. Drag cables between the sockets.", box: [32, 74, 1096, 266] },
       { title: "Modulation and effects", body: "Envelope, LFO, modulator, quantizer, the effect chain and the output.", box: [32, 357, 1096, 261] },
@@ -1729,7 +1729,7 @@ export const DEVICES = {
       ["Clarity", "Sibilance, brightness"],
     ],
     tour: [
-      { title: "Vocoder", body: "A <strong>channel vocoder</strong> that makes a synth talk.\nPlay the spoken loop below the device." },
+      { title: "Vocoder", body: "A <strong>channel vocoder</strong> that makes a synth talk.\nPress Play loop to hear the spoken vocal." },
       { title: "Bands", body: "The level of every band of the voice, over the keyboard the carrier plays.", box: [52, 142, 1497, 332] },
       { title: "Carrier", body: "What talks: the synth <strong>following the voice</strong>, a chord, noise for whispers, an external input or MIDI notes; with wave and octave.", box: [52, 502, 490, 251] },
       { title: "Key and harmony", body: "The key and scale the carrier snaps to, and what it plays: one note, octaves, fifths, a triad, sevenths or wide.", box: [564, 502, 470, 238] },
@@ -1820,20 +1820,23 @@ export const PACKS = {
 export const DAY_ONE = "2026-11-23";
 export const PICKS = {};
 
-/** Tutorials: a question people search for, answered with a plugin you can play on the page. */
+/** Tutorials: a question people search for, answered with a plugin you can play on the page. A step may end with the
+ *  values that "Set it for me" gives the device (parameter name → plain value, a choice by its index); they add up from
+ *  step to step on top of the start sound. `params` names the device's parameter ids (from its interface's metadata). */
 export const TUTORIALS = {
   "reese-bass": {
     device: "reese",
     title: "How to make a Reese bass",
     query: "Reese bass tutorial",
     lede: "The Reese bass is two detuned saw waves beating against each other, a sound that runs through drum and bass, dubstep and techno. Here is how to build one, with a synth you can play right on this page.",
+    params: { Octave: 1, Detune: 3, Sub: 8, Cutoff: 12, Reso: 13, Glide: 22, "LFO Rate": 28, "LFO Cutoff": 31, Dirt: 32, Squash: 35, Motion: 37, Scream: 42 },
     steps: [
-      ["Start with a low note", "Hold a note around C1 or C2. A Reese lives in the low end, where the beating between the two oscillators turns into movement."],
-      ["Detune", "Turn up <strong>Detune</strong> until the note starts to roll. A little gives a slow, wide wobble; a lot gives the classic aggressive growl."],
-      ["Add sub", "Bring in <strong>Sub</strong> so the bass still has weight on big speakers when the detuned saws spread out."],
-      ["Shape with the filter", "Lower <strong>Cutoff</strong> for a darker, rolling bass, raise it and add <strong>Scream</strong> for the neuro sound."],
-      ["Dirt and squash", "<strong>Dirt</strong> adds distortion and <strong>Squash</strong> compresses it, so the bass stays loud and even."],
-      ["Move it", "Use <strong>Motion</strong> and the tempo-synced wobble for bass that changes over the bar. Glide makes the lines slide."],
+      ["Start with a low note", "Hold a note around C1 or C2. A Reese lives in the low end, where the beating between the two oscillators turns into movement.", { Octave: 1, Detune: 0, Sub: 0 }],
+      ["Detune the saws", "Turn up <strong>Detune</strong> until the note starts to roll. A little gives a slow, wide wobble; a lot gives the classic aggressive growl.", { Detune: 55 }],
+      ["Add sub", "Bring in <strong>Sub</strong> so the bass still has weight on big speakers when the detuned saws spread out.", { Sub: 70 }],
+      ["Shape with the filter", "Lower <strong>Cutoff</strong> for a darker, rolling bass, raise it and add <strong>Scream</strong> for the neuro sound.", { Cutoff: 1800, Reso: 25, Scream: 40 }],
+      ["Add dirt and squash", "<strong>Dirt</strong> adds distortion and <strong>Squash</strong> compresses it, so the bass stays loud and even.", { Dirt: 45, Squash: 50 }],
+      ["Move it", "Use <strong>Motion</strong> and the tempo-synced wobble for bass that changes over the bar. Glide makes the lines slide.", { Motion: 50, "LFO Rate": 6, "LFO Cutoff": 40, Glide: 120 }],
     ],
   },
   "chiptune-sid": {
@@ -1841,12 +1844,13 @@ export const TUTORIALS = {
     title: "Chiptune with the SID 6581",
     query: "SID chiptune tutorial",
     lede: "The sound chip of the 8-bit home computers made the music of a whole generation of games. This guide shows how its fast arpeggios, pulse leads and noise drums work, on a chip synth in your browser.",
+    params: { Waveform: 2, SID1Wave: 3, SID1PW: 7, PulseWidth: 11, Attack: 12, Decay: 13, Sustain: 14, Release: 15, PitchDecay: 16, PitchDrop: 17, FilterMode: 18, Cutoff: 19, Resonance: 20, ArpRate: 21, ArpMode: 22, LayerDetune: 25, StereoSpread: 28, SID2On: 34, SID3On: 35 },
     steps: [
-      ["Pick a waveform", "Start with the <strong>pulse</strong> wave and move its width: narrow sounds thin and nasal, wide sounds hollow. Triangle is soft, saw is bright."],
-      ["Play a chord", "Hold three keys. The <strong>50 Hz arpeggiator</strong> plays them one after another so fast that they blur into a chord: the classic chiptune trick from a time when the chip had only three voices."],
-      ["Use the filter", "The chip's resonant filter in low, band or high pass gives leads and basses their bite."],
-      ["Make drums", "Switch to noise and use the <strong>pitch drop</strong> with a short decay: a kick, a snare and hi-hats from the same chip."],
-      ["Stack chips", "Turn on up to four chips with detune and spread for a sound far bigger than the original machine could make."],
+      ["Pick a waveform", "Start with the <strong>pulse</strong> wave and move its width: narrow sounds thin and nasal, wide sounds hollow. Triangle is soft, saw is bright.", { ArpRate: 0, Waveform: 0, SID1Wave: 0, PulseWidth: 20, SID1PW: 20 }],
+      ["Play a chord", "Hold three keys. The <strong>50 Hz arpeggiator</strong> plays them one after another so fast that they blur into a chord: the classic chiptune trick from a time when the chip had only three voices.", { ArpRate: 5, ArpMode: 0 }],
+      ["Use the filter", "The chip's resonant filter in low, band or high pass gives leads and basses their bite.", { FilterMode: 1, Cutoff: 1500, Resonance: 8 }],
+      ["Make drums", "Switch to noise and use the <strong>pitch drop</strong> with a short decay: a kick, a snare and hi-hats from the same chip.", { ArpRate: 0, Waveform: 3, SID1Wave: 3, PitchDrop: 24, PitchDecay: 80, Attack: 1, Decay: 180, Sustain: 0, Release: 60, FilterMode: 0 }],
+      ["Stack chips", "Turn on up to four chips with detune and spread for a sound far bigger than the original machine could make.", { Waveform: 0, SID1Wave: 0, PitchDrop: 0, PitchDecay: 0, Attack: 2, Decay: 400, Sustain: 80, Release: 180, FilterMode: 1, ArpRate: 5, SID2On: 1, SID3On: 1, LayerDetune: 12, StereoSpread: 70 }],
     ],
   },
   "vocoder-free": {
@@ -1854,13 +1858,14 @@ export const TUTORIALS = {
     title: "Vocoder tutorial: make a synth talk, free in your browser",
     query: "free vocoder tutorial",
     lede: "A vocoder lays the shape of a voice over a synth, the robot voice of electronic music since the 1970s. Try it with a spoken loop and learn what each part does.",
+    params: { Carrier: 0, Key: 1, Scale: 2, Chord: 3, Bands: 9, Freeze: 14, Sibilance: 15, Bright: 16 },
     steps: [
-      ["Play the spoken loop", "Press Play loop below the vocoder: the voice is the modulator, and the built-in synth is the carrier that talks."],
-      ["Choose the carrier", "<strong>Voice</strong> lets the synth follow the pitch of the voice, <strong>Chord</strong> plays a chord in the key you set, <strong>Noise</strong> turns it into a whisper."],
-      ["Set the key", "Pick a key and scale and how many notes the carrier plays: one, octaves, fifths, a triad, sevenths or wide."],
-      ["Bands", "More bands make the words clearer, fewer bands make the sound more robotic. 16 to 24 is a good start."],
-      ["Keep the words clear", "Raise <strong>Sibilance</strong> and <strong>Bright</strong> so S and T sounds come through. <strong>Formant</strong> shifts the voice up or down without changing the notes."],
-      ["Freeze", "<strong>Freeze</strong> holds a vowel while the carrier plays on: a pad made of a voice."],
+      ["Play the spoken loop", "Press Play loop: the voice is the modulator, and the built-in synth is the carrier that talks."],
+      ["Choose the carrier", "<strong>Voice</strong> lets the synth follow the pitch of the voice, <strong>Chord</strong> plays a chord in the key you set, <strong>Noise</strong> turns it into a whisper.", { Carrier: 1 }],
+      ["Set the key", "Pick a key and scale and how many notes the carrier plays: one, octaves, fifths, a triad, sevenths or wide.", { Key: 9, Scale: 2, Chord: 4 }],
+      ["Choose the bands", "More bands make the words clearer, fewer bands make the sound more robotic. 16 to 24 is a good start.", { Bands: 2 }],
+      ["Keep the words clear", "Raise <strong>Sibilance</strong> and <strong>Bright</strong> so S and T sounds come through. <strong>Formant</strong> shifts the voice up or down without changing the notes.", { Sibilance: 75, Bright: 9 }],
+      ["Freeze a vowel", "<strong>Freeze</strong> holds a vowel while the carrier plays on: a pad made of a voice.", { Freeze: 1 }],
     ],
   },
 };

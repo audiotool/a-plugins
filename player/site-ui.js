@@ -382,6 +382,27 @@ document.addEventListener("change", (e) => {
   applyCatalog();
 });
 
+// --- tutorials: the frame as tall as its player, and "Set it for me" ----------------------------------------------
+
+const tutorialFrame = () => document.querySelector(".tutorial-player iframe");
+window.addEventListener("message", (e) => {
+  const frame = tutorialFrame();
+  const d = e.data;
+  if (!frame || e.source !== frame.contentWindow || e.origin !== location.origin || d?.np !== "a-plugins" || d.t !== "height") return;
+  if (d.h > 0) frame.style.height = `${d.h}px`;
+});
+document.addEventListener("click", (e) => {
+  const button = e.target.closest?.("button[data-set]");
+  const frame = tutorialFrame();
+  if (!button || !frame?.contentWindow) return;
+  frame.contentWindow.postMessage({ np: "a-plugins", t: "set", values: JSON.parse(button.dataset.set) }, location.origin);
+  const label = button.dataset.label || button.textContent;
+  button.dataset.label = label;
+  button.textContent = button.dataset.done;
+  clearTimeout(button.reset);
+  button.reset = setTimeout(() => (button.textContent = label), 2500);
+});
+
 // --- conversions ----------------------------------------------------------------------------------------------------
 
 document.addEventListener(
