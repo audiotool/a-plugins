@@ -1,10 +1,11 @@
 // The mini mix on effect pages: Play track and the layers of a track (player/tracks.js) as a row of channel strips,
-// each with a switch "through the effect or past it", a level, mute (its name) and solo. The audio is
+// each with its name, FX ("through the effect or past it"), M (mute), S (solo) and a level. The audio is
 // player/layered-track.js, created on the first Play inside the page's audio context.
 //
 // The source in the control bar's source slot (player/main.js). Anything else that plays through the effect can take
 // the slot with the same shape: `el`, setChoices(ids) (data-loops, or null on an instrument), toggle(), stop(),
-// `playing` and showEffect(on).
+// `playing` and showEffect(on). `el` holds two parts, the transport (Play track and the track's name) and the layers;
+// the control bar lays them out.
 //
 // Each layer plays into its own send of the effect bus (player/routing.js), so the effect's On/Off switch and the
 // layers' FX switches act on the same sends: Off takes every layer around the effect and keeps their choices, and
@@ -49,16 +50,17 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = 
   const strips = new Map();
   const list = el("div", { class: "mix-layers", role: "group", "aria-label": S.mix_label });
   for (const l of track.layers) {
-    const name = el("button", { type: "button", class: "mix-name", "aria-pressed": "true", title: S.mix_mute, text: l.name });
+    const name = el("span", { class: "mix-name", title: l.name, text: l.name });
     const fx = el("button", { type: "button", class: "mix-fx", "aria-pressed": "false", title: S.mix_fx_title, "aria-label": `${l.name}: ${S.mix_fx_title}`, text: S.mix_fx });
+    const mute = el("button", { type: "button", class: "mix-mute", "aria-pressed": "false", title: S.mix_mute, "aria-label": `${l.name}: ${S.mix_mute}`, text: "M" });
     const solo = el("button", { type: "button", class: "mix-solo", "aria-pressed": "false", title: S.mix_solo, "aria-label": `${l.name}: ${S.mix_solo}`, text: "S" });
     const level = el("input", { type: "range", class: "mix-level", min: "0", max: "1", step: "0.01", "aria-label": `${l.name}: ${S.mix_level}` });
-    const strip = el("div", { class: "mix-layer", "data-layer": l.id }, name, el("span", { class: "mix-row" }, fx, solo), level);
-    name.addEventListener("click", () => change(l.id, { muted: !get(l.id).muted }));
+    const strip = el("div", { class: "mix-layer", "data-layer": l.id }, name, el("span", { class: "mix-row" }, fx, mute, solo), level);
+    mute.addEventListener("click", () => change(l.id, { muted: !get(l.id).muted }));
     fx.addEventListener("click", () => change(l.id, { through: !get(l.id).through }));
     solo.addEventListener("click", () => change(l.id, { solo: !get(l.id).solo }));
     level.addEventListener("input", () => change(l.id, { level: Number(level.value) }));
-    strips.set(l.id, { strip, name, fx, solo, level });
+    strips.set(l.id, { strip, fx, mute, solo, level });
     list.append(strip);
   }
   const credit = el(
@@ -67,21 +69,23 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = 
     el("span", { text: track.name }),
     ...(track.placeholder ? [el("span", { class: "mix-badge", title: track.credit, text: S.mix_placeholder })] : []),
   );
-  const mixEl = el("div", { class: "mix" }, list, credit);
-  const root = el("div", { class: "player-loops player-mix" }, playButton, mixEl);
+  const transport = el("div", { class: "mix-transport" }, playButton, credit);
+  const root = el("div", { class: "player-mix" }, transport, list);
   playButton.addEventListener("click", () => toggle());
 
   const get = (id) => state.find((s) => s.id === id);
 
   function show() {
     const anySolo = state.some((s) => s.solo);
-    mixEl.dataset.effect = effectOn ? "on" : "off";
+    root.dataset.effect = effectOn ? "on" : "off";
     for (const s of state) {
       const u = strips.get(s.id);
       const audible = !s.muted && (!anySolo || s.solo);
       u.strip.dataset.through = String(s.through && effectOn);
       u.strip.dataset.audible = String(audible);
-      u.name.setAttribute("aria-pressed", String(!s.muted));
+      u.strip.dataset.muted = String(s.muted);
+      u.strip.dataset.solo = String(s.solo);
+      u.mute.setAttribute("aria-pressed", String(s.muted));
       u.fx.setAttribute("aria-pressed", String(s.through));
       u.solo.setAttribute("aria-pressed", String(s.solo));
       if (document.activeElement !== u.level) u.level.value = String(s.level);

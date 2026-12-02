@@ -161,10 +161,10 @@ function createPlayer(root) {
   const noteCtls = [octaveCtl, keysToggle, midiBox, panic];
   const bar = el(
     "div",
-    { class: "player-bar" },
+    { class: "player-bar", role: "group", "aria-label": S.bar_label },
     fxCtl,
     octaveCtl,
-    el("label", { class: "player-ctl" }, el("span", { class: "player-label", text: S.tempo }), tempo, el("span", { class: "player-label", text: "BPM" })),
+    el("label", { class: "player-ctl player-tempo" }, el("span", { class: "player-label", text: S.tempo }), tempo, el("span", { class: "player-label player-unit", text: "BPM" })),
     keysToggle,
     midiBox,
     presetBox,
@@ -176,6 +176,14 @@ function createPlayer(root) {
   const keyHint = el("p", { class: "player-key-hint", "aria-hidden": "true", hidden: "" });
   const keyZone = el("div", { class: "player-keyzone" }, keysEl, keyHint);
   root.replaceChildren(strip, stage, keyZone, bar);
+  // On the page the bar is fixed to the bottom of the window (player.css); the page keeps its height free below its
+  // content (--player-bar-h), so the bar never covers the end of the device or the page. A tutorial's frame keeps the
+  // bar in its flow.
+  if (!root.hasAttribute("data-embed")) {
+    const html = document.documentElement;
+    html.classList.add("has-player-bar");
+    new ResizeObserver(() => html.style.setProperty("--player-bar-h", `${bar.offsetHeight}px`)).observe(bar);
+  }
 
   const keyboard = new Keyboard(keysEl, router, (s) => {
     octave.textContent = s.octave;

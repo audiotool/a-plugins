@@ -184,12 +184,16 @@
     const openLink = href ? el("a", "ltour-open", { href, target: "_blank", rel: "noopener", "data-cta": `tour-${root.dataset.device}` }) : null;
     if (openLink) openLink.textContent = L.open;
 
-    /** Keeps the ring (or the device) in view, clear of the sticky menu and of the card when it sits at the bottom. */
+    /**
+     * Keeps the ring (or the device) in view, clear of the sticky menu, of the player's bar fixed to the bottom of the
+     * window (--player-bar-h, player/main.js) and of the card when it sits at the bottom.
+     */
     function reveal() {
       const target = ring.hidden ? box : ring;
       const r = target.getBoundingClientRect();
       const top = navOffset() + PAD;
-      const bottom = innerHeight - (card.classList.contains("is-sheet") ? card.offsetHeight + PAD : PAD);
+      const barH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--player-bar-h")) || 0;
+      const bottom = innerHeight - barH - (card.classList.contains("is-sheet") ? card.offsetHeight + PAD : PAD);
       if (r.top >= top && r.bottom <= bottom) return;
       const room = bottom - top;
       const dy = r.height > room || r.top < top ? r.top - top : r.bottom - bottom;

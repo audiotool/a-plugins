@@ -120,13 +120,16 @@ body { font-size: 16px; }
 .nav-menu-list span span { display: block; color: var(--muted); font-size: 12px; line-height: 1.25; }
 @media (max-width: 560px) {
   .nav-menu-list { grid-template-columns: 1fr; }
-  .nav-menus .nav-menu:last-child .nav-menu-list { left: auto; right: 0; }
 }
 
 /* Type and buttons */
 h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02em; line-height: 1.05; }
 .eyebrow { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.12em; color: var(--accent); }
 .lede { font-size: 18px; }
+/* Buttons never wrap: a label that doesn't fit makes the button wider, and the row around it wraps instead. */
+button,
+.btn,
+.ltour-open { white-space: nowrap; }
 .btn { gap: 8px; height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--color-brand-130); color: var(--color-gray-30); font-weight: 500; font-size: 14px; letter-spacing: 0; transition: background-color 50ms, color 50ms; }
 .btn:hover { background: var(--color-brand-140); color: var(--color-gray-20); }
 .btn:active { background: var(--color-brand-150); }
@@ -138,40 +141,6 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 /* The device grows or shrinks smoothly when another one takes its place. */
 .player { margin-top: 18px; }
 .player-box { transition: height 0.25s ease, width 0.25s ease, opacity 0.15s; }
-/* Effects: at the start of the control bar, a big Play track and the mini mix. */
-.player-loops { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--color-gray-110); }
-.player-loop-play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 8em; height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--color-brand-130); color: var(--color-gray-30); font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; }
-.player-loop-play::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
-.player-loop-play[aria-pressed="true"]::before { width: 10px; height: 10px; border: 0; border-radius: 1px; background: currentColor; }
-.player-loop-play:hover,
-.player-loop-play:focus-visible { background: var(--color-brand-140); }
-@media (max-width: 640px) {
-  .player-loop-play { min-width: 0; }
-}
-/* One strip per layer: its name mutes it, FX sends it through the effect, S solos it, the slider is its level. A layer
-   through the effect is outlined in the accent colour; a silent one is dimmed. */
-.mix { display: flex; flex: 1 1 520px; flex-direction: column; gap: 6px; min-width: 0; }
-.mix-layers { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
-.mix-layer { display: grid; gap: 4px; padding: 5px; border-radius: 6px; background: var(--color-gray-60); box-shadow: inset 0 0 0 1px var(--color-gray-70); transition: opacity 0.1s, box-shadow 0.1s; }
-.mix-layer[data-through="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
-.mix-layer[data-audible="false"] { opacity: 0.45; }
-.mix-name,
-.mix-fx,
-.mix-solo { height: 24px; padding: 0 6px; border: 0; border-radius: 4px; background: var(--color-gray-70); color: var(--color-gray-120); font: inherit; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mix-name { color: var(--color-gray-150); text-align: left; }
-.mix-name[aria-pressed="false"] { color: var(--color-gray-100); text-decoration: line-through; }
-.mix-row { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
-.mix-fx[aria-pressed="true"] { background: var(--accent); color: var(--color-gray-30); }
-/* Effect Off (B) takes every layer around the effect but keeps the FX choices: they show as held, not lit. */
-.mix[data-effect="off"] .mix-fx[aria-pressed="true"] { background: none; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.mix-solo { width: 24px; padding: 0; }
-.mix-solo[aria-pressed="true"] { background: var(--base-print-key); color: var(--color-gray-30); }
-.mix-name:hover,
-.mix-fx:hover,
-.mix-solo:hover { filter: brightness(1.2); }
-.mix-level { width: 100%; height: 14px; margin: 0; accent-color: var(--accent); }
-.mix-credit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--color-gray-110); font-size: 11px; }
-.mix-badge { padding: 1px 6px; border: 1px solid var(--base-print-key); border-radius: 3px; color: var(--base-print-key); letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* Device pages */
 .about { margin: var(--space) 0 0; max-width: 760px; }
@@ -216,6 +185,7 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 .at-dialog-body .btn { justify-self: start; }
 .at-dialog-note { margin: 0; color: var(--muted); line-height: 1.5; }
 .at-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.at-dialog-actions .btn { flex: 1 0 auto; justify-content: center; }
 .at-projects { display: grid; gap: 2px; max-height: 50vh; overflow: auto; margin: -6px; padding: 0; list-style: none; }
 .at-project { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .at-project:hover,
@@ -253,7 +223,9 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 
 /* The menus open a panel: featured or all at the top, the list, the way to sorting at the bottom. */
 .nav-menu-panel { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: min(560px, calc(100vw - 32px)); padding: 6px; border: 1px solid var(--color-gray-80); border-radius: 8px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); }
-.nav-menu-panel .nav-menu-list { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; max-width: none; max-height: min(60vh, 560px); padding: 0; border: 0; box-shadow: none; }
+/* In the panel the list is in the flow. It stays position: relative (the scroll cue measures against it), so the
+   stand-alone list's top and left offsets must go: on a grid item they would push it down by its own height. */
+.nav-menu-panel .nav-menu-list { position: relative; inset: auto; z-index: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; max-width: none; max-height: min(60vh, 560px); padding: 0; border: 0; box-shadow: none; }
 .nav-menu:not(.show-all) .nav-menu-list [data-all] { display: none; }
 .nav-menu-divider { grid-column: 1 / -1; margin: 6px 0 2px; padding: 8px 8px 4px; border-top: 1px solid var(--color-gray-80); color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
 .nav-menu-cue { position: sticky; bottom: 0; grid-column: 1 / -1; margin-top: -36px; padding: 28px 8px 6px; background: linear-gradient(to bottom, transparent, var(--color-gray-60) 70%); color: var(--muted); font-size: 12px; text-align: center; pointer-events: none; }
@@ -306,7 +278,7 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 .like-btn { min-width: 0; height: 36px; padding: 0 14px; color: var(--color-gray-130); font-size: 14px; }
 .like-btn.like[aria-pressed="true"] { color: #ff5c7a; }
 .like-n:empty { display: none; }
-.like-tip { position: fixed; z-index: 50; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); padding: 10px 10px 10px 16px; border: 1px solid var(--color-gray-80); border-radius: 10px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); color: var(--text); font-size: 14px; transform: translateX(-50%); }
+.like-tip { position: fixed; z-index: 50; left: 50%; bottom: calc(24px + var(--player-bar-h, 0px)); display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); padding: 10px 10px 10px 16px; border: 1px solid var(--color-gray-80); border-radius: 10px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); color: var(--text); font-size: 14px; transform: translateX(-50%); }
 .like-tip a { color: var(--color-brand-130); }
 .like-tip button { flex: none; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: inherit; font-size: 18px; cursor: pointer; }
 .like-tip button:hover { background: var(--color-gray-80); color: var(--text); }
@@ -338,7 +310,7 @@ main section + section { margin-top: 56px; }
   100% { outline: 14px solid transparent; outline-offset: 4px; }
 }
 .ltour-card { position: absolute; z-index: 4; width: 320px; padding: 18px 16px 14px; border: 1px solid var(--color-gray-80); border-radius: 10px; background: var(--color-gray-50); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); font-family: var(--sans); transition: left 0.22s ease, top 0.22s ease; }
-.ltour-card.is-sheet { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: 12px; top: auto; width: auto; max-width: 560px; margin: 0 auto; max-height: 45vh; overflow: auto; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+.ltour-card.is-sheet { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + var(--player-bar-h, 0px)); top: auto; width: auto; max-width: 560px; margin: 0 auto; max-height: 45vh; overflow: auto; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 .ltour-progress { position: absolute; left: 0; top: 0; right: 0; height: 3px; overflow: hidden; border-radius: 10px 10px 0 0; background: rgba(255, 255, 255, 0.06); }
 .ltour-progress[hidden] { display: none; }
 .ltour-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform 0.22s ease; }
@@ -351,8 +323,8 @@ main section + section { margin-top: 56px; }
 .ltour-text strong { color: var(--text); font-weight: 600; }
 .ltour-text .ltour-hint { margin-top: 10px; color: var(--color-brand-130); font-size: 13px; }
 .ltour-hint[hidden] { display: none; }
-.ltour-nav { display: flex; gap: 8px; margin-top: 14px; }
-.ltour-back, .ltour-next, .ltour-open { display: inline-flex; flex: 1; align-items: center; justify-content: center; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.ltour-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ltour-back, .ltour-next, .ltour-open { display: inline-flex; flex: 1 0 auto; align-items: center; justify-content: center; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; }
 .ltour-back { background: var(--color-gray-80); color: var(--color-brand-130); }
 .ltour-back:hover { background: var(--color-gray-90); }
 .ltour-back:disabled { opacity: 0.4; cursor: default; }
