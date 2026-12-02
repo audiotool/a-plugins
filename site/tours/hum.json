@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "HUM",
-      "body": "A <strong>pet that lives on your mix</strong>.\nPick a loop above the device and press Play: the egg starts to listen.",
+      "body": "A <strong>pet that lives on your mix</strong>.\nPick a loop below the device and press Play loop: the egg starts to listen.",
       "viewLabel": "Overview",
       "image": "hum/0.webp",
       "hole": null

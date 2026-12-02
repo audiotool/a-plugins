@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Vari-Mu",
-      "body": "A variable-mu tube compressor in the tradition of the big studio compressors of the 1950s and their modern mastering descendants.\nPick a loop above the device and press Play.",
+      "body": "A variable-mu tube compressor in the tradition of the big studio compressors of the 1950s and their modern mastering descendants.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "vari-mu/0.webp",
       "hole": null

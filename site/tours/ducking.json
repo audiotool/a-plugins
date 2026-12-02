@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "DUCKing",
-      "body": "DUCKing. A compressor you can also play as a volume shape, on one to three bands, following the beat, a note, or a sidechain.\nPick a loop above the device and press Play.",
+      "body": "DUCKing. A compressor you can also play as a volume shape, on one to three bands, following the beat, a note, or a sidechain.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "ducking/0.webp",
       "hole": null

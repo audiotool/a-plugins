@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "DUCKtame",
-      "body": "DUCKtame. Turns down narrow peaks that stick out, a resonance, a harsh edge, a ring, or boxiness, and leaves an even spectrum alone.\nPick a loop above the device and press Play.",
+      "body": "DUCKtame. Turns down narrow peaks that stick out, a resonance, a harsh edge, a ring, or boxiness, and leaves an even spectrum alone.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "ducktame/0.webp",
       "hole": null

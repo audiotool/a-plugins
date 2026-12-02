@@ -48,7 +48,28 @@ export const PLAYER_STRINGS = {
   keys_mode: "Keyboard",
   fullscreen: "Full screen",
   fullscreen_exit: "Exit full screen",
+  fullscreen_play: "Play full screen",
+  effect: "Effect",
+  effect_on: "On",
+  effect_off: "Off",
+  effect_title: "Hear the loop with and without the effect (B)",
+  // The start line over the device: "{name} · {kind} by {author} — what to press". **…** is bold; {keys} the keys of
+  // the visitor's keyboard layout that play C to F.
+  potd: "Plugin of the day",
+  strip_by: "{kind} by {author}",
+  start_effect: "Press **Play loop**, turn a knob, press **B** to compare.",
+  start_effect_touch: "Tap **Play loop**, then turn any knob.",
+  start_instrument: "Click a key or type **{keys}** to play.",
+  start_instrument_touch: "Tap a key to play.",
+  start_drums: "Hit a key or type **{keys}** to play the drums.",
+  start_drums_touch: "Tap a key to play the drums.",
+  keys_hint: "Press a key, or type **{keys}**",
+  keys_hint_touch: "Tap a key to play",
 };
+
+/** What the start line tells the visitor to press: a loop through an effect, notes, or drum pads. */
+const DRUMS = /drum|rhythm box|beatbox|kick/i;
+export const roleOf = (d) => (d.type === "effect" ? "effect" : DRUMS.test(d.kind) ? "drums" : "instrument");
 
 /** The a-plugins mark: Audiotool's "a" (tribe: src/lib/assets/svg/icons.svg, logo-a) with a plug cut out. */
 const LOGO_PLUG = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z";
@@ -191,7 +212,7 @@ ${main}
         </article>`;
   };
 
-  function playerSection(id, up) {
+  function playerSection(id, up, { potd = false } = {}) {
     const d = ALL[id];
     const info = infos[id];
     const [w, h] = info.size;
@@ -203,9 +224,13 @@ ${main}
       d.octave ? `data-octave="${d.octave}"` : "",
       crop ? `data-crop="${crop.join(",")}"` : "",
       isEffect(id) ? `data-loops="${(d.loops ?? ["mix", "drums", "pad"]).join(",")}"` : "",
+      isEffect(id) && !d.notes ? `data-notes="off"` : "",
       `data-loop-base="${up}media/loops/"`,
-      d.plugin ? `data-plugin="${d.plugin}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
-      d.local ? `data-native="${id}" data-name="${esc(d.name)}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
+      `data-name="${esc(d.name)}" data-kind="${esc(d.kind)}" data-author="${esc(d.author)}" data-role="${roleOf(d)}"`,
+      d.hint ? `data-hint="${esc(d.hint)}"` : "",
+      potd ? "data-potd" : "",
+      d.plugin ? `data-plugin="${d.plugin}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
+      d.local ? `data-native="${id}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
       `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
     ].filter(Boolean).join(" ");
     return `<section ${attrs}>
@@ -414,7 +439,7 @@ ${deviceBody(id, up)}
       up,
       player: true,
       main: `      <div id="page-head" hidden></div>
-      ${playerSection(id, up)}
+      ${playerSection(id, up, { potd: true })}
       <div id="device-content">
       ${sideArrows(id, up)}
       <section class="home-intro">

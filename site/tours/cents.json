@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "CENTS",
-      "body": "A <strong>tuner that hears chords</strong>.\nPick a loop above the device and press Play.",
+      "body": "A <strong>tuner that hears chords</strong>.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "cents/0.webp",
       "hole": null

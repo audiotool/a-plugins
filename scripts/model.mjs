@@ -131,7 +131,7 @@ function generated(p) {
       ["Published", prettyDate(p.created)],
       ...(p.tags.length ? [["Tags", p.tags.slice(0, 8).join(", ")]] : []),
     ],
-    tour: [{ title: p.name, body: `${esc(opening(desc, 140))}\n${fx ? "Pick a loop above the device and press Play." : "Play a few notes."}` }],
+    tour: [{ title: p.name, body: `${esc(opening(desc, 140))}\n${fx ? "Pick a loop below the device and press Play loop." : "Play a few notes."}` }],
     generated: true,
     ...extra,
   };
@@ -142,6 +142,12 @@ const featured = [...INSTRUMENTS, ...EFFECTS];
 const curatedIds = new Set(Object.keys(DEVICES));
 
 const more = [...MORE_INSTRUMENTS, ...MORE_EFFECTS];
+
+let built = null;
+const lastBuild = () => (built ??= (() => {
+  const file = join(repoRoot, "site", "play", "build.json");
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).devices ?? {} : {};
+})());
 
 /** All devices: featured first in their menu order, then Audiotool's own unfeatured ones, then the rest by likes. */
 export const ALL = {};
@@ -160,6 +166,12 @@ for (const [id, d] of Object.entries(ALL)) {
   // new asset.
   if (d.local) {
     const file = resolve(repoRoot, d.local);
+    if (!existsSync(file)) {
+      // No native-nxs checkout beside this repo: the asset of the last build, enough for `build.mjs --pages`.
+      d.presetsFile = null;
+      d.asset = lastBuild()[id]?.asset ?? null;
+      continue;
+    }
     const hash = createHash("sha1").update(readFileSync(file));
     d.presetsFile = join(dirname(file), "presets.json");
     if (existsSync(d.presetsFile)) hash.update(readFileSync(d.presetsFile));

@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Sinusoidal Waveshaper",
-      "body": "A good method for quick, relatively clean loudness.\nPick a loop above the device and press Play.",
+      "body": "A good method for quick, relatively clean loudness.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "sinusoidal-waveshaper/0.webp",
       "hole": null
