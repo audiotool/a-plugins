@@ -1,11 +1,11 @@
 // The playable device at the top of a device page (site/<id>/index.html, written by scripts/build.mjs): the real
 // device with its own interface as wide as the page's content, on-screen keys below it (on or off) and a control bar,
-// played from them, the computer keyboard or a MIDI keyboard. Effects play a loop through them (three per effect,
-// chosen above the device). The interface loads at once; the sound (AudioWorklet and the device's wasm) only on the first
-// press inside the player, the first key or Play (autoplay rules, download size).
+// played from them, the computer keyboard or a MIDI keyboard. Effects play a track of several layers above the device,
+// each layer through the effect or past it (player/mini-mix.js). The interface loads at once; the sound (AudioWorklet
+// and the device's wasm) only on the first press inside the player, the first key or Play (autoplay rules, download size).
 //
 // The player is built once per page load and only swaps the device: a link to another device page (navigate.js)
-// keeps the audio context, the keys, the tempo, a running loop and the MIDI connection.
+// keeps the audio context, the keys, the tempo, a running track and the MIDI connection.
 //
 // <section class="player" data-device="…" data-base="../play/" data-build="…" data-version="…" data-keys="on|off"
 //          data-size="W×H" data-crop="left,top,right,bottom" data-max-height="px" data-loops="id,id,id" data-octave="36"
@@ -15,6 +15,7 @@
 import { denormalize, DeviceHost, fetchDsp, fetchUi } from "./host.js";
 import { Keyboard, keyLabels, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
 import { Midi, midiSupported } from "./midi.js";
+import { createMiniMix } from "./mini-mix.js";
 import { installNavigation } from "./navigate.js";
 import { NoteRouter } from "./notes.js";
 import { installOpen } from "./open.js";
@@ -103,11 +104,27 @@ function createPlayer(root) {
   // The device's factory presets (manifest.presets), where it has some; "Default" is the sound the page starts with.
   const presetSelect = el("select", { class: "player-select", "aria-label": S.preset });
   const presetBox = el("label", { class: "player-ctl player-presets", hidden: "" }, el("span", { class: "player-label", text: S.preset }), presetSelect);
-  // Effects: the loops above the device, a big Play and one button per loop (a click on a loop plays it).
+  // Effects: a track above the device, a big Play and the mini mix of its layers (player/mini-mix.js).
   const loopPlay = el("button", { type: "button", class: "player-loop-play player-play", "aria-pressed": "false", text: S.play });
-  const loopChoices = el("div", { class: "player-loop-choices", role: "group", "aria-label": S.loop });
-  const loopCtl = el("div", { class: "player-loops" }, loopPlay, el("span", { class: "player-label", text: S.loop }), loopChoices);
-  let loopId = null;
+  const mix = createMiniMix({
+    S,
+    loopBase,
+    build,
+    audio: async () => {
+      await startAudio();
+      if (!loopDry) throw new Error("no audio");
+      return { ctx, dryDest: loopDry, throughDest: loopIn };
+    },
+    onPlaying: (on) => {
+      loopPlay.setAttribute("aria-pressed", String(on));
+      loopPlay.textContent = on ? S.stop : S.play;
+    },
+    onError: (err) => {
+      console.warn(err);
+      say(S.error_load);
+    },
+  });
+  const loopCtl = el("div", { class: "player-loops" }, loopPlay, mix.el);
   const keysToggle = el("button", { type: "button", class: "player-btn player-keys-toggle", "aria-pressed": "false", text: S.keys_mode });
   const bar = el(
     "div",
@@ -243,6 +260,7 @@ function createPlayer(root) {
   let ctx = null;
   let out = null;
   let loopIn = null;
+  let loopDry = null;
   let audio = null;
   let running = false;
   /** Counts device loads: a slower load that a newer one overtook stops where it is. */
@@ -287,10 +305,14 @@ function createPlayer(root) {
       out.connect(ctx.destination);
       loopIn = ctx.createGain();
       loopIn.gain.value = LOOP_GAIN;
+      // Layers past the effect get the same gain as those into it, so switching one over changes only the effect.
+      loopDry = ctx.createGain();
+      loopDry.gain.value = LOOP_GAIN;
+      loopDry.connect(out);
       running = true;
       await ready;
       if (shown && !shown.node) await startDevice(shown, generation);
-      window.__aPluginsPlayer = { ctx, out, router, keyboard, midi, get device() { return shown; }, get loop() { return loop; } };
+      window.__aPluginsPlayer = { ctx, out, router, keyboard, midi, mix, get device() { return shown; } };
     })().catch((err) => {
       console.warn(err);
       say(S.error_load);
@@ -298,74 +320,8 @@ function createPlayer(root) {
     return audio;
   }
 
-  // --- loops (effects) ---------------------------------------------------------------------------------------------
-  const loop = { playing: false, source: null, buffers: new Map() };
-
-  function loopBuffer(id) {
-    if (!loop.buffers.has(id)) {
-      loop.buffers.set(
-        id,
-        fetch(`${loopBase}${id}.m4a?v=${build}`)
-          .then((r) => {
-            if (!r.ok) throw new Error(`${id}: HTTP ${r.status}`);
-            return r.arrayBuffer();
-          })
-          .then((b) => ctx.decodeAudioData(b)),
-      );
-      loop.buffers.get(id).catch(() => loop.buffers.delete(id));
-    }
-    return loop.buffers.get(id);
-  }
-
-  function stopSource() {
-    loop.source?.stop();
-    loop.source?.disconnect();
-    loop.source = null;
-  }
-
-  function showPlaying() {
-    loopPlay.setAttribute("aria-pressed", String(loop.playing));
-    loopPlay.textContent = loop.playing ? S.stop : S.play;
-  }
-
-  async function playLoop() {
-    loop.playing = true;
-    showPlaying();
-    await startAudio();
-    const id = loopId;
-    try {
-      const buffer = await loopBuffer(id);
-      if (!loop.playing || loopId !== id || !cfg.loops) return;
-      stopSource();
-      const src = ctx.createBufferSource();
-      src.buffer = buffer;
-      src.loop = true;
-      src.connect(loopIn);
-      src.start();
-      loop.source = src;
-    } catch (err) {
-      console.warn(err);
-      say(S.error_load);
-    }
-  }
-
-  function stopLoop() {
-    loop.playing = false;
-    stopSource();
-    showPlaying();
-  }
-
-  loopPlay.addEventListener("click", () => (loop.playing ? stopLoop() : playLoop()));
-  function chooseLoop(id) {
-    loopId = id;
-    for (const b of loopChoices.children) b.setAttribute("aria-pressed", String(b.dataset.loop === id));
-  }
-  loopChoices.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-loop]");
-    if (!b) return;
-    chooseLoop(b.dataset.loop);
-    playLoop();
-  });
+  // --- the track (effects) ------------------------------------------------------------------------------------------
+  loopPlay.addEventListener("click", () => mix.toggle());
 
   // --- devices -----------------------------------------------------------------------------------------------------
   const manifests = new Map();
@@ -393,15 +349,10 @@ function createPlayer(root) {
     fitSize = cfg.size;
     say("");
 
-    // Effects: the loop choice of this effect; a running loop goes on if this effect offers it too.
+    // Effects: this effect's layer defaults; a running track goes on.
     loopCtl.hidden = !cfg.loops;
-    if (cfg.loops) {
-      const current = loopId;
-      loopChoices.replaceChildren(...cfg.loops.map((id) => el("button", { type: "button", class: "player-loop-choice", "data-loop": id, "aria-pressed": "false", text: S.loops[id] ?? id })));
-      const keep = cfg.loops.includes(current);
-      chooseLoop(keep ? current : cfg.loops[0]);
-      if (!keep && loop.playing) playLoop();
-    } else if (loop.playing) stopLoop();
+    if (cfg.loops) mix.setEffect(cfg.loops);
+    else if (mix.playing) mix.stop();
 
     const storedKeys = readLocal(keyModeKey());
     setKeysOn(storedKeys ? storedKeys === "on" : cfg.keys, false);
