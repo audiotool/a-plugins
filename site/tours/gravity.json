@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Gravity",
-      "body": "A <strong>compressor</strong>.\nPick a loop above the device and press Play.",
+      "body": "A <strong>compressor</strong>.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "gravity/0.webp",
       "hole": null

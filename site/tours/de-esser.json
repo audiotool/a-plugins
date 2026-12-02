@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "De Esser",
-      "body": "A precise de-esser that removes harsh S and T sounds without making a voice dull or lispy.\nPick a loop above the device and press Play.",
+      "body": "A precise de-esser that removes harsh S and T sounds without making a voice dull or lispy.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "de-esser/0.webp",
       "hole": null

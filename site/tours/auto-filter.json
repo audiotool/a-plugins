@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Auto Filter",
-      "body": "An <strong>envelope filter</strong>.\nPick a loop above the device and press Play.",
+      "body": "An <strong>envelope filter</strong>.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "auto-filter/0.webp",
       "hole": null

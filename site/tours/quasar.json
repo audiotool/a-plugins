@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Quasar",
-      "body": "A <strong>plate reverb</strong>.\nPick a loop above the device and press Play.",
+      "body": "A <strong>plate reverb</strong>.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "quasar/0.webp",
       "hole": null

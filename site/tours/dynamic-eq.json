@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Dynamic EQ",
-      "body": "A four-band equalizer where every band can also behave like a compressor, cutting or boosting only when a frequency becomes a problem.\nPick a loop above the device and press Play.",
+      "body": "A four-band equalizer where every band can also behave like a compressor, cutting or boosting only when a frequency becomes a problem.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "dynamic-eq/0.webp",
       "hole": null

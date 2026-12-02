@@ -109,7 +109,7 @@ const prettyDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "nu
 function generated(p) {
   const extra = AUTO[p.id] ?? {};
   const kind = extra.kind ?? kindOf(p);
-  const desc = p.description || `${p.name} is an NXS ${p.type} by ${p.author} for Audiotool.`;
+  const desc = p.description || `${p.name} is a free ${p.type} by ${p.author} for Audiotool.`;
   const lede = opening(desc, 220);
   const fx = p.type === "effect";
   const text = `${p.tags.join(" ")} ${desc}`.toLowerCase();
@@ -131,7 +131,7 @@ function generated(p) {
       ["Published", prettyDate(p.created)],
       ...(p.tags.length ? [["Tags", p.tags.slice(0, 8).join(", ")]] : []),
     ],
-    tour: [{ title: p.name, body: `${esc(opening(desc, 140))}\n${fx ? "Pick a loop above the device and press Play." : "Play a few notes."}` }],
+    tour: [{ title: p.name, body: `${esc(opening(desc, 140))}\n${fx ? "Press Play track below the device." : "Play a few notes."}` }],
     generated: true,
     ...extra,
   };
@@ -142,6 +142,12 @@ const featured = [...INSTRUMENTS, ...EFFECTS];
 const curatedIds = new Set(Object.keys(DEVICES));
 
 const more = [...MORE_INSTRUMENTS, ...MORE_EFFECTS];
+
+let built = null;
+const lastBuild = () => (built ??= (() => {
+  const file = join(repoRoot, "site", "play", "build.json");
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).devices ?? {} : {};
+})());
 
 /** All devices: featured first in their menu order, then Audiotool's own unfeatured ones, then the rest by likes. */
 export const ALL = {};
@@ -157,9 +163,14 @@ for (const [id, d] of Object.entries(ALL)) {
   d.tags = r?.tags ?? [];
   d.pack = Object.keys(PACKS).find((k) => PACKS[k].ids.includes(id)) ?? null;
   // A local .fmx is versioned by its content and its presets.json beside it, so a new build or new presets count as a
-  // new asset.
+  // new asset. Without native-nxs next to this repo (the Pages workflow), the asset of the last build.
   if (d.local) {
     const file = resolve(repoRoot, d.local);
+    if (!existsSync(file)) {
+      d.presetsFile = null;
+      d.asset = lastBuild()[id]?.asset ?? null;
+      continue;
+    }
     const hash = createHash("sha1").update(readFileSync(file));
     d.presetsFile = join(dirname(file), "presets.json");
     if (existsSync(d.presetsFile)) hash.update(readFileSync(d.presetsFile));
@@ -170,10 +181,50 @@ for (const [id, d] of Object.entries(ALL)) {
 export const ids = Object.keys(ALL);
 export const isEffect = (id) => ALL[id].type === "effect";
 
-/** Related devices for a page: same kind first, then same type, the most liked first. */
+/** Coarse categories, as Audiotool's device pages group "More {category}": the plural for "More …" and titles, the
+ *  singular for "Next …". Each belongs to one type, so a category never mixes instruments and effects. */
+export const CATEGORIES = {
+  synth: { type: "instrument", plural: "synths", one: "synth" },
+  bass: { type: "instrument", plural: "bass synths", one: "bass synth" },
+  keys: { type: "instrument", plural: "pianos and keys", one: "piano or organ" },
+  drums: { type: "instrument", plural: "drum machines", one: "drum machine" },
+  guitar: { type: "instrument", plural: "guitars", one: "guitar" },
+  vocal: { type: "instrument", plural: "voice synths", one: "voice synth" },
+  sequencer: { type: "instrument", plural: "samplers and sequencers", one: "sampler or sequencer" },
+  space: { type: "effect", plural: "reverbs and delays", one: "reverb or delay" },
+  dynamics: { type: "effect", plural: "compressors and dynamics", one: "dynamics effect" },
+  eq: { type: "effect", plural: "EQs and filters", one: "EQ or filter" },
+  distortion: { type: "effect", plural: "distortion and amps", one: "distortion" },
+  modulation: { type: "effect", plural: "modulation effects", one: "modulation effect" },
+  pitch: { type: "effect", plural: "pitch and voice effects", one: "pitch or voice effect" },
+  creative: { type: "effect", plural: "creative effects", one: "creative effect" },
+  utility: { type: "effect", plural: "mixing tools", one: "mixing tool" },
+};
+/** A device's category from its kind; the first match of its type wins, and `category` in the data overrides it. */
+const CATEGORY_OF_KIND = [
+  ["instrument", /drum|rhythm box|kick/, "drums"],
+  ["instrument", /piano|organ|keys|clav/, "keys"],
+  ["instrument", /guitar/, "guitar"],
+  ["instrument", /vocal|voice|talking/, "vocal"],
+  ["instrument", /bass/, "bass"],
+  ["instrument", /sampler|sequencer|tone grid|spectral/, "sequencer"],
+  ["effect", /reverb|delay|echo/, "space"],
+  ["effect", /chorus|phaser|flanger|rotary|modulation/, "modulation"],
+  ["effect", /compressor|limiter|gate|rider|transient|de-?esser|mastering|dynamics/, "dynamics"],
+  ["effect", /\beq\b|equalizer|filter|resona|wah/, "eq"],
+  ["effect", /distortion|saturat|\bamp\b|waveshaper|exciter|tape machine|vinyl|pedal/, "distortion"],
+  ["effect", /pitch|tuner|octave|shifter|vocoder/, "pitch"],
+  ["effect", /stereo|mix|noise|gain/, "utility"],
+];
+for (const d of Object.values(ALL)) {
+  const kind = d.kind.toLowerCase();
+  d.category ??= CATEGORY_OF_KIND.find(([type, re]) => type === d.type && re.test(kind))?.[2] ?? (d.type === "effect" ? "creative" : "synth");
+}
+
+/** Related devices for a page: same category first, then same kind, then same type, the most liked first. */
 export function related(id, n = 4) {
   const d = ALL[id];
-  const score = (o) => (ALL[o].kind === d.kind ? 2 : 0) + (ALL[o].type === d.type ? 1 : 0) + (ALL[o].featured ? 0.5 : 0);
+  const score = (o) => (ALL[o].category === d.category ? 4 : 0) + (ALL[o].kind === d.kind ? 2 : 0) + (ALL[o].type === d.type ? 1 : 0) + (ALL[o].featured ? 0.5 : 0);
   return ids.filter((o) => o !== id).sort((a, b) => score(b) - score(a) || ALL[b].likes - ALL[a].likes).slice(0, n);
 }
 
@@ -190,6 +241,8 @@ const turn = (() => {
   }
   return a;
 })();
+/** What pickOf needs, for the start page to pick again in the browser when it is older than a day. */
+export const pickRule = { dayOne: DAY_ONE, picks: Object.fromEntries(Object.entries(PICKS).filter(([, id]) => ALL[id])), turn };
 export function pickOf(date) {
   if (PICKS[date] && ALL[PICKS[date]]) return PICKS[date];
   const n = Math.round((Date.parse(date) - Date.parse(DAY_ONE)) / DAY);

@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # The plugin of the day is picked when the pages are built: build them again each day, just after it starts (UTC).
+  schedule:
+    - cron: "7 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +26,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Only the pages, with today's plugin of the day; devices, tours and share images stay as committed.
+      - run: node scripts/build.mjs --pages --no-share-images
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

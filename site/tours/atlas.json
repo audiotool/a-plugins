@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "a-Atlas",
-      "body": "A <strong>spectral gate</strong>.\nPick a loop above the device and press Play, then turn the controls.",
+      "body": "A <strong>spectral gate</strong>.\nPress Play track below the device, then turn the controls.",
       "viewLabel": "Overview",
       "image": "atlas/0.webp",
       "hole": null

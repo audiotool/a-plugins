@@ -7,6 +7,8 @@
 //   node scripts/build.mjs                 everything
 //   node scripts/build.mjs --only=a,b      these devices from scratch, the others from the last build
 //   node scripts/build.mjs --pages         only the pages, every device from the last build
+//   ... --no-share-images                  keep the share images from the last build (no Chrome needed with --pages;
+//                                          the Pages workflow builds this way each day for the plugin of the day)
 //   A_PLUGINS_DATE=2026-12-01 ...          the day the plugin of the day is picked for (default: today)
 //
 // - Each plugin's pinned asset from Audiotool's public plugin registry (cached in /tmp/a-plugins-cache), split into
@@ -17,7 +19,8 @@
 //   data's `start` clicks), and one screenshot per tour step with the step's box lit (site/tours/).
 // - The pages, with each plugin's cover from the registry (site/media/covers/) and its "Open in Audiotool" button: a
 //   new project with the device as set on the page (player/studio.js, where the sign-in can return: LOGIN_ORIGINS),
-//   else the device's template (scripts/templates.json, scripts/templates.mjs) or, until it has one, its plugin page.
+//   else the device's template (scripts/templates.json, scripts/templates.mjs) or, until it has one, its plugin page,
+//   the first time through Audiotool's sign-up or sign-in (player/open.js).
 //
 // The loops for the effects come from scripts/samples.mjs. Generated files are committed; hosting needs no build.
 import { createHash } from "node:crypto";
@@ -417,6 +420,7 @@ const fileHash = (...paths) => {
 
 const args = process.argv.slice(2);
 const pagesOnly = args.includes("--pages");
+const shareImages = !args.includes("--no-share-images");
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const ogOut = join(site, "media", "og");
 for (const dir of [devicesOut, toursOut, coversOut, ogOut]) mkdirSync(dir, { recursive: true });
@@ -445,8 +449,23 @@ const reuse = (id) => {
   const p = previous[id];
   if (!p?.manifest || !p.tour || p.asset !== ALL[id].asset || !existsSync(join(devicesOut, `${id}.json`))) return false;
   infos[id] = { manifest: p.manifest, size: p.size, cover: `media/covers/${id}.webp`, tour: p.tour };
+  refreshTourText(id);
   return true;
 };
+/** A reused tour keeps its shots but takes the data's current step texts (Nitida's tours come with their own). */
+function refreshTourText(id) {
+  const d = ALL[id];
+  const file = join(toursOut, `${id}.json`);
+  if (d.nitida || !d.tour || !existsSync(file)) return;
+  const tour = JSON.parse(readFileSync(file, "utf8"));
+  if (tour.steps.length !== d.tour.length) return;
+  let changed = false;
+  tour.steps.forEach((s, i) => {
+    const { title, body } = d.tour[i];
+    if (s.title !== title || s.body !== body) Object.assign(s, { title, body }), (changed = true);
+  });
+  if (changed) writeFileSync(file, JSON.stringify(tour, null, 2) + "\n");
+}
 const todo = pagesOnly ? [] : ids.filter((id) => !(only ? !only.includes(id) && reuse(id) : false));
 if (pagesOnly || only) {
   const stale = ids.filter((id) => !todo.includes(id) && !reuse(id) && previous[id]);
@@ -514,10 +533,11 @@ if (todo.length) {
 }
 
 const today = process.env.A_PLUGINS_DATE ?? new Date().toISOString().slice(0, 10);
-const { pages, live } = makePages({ infos, versions, openUrl, today, maxPlayerHeight: MAX_PLAYER_HEIGHT });
+const tourOf = (id) => JSON.parse(readFileSync(join(toursOut, `${id}.json`), "utf8"));
+const { pages, live } = makePages({ infos, versions, openUrl, today, tourOf, maxPlayerHeight: MAX_PLAYER_HEIGHT });
 
 // Share images: every device processed now or without one yet, and the site's own pages.
-{
+if (shareImages) {
   const need = live.filter((id) => todo.includes(id) || !existsSync(join(ogOut, `${id}.jpg`)));
   const { chromium } = await import("/tmp/lumen-demo/node_modules/playwright/index.mjs");
   const browser = await chromium.launch({ channel: "chrome", headless: true });

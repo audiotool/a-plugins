@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Graphical Delay",
-      "body": "A multi-tap delay you play with your eyes: ten echoes are drawn as bars on the display, each with its own level and place in the stereo field.\nPick a loop above the device and press Play.",
+      "body": "A multi-tap delay you play with your eyes: ten echoes are drawn as bars on the display, each with its own level and place in the stereo field.\nPress Play track below the device.",
       "viewLabel": "Overview",
       "image": "graphical-delay/0.webp",
       "hole": null
