@@ -4,8 +4,8 @@
 // All links are relative, so the site works wherever it is served from (GitHub Pages now, a path on audiotool.com
 // later, behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
 import { createHash } from "node:crypto";
-import { LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, TUTORIALS } from "./data.mjs";
-import { ALL, ids, isEffect, pickOf, recentPicks, related } from "./model.mjs";
+import { ALIASES, LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, TUTORIALS } from "./data.mjs";
+import { ALL, CATEGORIES, ids, isEffect, pickOf, recentPicks, related } from "./model.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const AT = "https://www.audiotool.com";
@@ -57,7 +57,9 @@ const HEART = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true
 
 const CLAIM = "Try here. Open in Audiotool.";
 export const HOME_TITLE = "Free synths and effects for your browser";
-const HOME_LEDE = "Play free synthesizers, drum machines and effects right in your browser, then open them in Audiotool and make a track. Every plugin here is an NXS plugin.";
+const HOME_LEDE = "Play free synthesizers, drum machines and effects right in your browser, then open them in Audiotool and make a track.";
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const LIKE_TITLE = "Like (saved in this browser)";
 
 /** Audiotool's cookie banner (tribe: src/lib/analytics/init-cookie-banner.ts). Without `manual` it loads Google Tag
  * Manager itself and sends a custom_page_view for the page and for every history.pushState, so switching devices in
@@ -75,11 +77,16 @@ export function makePages(ctx) {
   const typeLabel = (id) => (isEffect(id) ? "Effects" : "Instruments");
   const typeQuery = (id) => (isEffect(id) ? "effect" : "instrument");
 
-  /** What the header search looks through: name, tags and description of every live plugin, in site-ui.js. */
+  /** The categories that have live devices, instruments first, for the catalog's filter and the search's suggestions. */
+  const categories = Object.keys(CATEGORIES).filter((c) => live.some((id) => ALL[id].category === c));
+  const catLabel = (c) => cap(CATEGORIES[c].plural);
+
+  /** What the header search looks through: name, aliases, tags, kind and description of every live plugin, in
+   * site-ui.js. */
   const searchJson = JSON.stringify(
     live.map((id) => {
       const d = ALL[id];
-      return { id, name: d.name, kind: d.kind, author: d.author, tags: d.tags ?? [], text: [d.lede, ...(d.about ?? [])].join(" ") };
+      return { id, name: d.name, kind: d.kind, author: d.author, cat: d.category, tags: d.tags ?? [], alias: ALIASES[id] ?? [], text: [d.lede, ...(d.about ?? [])].join(" ") };
     }),
   );
   const searchVersion = createHash("sha1").update(searchJson).digest("hex").slice(0, 8);
@@ -121,7 +128,7 @@ export function makePages(ctx) {
   /** The header: the mark, the instruments and effects menus (featured first, all at a switch), the plugin search in the
    * middle (site-ui.js, over search.json) and the claim beside it. */
   function nav(current, up) {
-    const item = (k) => `<a href="${up}${k}/" data-spa${k === current ? ' aria-current="page"' : ""}${ALL[k].featured ? "" : " data-all"}><img src="${cover(k, up)}" alt="" width="28" height="28" loading="lazy" /><span><b>${esc(ALL[k].navLabel ?? ALL[k].name)}</b><span>${esc(ALL[k].kind)}</span></span></a>`;
+    const item = (k) => `<a href="${up}${k}/" data-spa data-id="${k}"${k === current ? ' aria-current="page"' : ""}${ALL[k].featured ? "" : " data-all"}><img src="${cover(k, up)}" alt="" width="28" height="28" loading="lazy" /><span><b>${esc(ALL[k].name)}</b><span>${esc(ALL[k].kind)}</span></span></a>`;
     const menu = (label, type, list) => {
       const rest = live.filter((k) => !ALL[k].featured && ALL[k].type === type).sort((a, b) => ALL[a].name.localeCompare(ALL[b].name, "en", { sensitivity: "base" }));
       return `<details class="nav-menu" data-type="${type}">
@@ -129,9 +136,12 @@ export function makePages(ctx) {
         <div class="nav-menu-panel">
           <div class="scope" role="group" aria-label="${label}: featured or all"><button type="button" data-scope="featured" aria-pressed="true">Featured</button><button type="button" data-scope="all" aria-pressed="false">All ${list.length + rest.length}</button></div>
           <div class="nav-menu-list">
-${[...list, ...rest].map((k) => `            ${item(k)}`).join("\n")}
+${list.map((k) => `            ${item(k)}`).join("\n")}
+            <p class="nav-menu-divider" data-all>More ${label.toLowerCase()}</p>
+${rest.map((k) => `            ${item(k)}`).join("\n")}
+            <span class="nav-menu-cue" aria-hidden="true" hidden></span>
           </div>
-          <a class="nav-menu-more" href="${up}plugins/?type=${type}">Sort by newest or popular →</a>
+          <div class="nav-menu-foot"><a class="nav-menu-more" href="${up}plugins/?type=${type}">Sort by newest or popular →</a><a class="nav-menu-liked" href="${up}plugins/?scope=liked&amp;type=${type}" hidden>Liked <span></span></a></div>
         </div>
       </details>`;
     };
@@ -142,7 +152,7 @@ ${[...list, ...rest].map((k) => `            ${item(k)}`).join("\n")}
         ${menu("Effects", "effect", effects)}
       </nav>
     </div>
-    <form class="nav-search" role="search" action="${up}plugins/" data-base="${up}" data-index="${up}search.json?v=${searchVersion}">
+    <form class="nav-search" role="search" action="${up}plugins/" data-base="${up}" data-index="${up}search.json?v=${searchVersion}" data-cats="${esc(JSON.stringify(categories.map((c) => [c, CATEGORIES[c].plural])))}">
       <input type="search" name="q" placeholder="Search plugins" aria-label="Search plugins" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
       <ul class="nav-search-results" id="search-results" role="listbox" hidden></ul>
     </form>
@@ -180,13 +190,13 @@ ${main}
 `;
   }
 
-  const likeButton = (id, cls = "like") => `<button type="button" class="${cls}" data-like="${ALL[id].plugin ?? `local:${id}`}" data-like-id="${id}" data-likes="${ALL[id].likes}" aria-pressed="false" aria-label="Like ${esc(ALL[id].name)}" title="Like">${HEART}<span class="like-n">${ALL[id].likes || ""}</span></button>`;
+  const likeButton = (id, cls = "like") => `<button type="button" class="${cls}" data-like="${ALL[id].plugin ?? `local:${id}`}" data-like-id="${id}" data-likes="${ALL[id].likes}" aria-pressed="false" aria-label="Like ${esc(ALL[id].name)}" title="${LIKE_TITLE}">${HEART}<span class="like-n">${ALL[id].likes || ""}</span></button>`;
 
   /** A plugin as a card: cover, name, kind and maker, likes. The data attributes let site-ui.js filter and sort. */
   const card = (id, up, { level = 3, note = "" } = {}) => {
     const d = ALL[id];
-    return `<article class="pcard" data-id="${id}" data-type="${d.type}" data-featured="${d.featured}" data-likes="${d.likes}" data-created="${d.created ?? ""}" data-order="${ids.indexOf(id)}" data-name="${esc(d.name.toLowerCase())}">
-          <a class="pcard-link" href="${up}${id}/" data-spa><img src="${cover(id, up)}" alt="${esc(d.name)} plugin icon" width="64" height="64" loading="lazy" /><span class="pcard-text"><h${level} class="pcard-name">${esc(d.name)}</h${level}><span class="pcard-kind">${esc(d.kind)} · ${esc(d.author)}</span>${note ? `<span class="pcard-note">${note}</span>` : ""}</span></a>
+    return `<article class="pcard" data-id="${id}" data-type="${d.type}" data-category="${d.category}" data-featured="${d.featured}" data-likes="${d.likes}" data-created="${d.created ?? ""}" data-order="${ids.indexOf(id)}" data-name="${esc(d.name.toLowerCase())}">
+          <a class="pcard-link" href="${up}${id}/" data-spa><img src="${cover(id, up)}" alt="${esc(d.name)} plugin icon" width="64" height="64" loading="lazy" /><span class="pcard-text"><h${level} class="pcard-name">${esc(d.name)}</h${level}><span class="pcard-kind"><span>${esc(d.kind)}</span><span class="pcard-by">&nbsp;· ${esc(d.author)}</span></span>${note ? `<span class="pcard-note">${note}</span>` : ""}</span></a>
           ${likeButton(id, "like like-sm")}
         </article>`;
   };
@@ -213,19 +223,27 @@ ${main}
       </section>`;
   }
 
-  const seq = live;
-  const nextOf = (id, step = 1) => seq[(seq.indexOf(id) + step + seq.length) % seq.length];
+  /** The side arrows flip through every plugin in catalog order; the "Next" card stays in the device's category (else
+   * its type), so a drum machine leads to another drum machine. */
+  const step = (seq, id, by) => seq[(seq.indexOf(id) + by + seq.length) % seq.length];
+  const nextOf = (id, by = 1) => step(live, id, by);
+  const nextLike = (id) => {
+    const d = ALL[id];
+    const same = live.filter((o) => ALL[o].category === d.category);
+    if (same.length > 1) return { n: step(same, id, 1), label: `Next ${CATEGORIES[d.category].one}` };
+    return { n: step(live.filter((o) => ALL[o].type === d.type), id, 1), label: `Next ${d.type}` };
+  };
   const nextCard = (id, up) => {
-    const n = nextOf(id);
+    const { n, label } = nextLike(id);
     return `<a class="stage-device next-device" href="${up}${n}/" data-spa>
-          <span class="next-label">Next plugin →</span>
+          <span class="next-label">${esc(label)} →</span>
           <span class="stage-device-main"><img src="${cover(n, up)}" alt="" width="56" height="56" loading="lazy" /><span><b>${esc(ALL[n].name)}</b><span>${esc(ALL[n].kind)}</span></span></span>
         </a>`;
   };
   const sideArrows = (id, up) => {
-    const arrow = (cls, n, label) => `<a class="side-arrow ${cls}" href="${up}${n}/" data-spa aria-label="${label}: ${esc(ALL[n].name)}" title="${esc(ALL[n].name)}"></a>`;
-    return `${arrow("side-prev", nextOf(id, -1), "Previous plugin")}
-      ${arrow("side-next", nextOf(id, 1), "Next plugin")}`;
+    const arrow = (cls, n, label) => `<a class="side-arrow ${cls}" href="${up}${n}/" data-spa aria-label="${label}: ${esc(ALL[n].name)}" title="${label}: ${esc(ALL[n].name)}"></a>`;
+    return `${arrow("side-prev", nextOf(id, -1), "Previous in all plugins")}
+      ${arrow("side-next", nextOf(id, 1), "Next in all plugins")}`;
   };
   const openButton = (id) => `<a class="btn" href="${utm(openUrl(id), id)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a>`;
   /** The tour where a device has one, else its interface as a picture. */
@@ -292,7 +310,11 @@ ${main}
     const specs = (d.specs ?? []).map(([k, v]) => `          <div>\n            <dt>${esc(k)}</dt>\n            <dd>${esc(v)}</dd>\n          </div>`).join("\n");
     const about = (d.about ?? []).map((p) => `        <p>${esc(p)}</p>`).join("\n");
     const pack = d.pack ? PACKS[d.pack] : null;
-    const more = related(id).filter((o) => infos[o]);
+    const near = related(id, ids.length).filter((o) => infos[o]);
+    const cat = CATEGORIES[d.category];
+    const same = near.filter((o) => ALL[o].category === d.category);
+    const more = (same.length ? same : near).slice(0, 4);
+    const moreTitle = same.length ? `More ${cat.plural}` : `More ${d.type}s`;
     return `      ${sideArrows(id, up)}
       <section class="device-intro">
         <div class="device-intro-text">
@@ -330,7 +352,8 @@ ${specs}
 ` : ""}
       <section class="related" aria-labelledby="related-head">
         <div class="section-head">
-          <h2 id="related-head">More like ${esc(d.name)}</h2>
+          <h2 id="related-head">${esc(moreTitle)}</h2>
+          <a class="section-more" href="${up}plugins/?scope=all&amp;cat=${d.category}">All ${esc(cat.plural)} →</a>
         </div>
         <div class="pgrid">
 ${more.map((o) => `        ${card(o, up)}`).join("\n")}
@@ -386,7 +409,7 @@ ${deviceBody(id, up)}
           <p class="eyebrow">For developers</p>
           <h2 id="build-head">Build your own NXS plugin</h2>
         </div>
-        <p class="lede">NXS plugins are instruments and effects that run in the browser: WebAssembly for the sound, HTML for the interface. They play live with your collaborators and anyone on Audiotool can use them.</p>
+        <p class="lede">NXS is Audiotool's plugin format: instruments and effects that run in the browser, with WebAssembly for the sound and HTML for the interface. They play live with your collaborators and anyone on Audiotool can use them.</p>
         <div class="build-cards">
           <div class="build-card"><h3>No code</h3><p>Describe the plugin in Spaces in Google Flow Music, download it and upload it to Audiotool.</p></div>
           <div class="build-card"><h3>With your coding agent</h3><p>Install the Audiotool skills and describe your plugin: <code>npx skills add https://developer.audiotool.com -g</code></p></div>
@@ -482,24 +505,29 @@ ${Object.entries(TUTORIALS).map(([k, t]) => `          <a class="learn-card" hre
   function catalogPage() {
     const up = "../";
     const all = [...live];
-    const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "All NXS plugins", url: `${ORIGIN}/plugins/`, mainEntity: { "@type": "ItemList", numberOfItems: all.length, itemListElement: all.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/${o}/`, name: ALL[o].name })) } };
+    const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "All plugins", url: `${ORIGIN}/plugins/`, mainEntity: { "@type": "ItemList", numberOfItems: all.length, itemListElement: all.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/${o}/`, name: ALL[o].name })) } };
     const seg = (name, label, options) => `<div class="seg" role="group" aria-label="${label}">${options.map(([v, l], i) => `<button type="button" data-${name}="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>`;
+    const group = (type, label) => `<optgroup label="${label}">${categories.filter((c) => CATEGORIES[c].type === type).map((c) => `<option value="${c}" data-cat-type="${type}" data-plural="${esc(CATEGORIES[c].plural)}">${esc(catLabel(c))}</option>`).join("")}</optgroup>`;
+    // The title and count follow the filters in site-ui.js; this is the default view, Featured.
+    const shown = all.filter((o) => ALL[o].featured).length;
     return page({
-      head: { title: "All free NXS plugins: synths, drum machines and effects | a-plugins", description: `Browse all ${all.length} free NXS plugins for Audiotool: synthesizers, drum machines, samplers and effects you can play in your browser. Sort by newest or most popular.`, path: "plugins/", image: `${ORIGIN}/media/og/home.jpg`, ld },
+      head: { title: "All free plugins: synths, drum machines and effects | a-plugins", description: `Browse all ${all.length} free plugins for Audiotool: synthesizers, drum machines, samplers and effects you can play in your browser. Sort by newest or most popular.`, path: "plugins/", image: `${ORIGIN}/media/og/home.jpg`, ld },
       up,
       main: `      <section class="catalog">
-        <h1>All NXS plugins</h1>
-        <p class="lede">${all.length} free NXS instruments and effects. Every one plays right here in your browser and opens in Audiotool with a click.</p>
+        <h1><span class="catalog-title">Featured plugins</span> <span class="catalog-count">${shown}</span></h1>
+        <p class="lede">${all.length} free instruments and effects. Every one plays right here in your browser and opens in Audiotool with a click.</p>
         <div class="catalog-bar">
-          ${seg("scope", "Show", [["featured", "Featured"], ["all", "All"]])}
+          ${seg("scope", "Show", [["featured", "Featured"], ["all", "All"], ["liked", 'Liked <span class="liked-n"></span>']])}
           ${seg("type", "Type", [["", "Everything"], ["instrument", "Instruments"], ["effect", "Effects"]])}
+          <label class="sort">Kind <select data-cat aria-label="Kind"><option value="">Any</option>${group("instrument", "Instruments")}${group("effect", "Effects")}</select></label>
           <label class="sort">Sort <select data-sort aria-label="Sort"><option value="">Curated</option><option value="newest">Newest</option><option value="popular">Popular</option><option value="name">A to Z</option></select></label>
-          <span class="catalog-count" aria-live="polite"></span>
+          <span class="visually-hidden" aria-live="polite" data-catalog-status></span>
         </div>
         <div class="pgrid catalog-grid">
 ${all.map((o) => `          ${card(o, up, { level: 2 })}`).join("\n")}
         </div>
-        <p class="catalog-empty" hidden>Nothing here yet. Press the heart on a plugin to find it here later.</p>
+        <p class="catalog-empty" data-empty="liked" hidden>Nothing liked yet. Press the heart on a plugin to find it here later. Likes are saved in this browser.</p>
+        <p class="catalog-empty" data-empty="filter" hidden>No plugins match these filters. <a href="?scope=all">Show all plugins</a></p>
       </section>`,
     });
   }
@@ -510,7 +538,7 @@ ${all.map((o) => `          ${card(o, up, { level: 2 })}`).join("\n")}
     const up = "../";
     const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Plugin packs", url: `${ORIGIN}/packs/`, hasPart: Object.keys(PACKS).map((k) => ({ "@type": "CollectionPage", name: PACKS[k].name, url: `${ORIGIN}/packs/${k}/` })) };
     return page({
-      head: { title: "Plugin packs: families of free NXS plugins | a-plugins", description: "Families of free NXS plugins for Audiotool, presented like albums: Nitida, the DUCK family, Studio Classics, Vintage Instruments and more.", path: "packs/", image: `${ORIGIN}/media/og/home.jpg`, ld },
+      head: { title: "Plugin packs: families of free plugins | a-plugins", description: "Families of free plugins for Audiotool, presented like albums: Nitida, the DUCK family, Studio Classics, Vintage Instruments and more.", path: "packs/", image: `${ORIGIN}/media/og/home.jpg`, ld },
       up,
       main: `      <section class="packs">
         <h1>Plugin packs</h1>
