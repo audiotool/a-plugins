@@ -57,9 +57,10 @@
    content, player/main.js), in sections set off by hairlines like a piece of hardware, its strips and displays sunk
    into the panel. Full screen and a tutorial's frame keep it in the flow under the device. Colours from Audiotool's
    (tribe: src/lib/css/imported-vars.css).
-   Height budget (border, padding and rows are fixed, so these are exact): one 40 px row, 53 px in all; the keys add a
-   40 px row (99 px). Under 920 px the layers take a second row (99 px, 145 px with the keys); a phone is the same,
-   plus the safe area. */
+   One layout on every device (the keys row too, disabled where there are no notes). Height budget (border, padding
+   and rows are fixed, so these are exact): a 40 px row and the 40 px keys row, 99 px in all; 53 px with the keys
+   switched off. Under 920 px the layers take a second row (145 px, 99 px without keys); a phone is the same, plus the
+   safe area. */
 .player-bar { --face: #15161b; --well: #0c0d10; --edge: #25272f; --key: #1d1f26; --key-edge: #2e313b; box-sizing: border-box; padding: 6px 16px; background: linear-gradient(#18191f, var(--face)); border-top: 1px solid var(--edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); font-family: var(--mono); font-size: 11px; font-weight: 500; color: #8e9aa9; }
 .player:not(.is-full):not([data-embed]) .player-bar { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; padding: 6px max(16px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 -12px 32px rgba(0, 0, 0, 0.5); }
 .has-player-bar body { padding-bottom: var(--player-bar-h, 0px); }
@@ -112,12 +113,10 @@
 
 /* Layers: one small strip each, side by side across the section: the name (with its lamp) switches the layer on or
    off, FX under it sends it through the effect. The lamp is lit while the layer plays (accent while through the
-   effect), so is the edge; a layer that is off fades. On an instrument (play along) the name fills the strip. */
+   effect), so is the edge; a layer that is off fades. On an instrument (play along) FX is disabled. */
 .mix-layers { display: grid; grid-auto-columns: minmax(62px, 1fr); grid-auto-flow: column; gap: 4px; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
 .mix-layers::-webkit-scrollbar { display: none; }
 .mix-layer { --lamp: #e9eef4; box-sizing: border-box; display: grid; grid-template-rows: 1fr 14px; gap: 2px; height: 40px; min-width: 0; padding: 3px 4px; border: 1px solid var(--edge); border-radius: 5px; background: var(--well); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); scroll-snap-align: start; transition: border-color 0.12s, background-color 0.12s; }
-.player-mix[data-mode="along"] .mix-layer { grid-template-rows: 1fr; }
-.player-mix[data-mode="along"] .mix-fx { display: none; }
 .mix-layer[data-through="true"] { --lamp: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--edge)); background: color-mix(in srgb, var(--accent) 7%, var(--well)); }
 .mix-layer[data-on="false"] { --lamp: #2f333d; border-color: var(--edge); background: var(--well); }
 .mix-on { display: flex; align-items: center; min-width: 0; padding: 0 2px; border: 0; border-radius: 3px; background: none; color: #f7fbff; cursor: pointer; }
@@ -128,7 +127,7 @@
 .mix-layer[data-on="false"] .mix-name { color: #6b7686; }
 .mix-layer[data-on="false"] .mix-name::before { box-shadow: none; }
 .mix-fx { box-sizing: border-box; height: 14px; padding: 0; border: 1px solid var(--key-edge); border-radius: 3px; background: var(--key); color: #9aa5b4; font: 600 8px/12px var(--mono); letter-spacing: 0.06em; cursor: pointer; }
-.mix-fx:hover { border-color: #3f4b5d; color: #f7fbff; }
+.mix-fx:hover:not(:disabled) { border-color: #3f4b5d; color: #f7fbff; }
 .mix-fx[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #15151a; }
 /* Effect Off (B) takes every layer around the effect but keeps the FX choices: they show as held, not lit. */
 .player-mix[data-effect="off"] .mix-fx[aria-pressed="true"] { background: none; color: var(--accent); }
@@ -158,6 +157,13 @@
 .bar-more[open] .bar-more-button { color: #15151a; background: #cbedff; border-color: #cbedff; }
 .bar-pop { position: absolute; z-index: 2; right: -8px; bottom: calc(100% + 18px); display: grid; justify-items: start; gap: 10px; min-width: 230px; padding: 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--face); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); }
 .bar-pop > [hidden] { display: none; }
+
+/* What doesn't apply to this device stays in its place, dimmed; its tooltip says why (player/main.js). */
+.player-bar :is(button, select, input:not(.player-num)):disabled,
+.player-bar .bar-more-button[aria-disabled="true"] { opacity: 0.35; cursor: default; color: #8e9aa9; background: var(--key); border-color: var(--key-edge); }
+.player-bypass:disabled::before { background: #2f333d; box-shadow: none; }
+.player-mix .mix-fx:disabled[aria-pressed] { background: var(--key); border-color: var(--key-edge); color: #8e9aa9; }
+.player-keyzone.is-off .player-keys { opacity: 0.3; pointer-events: none; }
 
 /* Full screen: the device as large as fits, the bar under it. */
 .player.is-full { display: flex; flex-direction: column; height: 100%; margin: 0; background: #000; }

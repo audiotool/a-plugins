@@ -3,7 +3,8 @@
 // on-screen keys below it (on or off) and one control bar under everything, played from the keys, the computer keyboard
 // or a MIDI keyboard. Effects play a track of several layers through them: the bar starts with the source (Play track
 // and the mini mix, player/mini-mix.js: each layer through the effect or past it) and the effect's On/Off switch (the
-// B key, player/routing.js). Effects that take no notes hide the note controls. The interface loads at once; the sound
+// B key, player/routing.js). The bar is the same on every device: what
+// doesn't apply (notes on most effects, the effect switch on an instrument) is disabled. The interface loads at once; the sound
 // (AudioWorklet and the device's wasm) only on the first press inside the player, the first key or Play (autoplay
 // rules, download size).
 //
@@ -127,7 +128,7 @@ function createPlayer(root) {
   const presetSelect = el("select", { class: "player-select", "aria-label": S.preset });
   /** A section of the control bar, set off from its neighbours by a hairline. */
   const group = (name, ...body) => el("div", { class: "bar-group", "data-group": name }, ...body);
-  const presetBox = el("label", { class: "player-ctl player-presets", hidden: "" }, el("span", { class: "player-label", text: S.preset }), presetSelect);
+  const presetBox = el("label", { class: "player-ctl player-presets" }, el("span", { class: "player-label", text: S.preset }), presetSelect);
   const keysToggle = el("button", { type: "button", class: "player-btn player-keys-toggle", "aria-pressed": "false", text: S.keys_mode });
   const octaveCtl = el("div", { class: "player-ctl player-octave" }, el("span", { class: "player-label", text: S.octave }), down, octave, up);
 
@@ -171,8 +172,28 @@ function createPlayer(root) {
   moreButton.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h1M7 12h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   const more = el("details", { class: "bar-more" }, moreButton, el("div", { class: "bar-pop", role: "group", "aria-label": S.bar_more }, octaveCtl, keysToggle, midiBox, panic, presetBox));
   const moreGroup = group("more", more);
-  /** The settings button shows where there is something behind it. */
-  const paintMore = () => (moreGroup.hidden = !cfg.notes && presetBox.hidden);
+  let hasPresets = false;
+  /** The bar looks the same on every device: what doesn't apply to this one is disabled, its tooltip says why. */
+  function paintApplies() {
+    const notes = cfg.notes;
+    for (const c of [down, up, keysToggle, panic, ...midiBox.querySelectorAll("button, select")]) {
+      c.disabled = !notes;
+      c.title = notes ? "" : S.notes_na;
+    }
+    keyZone.classList.toggle("is-off", !notes);
+    keyZone.title = notes ? "" : S.notes_na;
+    presetSelect.disabled = !hasPresets;
+    presetSelect.title = hasPresets ? "" : S.presets_na;
+    const settings = notes || hasPresets;
+    moreButton.setAttribute("aria-disabled", String(!settings));
+    moreButton.title = settings ? S.bar_more : S.settings_na;
+    if (!settings) more.open = false;
+    bypass.disabled = !cfg.loops;
+    bypass.title = cfg.loops ? S.effect_title : S.effect_na;
+  }
+  moreButton.addEventListener("click", (e) => {
+    if (moreButton.getAttribute("aria-disabled") === "true") e.preventDefault();
+  });
   document.addEventListener("click", (e) => {
     if (more.open && !more.contains(e.target)) more.open = false;
   });
@@ -182,8 +203,6 @@ function createPlayer(root) {
       moreButton.focus();
     }
   });
-  /** Controls that only matter for a device that plays notes. */
-  const noteCtls = [octaveCtl, keysToggle, midiBox, panic, keysGroup];
   // One dense row (player.css): the track and its layers, the effect's switch, tempo, the settings and full screen; on a
   // device that plays notes, the keys under it.
   const bar = el(
@@ -276,6 +295,7 @@ function createPlayer(root) {
     select.value = inputs.some((i) => i.id === midi.selected) ? midi.selected : "all";
     select.addEventListener("change", () => midi.select(select.value));
     midiBox.replaceChildren(el("span", { class: "player-label", text: "MIDI" }), select);
+    paintApplies();
   });
   if (midiSupported()) {
     const connect = el("button", { type: "button", class: "player-btn", text: S.midi_connect });
@@ -439,7 +459,7 @@ function createPlayer(root) {
   function showEffect(on) {
     effectOn = on;
     bypass.setAttribute("aria-pressed", String(on));
-    bypass.querySelector(".player-bypass-state").textContent = on ? S.effect_on : S.effect_off;
+    bypass.querySelector(".player-bypass-state").textContent = on && cfg.loops ? S.effect_on : S.effect_off;
     root.classList.toggle("is-bypassed", !on);
     source.showEffect(on);
   }
@@ -477,15 +497,15 @@ function createPlayer(root) {
     say("");
 
     // Effects: this effect's layer defaults (a running track goes on), and every new effect starts switched on.
-    effectGroup.hidden = !cfg.loops;
     source.setChoices(cfg.loops, { playAlong: cfg.playAlong });
     setEffect(true);
-    for (const c of noteCtls) c.hidden = !cfg.notes;
-    paintMore();
-    root.classList.toggle("no-notes", !cfg.notes);
+    showEffect(effectOn);
+    hasPresets = false;
+    paintApplies();
 
+    // A device without notes shows its keys too (disabled), so the bar keeps one shape.
     const storedKeys = readLocal(keyModeKey());
-    setKeysOn(cfg.notes && (storedKeys ? storedKeys === "on" : cfg.keys), false);
+    setKeysOn(!cfg.notes || (storedKeys ? storedKeys === "on" : cfg.keys), false);
     showStart();
 
     ready = (async () => {
@@ -514,8 +534,8 @@ function createPlayer(root) {
 
   function showPresets(manifest) {
     const list = manifest.presets ?? [];
-    presetBox.hidden = !list.length;
-    paintMore();
+    hasPresets = list.length > 0;
+    paintApplies();
     presetSelect.replaceChildren(el("option", { value: "", text: S.preset_default }), ...list.map((p, i) => el("option", { value: String(i), text: p.name })));
     presetSelect.value = "";
   }
@@ -565,6 +585,7 @@ function createPlayer(root) {
       if (type === "keydown" && !repeat) setEffect(!effectOn);
       return true;
     }
+    if (code in NOTE_CODES && !cfg.notes) return false;
     if (type === "keydown" && code in NOTE_CODES) startAudio();
     return keyboard.key(type, code, repeat);
   };

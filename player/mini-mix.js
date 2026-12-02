@@ -8,7 +8,7 @@
 // and tempo) and the layers; the bar lays them out.
 //
 // On an instrument the track keeps playing for the visitor to play along: every layer dry, the instrument's own part
-// (playAlong) muted, the FX switches hidden. onPlaying(playing) lets the player hold its tempo at the track's.
+// (playAlong) off, the FX switches disabled. onPlaying(playing) lets the player hold its tempo at the track's.
 //
 // Each layer plays into its own send of the effect bus (player/routing.js), so the effect's On/Off switch and the
 // layers' FX switches act on the same sends: Off takes every layer around the effect and keeps their choices, and
@@ -87,6 +87,8 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
       u.strip.dataset.on = String(!s.muted);
       u.on.setAttribute("aria-pressed", String(!s.muted));
       u.fx.setAttribute("aria-pressed", String(s.through));
+      u.fx.disabled = !choices;
+      u.fx.title = choices ? S.mix_fx_title : S.mix_fx_na;
     }
     playButton.setAttribute("aria-pressed", String(playing));
     playLabel.textContent = playButton.title = playing ? S.stop : S.play;

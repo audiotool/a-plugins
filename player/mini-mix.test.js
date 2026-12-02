@@ -41,7 +41,7 @@ globalThis.document = { createElement: (tag) => new FakeElement(tag), activeElem
 
 const { createMiniMix } = await import("./mini-mix.js");
 
-const S = { mix_meta: "{key} · {bpm} BPM", mix_along: "Play along in {key}", play: "Play track", stop: "Stop", mix_label: "Layers", mix_on: "On or off", mix_fx: "FX", mix_fx_title: "Through the effect", mix_placeholder: "Placeholder" };
+const S = { mix_meta: "{key} · {bpm} BPM", mix_along: "Play along in {key}", play: "Play track", stop: "Stop", mix_label: "Layers", mix_on: "On or off", mix_fx: "FX", mix_fx_title: "Through the effect", mix_fx_na: "No effect here", mix_placeholder: "Placeholder" };
 function make() {
   const calls = [];
   const playing = [];
@@ -95,6 +95,13 @@ test("on an instrument the track plays along: all dry, the instrument's part off
   assert.equal(strip("keys").dataset.on, "false");
   assert.equal(strip("drums").dataset.on, "true");
   for (const s of mix.state()) assert.equal(s.through, false);
+  for (const s of mix.el.find("mix-layers").children) {
+    const fx = s.find("mix-fx");
+    assert.equal(fx.disabled, true, "FX shown but disabled on an instrument");
+    assert.equal(fx.title, "No effect here");
+  }
+  mix.setChoices(["drums"]);
+  assert.equal(strip("drums").find("mix-fx").disabled, false);
   mix.stop();
   assert.deepEqual(playing, [true, false]);
 });
