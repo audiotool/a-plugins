@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Stompbox",
-      "body": "<strong>Twelve effect pedals</strong> in one device.\nPick a loop above the device, press Play and switch pedals.",
+      "body": "<strong>Twelve effect pedals</strong> in one device.\nPick a loop below the device, press Play loop and switch pedals.",
       "viewLabel": "Overview",
       "image": "stompbox/0.webp",
       "hole": null

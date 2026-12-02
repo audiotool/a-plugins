@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Speaker Wreck",
-      "body": "A speaker destroyer for when clean is not the goal.\nPick a loop above the device and press Play.",
+      "body": "A speaker destroyer for when clean is not the goal.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "speaker-wreck/0.webp",
       "hole": null

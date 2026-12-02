@@ -445,8 +445,23 @@ const reuse = (id) => {
   const p = previous[id];
   if (!p?.manifest || !p.tour || p.asset !== ALL[id].asset || !existsSync(join(devicesOut, `${id}.json`))) return false;
   infos[id] = { manifest: p.manifest, size: p.size, cover: `media/covers/${id}.webp`, tour: p.tour };
+  refreshTourText(id);
   return true;
 };
+/** A reused tour keeps its shots but takes the data's current step texts (Nitida's tours come with their own). */
+function refreshTourText(id) {
+  const d = ALL[id];
+  const file = join(toursOut, `${id}.json`);
+  if (d.nitida || !d.tour || !existsSync(file)) return;
+  const tour = JSON.parse(readFileSync(file, "utf8"));
+  if (tour.steps.length !== d.tour.length) return;
+  let changed = false;
+  tour.steps.forEach((s, i) => {
+    const { title, body } = d.tour[i];
+    if (s.title !== title || s.body !== body) Object.assign(s, { title, body }), (changed = true);
+  });
+  if (changed) writeFileSync(file, JSON.stringify(tour, null, 2) + "\n");
+}
 const todo = pagesOnly ? [] : ids.filter((id) => !(only ? !only.includes(id) && reuse(id) : false));
 if (pagesOnly || only) {
   const stale = ids.filter((id) => !todo.includes(id) && !reuse(id) && previous[id]);
