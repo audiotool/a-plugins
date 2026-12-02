@@ -439,7 +439,7 @@ code { padding: 1px 5px; border-radius: 4px; background: var(--color-gray-60); c
 .tutorial > h1, .tutorial > .lede { max-width: 900px; }
 .tutorial-body { margin: 24px 0; }
 .tutorial-player { position: sticky; top: 0; z-index: 5; margin: 0 0 20px; padding: 8px 0 10px; background: var(--bg); }
-.tutorial-player iframe { display: block; width: 100%; height: auto; max-height: 52vh; border: 0; border-radius: 12px; background: var(--color-gray-30); }
+.tutorial-player iframe { display: block; width: 100%; height: auto; max-height: 52vh; border: 0; background: var(--color-page); }
 .tutorial-set { height: 32px; margin-top: 10px; font-size: 13px; }
 @media (max-width: 999px) {
   body:has(.tutorial) .nav { position: static; }

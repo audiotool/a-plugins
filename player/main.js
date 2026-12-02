@@ -18,7 +18,7 @@
 //          data-signup-origins="https://…" data-tour="steps" data-strings="{…}">
 // One of Audiotool's own devices has data-native="id" instead of data-plugin: Studio gets the native device.
 import { denormalize, DeviceHost, fetchDsp, fetchUi, normalize } from "./host.js";
-import { Keyboard, keyLabels, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
+import { Keyboard, keyLabels, keysRow, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
 import { Midi, midiSupported } from "./midi.js";
 import { createMiniMix } from "./mini-mix.js";
 import { installNavigation } from "./navigate.js";
@@ -180,8 +180,7 @@ function createPlayer(root) {
       c.disabled = !notes;
       c.title = notes ? "" : S.notes_na;
     }
-    keyZone.classList.toggle("is-off", !notes);
-    keyZone.title = notes ? "" : S.notes_na;
+    paintKeys();
     presetSelect.disabled = !hasPresets;
     presetSelect.title = hasPresets ? "" : S.presets_na;
     const settings = notes || hasPresets;
@@ -276,9 +275,14 @@ function createPlayer(root) {
   // --- on-screen keys on or off (remembered per device) -------------------------------------------------------------
   let keysOn = true;
   const keyModeKey = () => `aplugins.keyboard.${cfg.device}`;
+  function paintKeys() {
+    const row = keysRow({ notes: cfg.notes, on: keysOn }, S);
+    keyZone.classList.toggle("is-off", row.off);
+    keyZone.title = row.title;
+  }
   function setKeysOn(on, remember) {
     keysOn = on;
-    keysEl.hidden = !on;
+    paintKeys();
     keysToggle.setAttribute("aria-pressed", String(on));
     keyHint.hidden = played || !cfg.notes || !on;
     if (remember) writeLocal(keyModeKey(), on ? "on" : "off");
@@ -503,9 +507,8 @@ function createPlayer(root) {
     hasPresets = false;
     paintApplies();
 
-    // A device without notes shows its keys too (disabled), so the bar keeps one shape.
     const storedKeys = readLocal(keyModeKey());
-    setKeysOn(!cfg.notes || (storedKeys ? storedKeys === "on" : cfg.keys), false);
+    setKeysOn(storedKeys ? storedKeys === "on" : cfg.keys, false);
     showStart();
 
     ready = (async () => {

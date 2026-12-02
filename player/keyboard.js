@@ -48,6 +48,16 @@ export async function keyLabels() {
 
 const BLACK = new Set([1, 3, 6, 8, 10]);
 const NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+/**
+ * How the bar's keys row shows: the piano is always drawn (the row keeps its height on every device), and dimmed with
+ * the reason as its tooltip where the device plays no notes or the visitor switched the on-screen keys off.
+ */
+export function keysRow({ notes, on }, S) {
+  if (!notes) return { off: true, title: S.notes_na };
+  if (!on) return { off: true, title: S.keys_off };
+  return { off: false, title: "" };
+}
+
 export const noteName = (key) => `${NAMES[key % 12]}${Math.floor(key / 12) - 1}`;
 
 function span(cls, text) {
