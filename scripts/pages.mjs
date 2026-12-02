@@ -480,7 +480,7 @@ ${deviceBody(id, up)}
 
   const packCover = (k, up, size = 2) => {
     const list = PACKS[k].ids.filter((i) => infos[i]).slice(0, size * size);
-    return `<span class="pack-cover pack-cover-${size}" aria-hidden="true">${list.map((i) => `<img src="${cover(i, up)}" alt="" loading="lazy" />`).join("")}</span>`;
+    return `<span class="pack-cover pack-cover-${size}" aria-hidden="true"><span class="pack-cover-in">${list.map((i) => `<img src="${cover(i, up)}" alt="" loading="lazy" />`).join("")}</span></span>`;
   };
   const packCard = (k, up, level = 3) => {
     const p = PACKS[k];

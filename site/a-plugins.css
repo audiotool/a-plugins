@@ -411,10 +411,14 @@ main section + section { margin-top: 56px; }
 /* Packs, presented as albums */
 .pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
 .pack-grid-lg { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
-.pack-card { display: grid; gap: 10px; color: inherit; text-decoration: none; }
-.pack-card:hover .pack-cover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
-.pack-cover { display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: var(--color-gray-50); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); transition: transform 0.15s, box-shadow 0.15s; }
-.pack-cover img { width: 100%; height: 100%; object-fit: cover; }
+.pack-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; color: inherit; text-decoration: none; }
+.pack-card:hover .pack-cover { transform: translateY(-2px); }
+.pack-card:hover .pack-cover img { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); }
+/* The pack's cover: four device covers, each cropped on its own, the gap and radius scaled with the tile (cqi of the
+ * cover's own width: 4.8px gap at 200px, 6px from 250px). */
+.pack-cover { display: block; width: 100%; aspect-ratio: 1; container-type: inline-size; transition: transform 0.15s; }
+.pack-cover-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(4px, 2.4cqi, 6px); width: 100%; height: 100%; }
+.pack-cover img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: clamp(5px, 3.2cqi, 8px); background: var(--color-gray-50); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); transition: box-shadow 0.15s; }
 .pack-text { display: grid; gap: 2px; }
 .pack-name { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: 0; }
 .pack-grid-lg .pack-name { font-size: 20px; }
