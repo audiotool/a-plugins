@@ -10,9 +10,9 @@
 // <section class="player" data-device="…" data-base="../play/" data-build="…" data-version="…" data-keys="on|off"
 //          data-size="W×H" data-crop="left,top,right,bottom" data-max-height="px" data-loops="id,id,id" data-octave="36"
 //          data-loop-base="../media/loops/" data-plugin="uuid" data-name="…" data-login-origins="https://…,…"
-//          data-strings="{…}">
+//          data-signup-origins="https://…" data-strings="{…}">
 // One of Audiotool's own devices has data-native="id" instead of data-plugin: Studio gets the native device.
-import { denormalize, DeviceHost, fetchDsp, fetchUi } from "./host.js";
+import { denormalize, DeviceHost, fetchDsp, fetchUi, normalize } from "./host.js";
 import { Keyboard, keyLabels, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
 import { Midi, midiSupported } from "./midi.js";
 import { installNavigation } from "./navigate.js";
@@ -411,6 +411,8 @@ function createPlayer(root) {
       const html = await fetchUi(`${base}devices/`, manifest);
       if (gen !== generation) return;
       const host = new DeviceHost(manifest);
+      if (saved?.device === cfg.device) setSound(host, saved.sound);
+      saved = null;
       host.onResize = (w, h) => {
         if (w > 0 && h > 0) fitSize = { w: Math.min(w, STUDIO_MAX_WIDTH), h };
         fit();
@@ -508,8 +510,24 @@ function createPlayer(root) {
     return { plugin: root.dataset.plugin, name, values: Object.fromEntries(shown.normalized), state: shown.customState };
   }
 
+  /** A snapshot's values and custom state on `host` before its interface and DSP start from them. */
+  function setSound(host, sound) {
+    for (const [id, v] of Object.entries(sound.values ?? {})) {
+      const p = host.params.get(Number(id));
+      if (!p || !Number.isFinite(v)) continue;
+      host.normalized.set(p.id, sound.native ? normalize(p, v) : Math.min(1, Math.max(0, v)));
+    }
+    if (sound.state !== undefined) host.customState = sound.state;
+  }
+
+  /** The device shows with a snapshot's sound (open.js: one the visitor left for Audiotool's sign-in with). */
+  let saved = null;
+  function restore(sound) {
+    saved = { device: cfg.device, sound };
+  }
+
   load(root.dataset);
-  return { root, load, snapshot };
+  return { root, load, snapshot, restore };
 }
 
 const root = document.querySelector(".player[data-device]");
