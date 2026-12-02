@@ -12,6 +12,8 @@ export const repoRoot = resolve(here, "..");
 const catalogFile = join(here, "catalog.json");
 export const catalog = existsSync(catalogFile) ? JSON.parse(readFileSync(catalogFile, "utf8")).plugins : [];
 const fromRegistry = new Map(catalog.map((p) => [p.id, p]));
+const lastBuildFile = join(repoRoot, "site", "play", "build.json");
+const lastBuild = existsSync(lastBuildFile) ? JSON.parse(readFileSync(lastBuildFile, "utf8")).devices ?? {} : {};
 
 /** The kind of each registry plugin without curated text, as its page names it. */
 const KIND = {
@@ -157,9 +159,14 @@ for (const [id, d] of Object.entries(ALL)) {
   d.tags = r?.tags ?? [];
   d.pack = Object.keys(PACKS).find((k) => PACKS[k].ids.includes(id)) ?? null;
   // A local .fmx is versioned by its content and its presets.json beside it, so a new build or new presets count as a
-  // new asset.
+  // new asset. Without native-nxs next to this repo (the Pages workflow), the asset of the last build.
   if (d.local) {
     const file = resolve(repoRoot, d.local);
+    if (!existsSync(file)) {
+      d.asset = lastBuild[id]?.asset;
+      d.presetsFile = null;
+      continue;
+    }
     const hash = createHash("sha1").update(readFileSync(file));
     d.presetsFile = join(dirname(file), "presets.json");
     if (existsSync(d.presetsFile)) hash.update(readFileSync(d.presetsFile));
@@ -190,6 +197,8 @@ const turn = (() => {
   }
   return a;
 })();
+/** What pickOf needs, for the start page to pick again in the browser when it is older than a day. */
+export const pickRule = { dayOne: DAY_ONE, picks: Object.fromEntries(Object.entries(PICKS).filter(([, id]) => ALL[id])), turn };
 export function pickOf(date) {
   if (PICKS[date] && ALL[PICKS[date]]) return PICKS[date];
   const n = Math.round((Date.parse(date) - Date.parse(DAY_ONE)) / DAY);
