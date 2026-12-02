@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Paintballs",
-      "body": "A plugin for fun. Left click to grab balls, right click to spawn a new ball.\nPick a loop above the device and press Play.",
+      "body": "A plugin for fun. Left click to grab balls, right click to spawn a new ball.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "paintballs/0.webp",
       "hole": null

@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Master Precision",
-      "body": "A complete mastering chain in one device: EQ, stereo width, compression, warmth and a final limiter, arranged in the order a mastering engineer would use them.\nPick a loop above the device and press Play.",
+      "body": "A complete mastering chain in one device: EQ, stereo width, compression, warmth and a final limiter, arranged in the order a mastering engineer would use them.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "master-precision/0.webp",
       "hole": null

@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "SHITFER",
-      "body": "basic pitch shifter made (mostly) without the help of AI hopefully one day i will be able to not be stupid but i hope you enjoy.\nPick a loop above the device and press Play.",
+      "body": "basic pitch shifter made (mostly) without the help of AI hopefully one day i will be able to not be stupid but i hope you enjoy.\nPick a loop below the device and press Play loop.",
       "viewLabel": "Overview",
       "image": "shitfer/0.webp",
       "hole": null

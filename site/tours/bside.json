@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "B-SIDE",
-      "body": "A <strong>vinyl simulator</strong>.\nPick a loop above the device and press Play, then grab the record.",
+      "body": "A <strong>vinyl simulator</strong>.\nPick a loop below the device and press Play loop, then grab the record.",
       "viewLabel": "Overview",
       "image": "bside/0.webp",
       "hole": null
