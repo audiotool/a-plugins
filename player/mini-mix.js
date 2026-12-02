@@ -3,9 +3,12 @@
 // player/layered-track.js, created on the first Play inside the page's audio context.
 //
 // The source in the control bar's source slot (player/main.js). Anything else that plays through the effect can take
-// the slot with the same shape: `el`, setChoices(ids) (data-loops, or null on an instrument), toggle(), stop(),
-// `playing` and showEffect(on). `el` holds two parts, the transport (Play track and the track's name) and the layers;
-// the control bar lays them out.
+// the slot with the same shape: `el`, setChoices(ids, { playAlong }) (data-loops, or null on an instrument), toggle(),
+// stop(), `playing` and showEffect(on). `el` holds two groups of the control bar, the track (Play track, its name, key
+// and tempo) and the layers; the bar lays them out.
+//
+// On an instrument the track keeps playing for the visitor to play along: every layer dry, the instrument's own part
+// (playAlong) muted, the FX switches hidden. onPlaying(playing) lets the player hold its tempo at the track's.
 //
 // Each layer plays into its own send of the effect bus (player/routing.js), so the effect's On/Off switch and the
 // layers' FX switches act on the same sends: Off takes every layer around the effect and keeps their choices, and
@@ -37,7 +40,7 @@ function el(tag, attrs = {}, ...children) {
  * @param {(err: Error) => void} [o.onError]
  * @param {string} [o.track]
  */
-export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = console.warn, track: trackId = "groove" }) {
+export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying = () => {}, onError = console.warn, track: trackId = "groove" }) {
   const track = TRACKS[trackId];
   let state = layerDefaults(track);
   let engine = null;
@@ -59,25 +62,33 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = 
     mute.addEventListener("click", () => change(l.id, { muted: !get(l.id).muted }));
     fx.addEventListener("click", () => change(l.id, { through: !get(l.id).through }));
     solo.addEventListener("click", () => change(l.id, { solo: !get(l.id).solo }));
-    level.addEventListener("input", () => change(l.id, { level: Number(level.value) }));
+    level.addEventListener("input", () => {
+      level.style.setProperty("--v", `${Number(level.value) * 100}%`);
+      change(l.id, { level: Number(level.value) });
+    });
     strips.set(l.id, { strip, fx, mute, solo, level });
     list.append(strip);
   }
+  const meta = el("span", { class: "mix-meta" });
   const credit = el(
     "span",
     { class: "mix-credit" },
-    el("span", { text: track.name }),
-    ...(track.placeholder ? [el("span", { class: "mix-badge", title: track.credit, text: S.mix_placeholder })] : []),
+    el("span", { class: "mix-title" }, el("span", { text: track.name }), ...(track.placeholder ? [el("span", { class: "mix-badge", title: track.credit, text: S.mix_placeholder })] : [])),
+    meta,
   );
-  const transport = el("div", { class: "mix-transport" }, playButton, credit);
-  const root = el("div", { class: "player-mix" }, transport, list);
+  const group = (name, caption, body) => el("div", { class: "bar-group", "data-group": name }, el("span", { class: "bar-cap", "aria-hidden": "true", text: caption }), body);
+  const transport = group("transport", S.bar_transport, el("div", { class: "bar-body mix-transport" }, playButton, credit));
+  const root = el("div", { class: "player-mix" }, transport, group("layers", S.bar_layers, list));
   playButton.addEventListener("click", () => toggle());
 
   const get = (id) => state.find((s) => s.id === id);
 
+  let wasPlaying = false;
   function show() {
     const anySolo = state.some((s) => s.solo);
     root.dataset.effect = effectOn ? "on" : "off";
+    root.dataset.mode = choices ? "effect" : "along";
+    meta.textContent = (choices ? S.mix_meta : S.mix_along).replace("{key}", track.key).replace("{bpm}", String(track.bpm));
     for (const s of state) {
       const u = strips.get(s.id);
       const audible = !s.muted && (!anySolo || s.solo);
@@ -89,9 +100,11 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = 
       u.fx.setAttribute("aria-pressed", String(s.through));
       u.solo.setAttribute("aria-pressed", String(s.solo));
       if (document.activeElement !== u.level) u.level.value = String(s.level);
+      u.level.style.setProperty("--v", `${Number(u.level.value) * 100}%`);
     }
     playButton.setAttribute("aria-pressed", String(playing));
     playButton.textContent = playing ? S.stop : S.play;
+    if (playing !== wasPlaying) onPlaying((wasPlaying = playing));
   }
 
   function change(id, changes) {
@@ -124,7 +137,7 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = 
     show();
     try {
       await audio.start();
-      if (!playing || !choices) return;
+      if (!playing) return;
       if (!audio.bus) throw new Error("no audio");
       engine ??= new LayeredTrack(audio.ctx, track, { fetchBuffer: fetchBuffer(audio.ctx), bus: audio.bus, gain: LOOP_GAIN, state });
       await engine.play();
@@ -152,14 +165,13 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = 
     play,
     stop,
     toggle,
-    /** The effect's loop list (data-loops) sets the layers' defaults, null (an instrument) stops; a running track goes on. */
-    setChoices(ids) {
+    /**
+     * The effect's loop list (data-loops) sets the layers' defaults; null (an instrument) plays along: every layer dry,
+     * the instrument's own part (playAlong, a layer id) muted. A running track goes on.
+     */
+    setChoices(ids, { playAlong = null } = {}) {
       choices = ids;
-      if (!ids) {
-        if (playing) stop();
-        return;
-      }
-      state = layerDefaults(track, ids);
+      state = layerDefaults(track, ids ?? [], { playAlong: ids ? null : playAlong ?? "" });
       for (const s of state) engine?.set(s.id, s);
       show();
     },
@@ -169,5 +181,6 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onError = 
       show();
     },
     state: () => state,
+    track,
   };
 }

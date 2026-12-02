@@ -193,3 +193,9 @@ test("every layer starts at one moment; a late one joins in phase with an exact 
   t.stop();
   assert.ok(ctx.sources.every((s) => s.stopped));
 });
+
+test("defaults: play along with no layer to stand in for keeps the core layers, all dry", () => {
+  const s = layerDefaults(groove, [], { playAlong: "" });
+  assert.deepEqual(s.filter((l) => !l.muted).map((l) => l.id), ["drums", "bass", "keys"]);
+  assert.ok(s.every((l) => !l.through));
+});

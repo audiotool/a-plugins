@@ -83,6 +83,8 @@ function readConfig(ds) {
     crop: ds.crop ? ds.crop.split(",").map(Number) : [0, 0, 0, 0],
     maxHeight: Number(ds.maxHeight) || 0,
     loops: ds.loops ? ds.loops.split(",") : null,
+    /** On an instrument, the track's layer the visitor plays instead (data-play-along); "" plays on top of all of it. */
+    playAlong: ds.playAlong || "",
     /** Whether the device plays notes; most effects don't, and then the note controls are hidden. */
     notes: ds.notes !== "off",
     /** MIDI note of the computer keyboard's lowest C: drum machines start their pads lower than melodic devices. */
@@ -119,13 +121,19 @@ function createPlayer(root) {
   const down = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} −`, text: "−" });
   const up = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} +`, text: "+" });
   const tempo = el("input", { type: "number", min: "40", max: "240", step: "1", value: "120", class: "player-num", "aria-label": S.tempo });
+  const tempoDown = el("button", { type: "button", class: "player-step", "aria-label": `${S.tempo} −`, text: "−" });
+  const tempoUp = el("button", { type: "button", class: "player-step", "aria-label": `${S.tempo} +`, text: "+" });
   const panic = el("button", { type: "button", class: "player-btn", text: S.panic });
   const midiBox = el("div", { class: "player-ctl player-midi" });
   // The device's factory presets (manifest.presets), where it has some; "Default" is the sound the page starts with.
   const presetSelect = el("select", { class: "player-select", "aria-label": S.preset });
-  const presetBox = el("label", { class: "player-ctl player-presets", hidden: "" }, el("span", { class: "player-label", text: S.preset }), presetSelect);
+  /** A group of the control bar: a caption over its controls, set off from its neighbours like a panel section. */
+  const group = (name, caption, ...body) =>
+    el("div", { class: "bar-group", "data-group": name }, ...(caption ? [el("span", { class: "bar-cap", "aria-hidden": "true", text: caption })] : []), el("div", { class: "bar-body" }, ...body));
+  const presetBox = group("preset", S.preset, el("label", { class: "player-ctl player-presets" }, el("span", { class: "visually-hidden", text: S.preset }), presetSelect));
+  presetBox.hidden = true;
   const keysToggle = el("button", { type: "button", class: "player-btn player-keys-toggle", "aria-pressed": "false", text: S.keys_mode });
-  const octaveCtl = el("div", { class: "player-ctl" }, el("span", { class: "player-label", text: S.octave }), down, octave, up);
+  const octaveCtl = el("div", { class: "player-ctl player-octave" }, el("span", { class: "player-label", text: S.octave }), down, octave, up);
 
   // Effects: the bar starts with what plays through the effect (the source slot) and the effect's On/Off switch.
   const audioApi = {
@@ -143,6 +151,7 @@ function createPlayer(root) {
     build,
     audio: audioApi,
     setEffect: (on) => setEffect(on),
+    onPlaying: (on) => holdTempo(on),
     onError: (err) => {
       console.warn(err);
       say(S.error_load);
@@ -152,30 +161,35 @@ function createPlayer(root) {
   const bypass = el(
     "button",
     { type: "button", class: "player-btn player-bypass", "aria-pressed": "true", "aria-keyshortcuts": "B", title: S.effect_title },
-    S.effect,
+    el("span", { class: "visually-hidden", text: S.effect }),
     el("span", { class: "player-bypass-state", "aria-hidden": "true" }),
     el("kbd", { "aria-hidden": "true", text: "B" }),
   );
-  const fxCtl = el("div", { class: "player-fx" }, sourceSlot, bypass);
-  /** Controls that only matter for a device that plays notes. */
-  const noteCtls = [octaveCtl, keysToggle, midiBox, panic];
-  const bar = el(
-    "div",
-    { class: "player-bar", role: "group", "aria-label": S.bar_label },
-    fxCtl,
-    octaveCtl,
-    el("label", { class: "player-ctl player-tempo" }, el("span", { class: "player-label", text: S.tempo }), tempo, el("span", { class: "player-label player-unit", text: "BPM" })),
-    keysToggle,
-    midiBox,
-    presetBox,
-    el("span", { class: "player-spacer" }),
-    panic,
-    fsButton,
-  );
+  const effectGroup = group("effect", S.bar_effect, bypass);
   const keysEl = el("div", { class: "player-keys", role: "group", "aria-label": S.keys_label });
   const keyHint = el("p", { class: "player-key-hint", "aria-hidden": "true", hidden: "" });
   const keyZone = el("div", { class: "player-keyzone" }, keysEl, keyHint);
-  root.replaceChildren(strip, stage, keyZone, bar);
+  const keysGroup = group("keys", "", keyZone);
+  /** Controls that only matter for a device that plays notes. */
+  const noteCtls = [group("play", S.bar_play, octaveCtl, keysToggle, midiBox, panic), keysGroup];
+  // One panel in sections (player.css lays them out): the track and its layers, the effect's switch, tempo, presets and
+  // full screen; on a device that plays notes, a second row with the note controls and the keys.
+  const bar = el(
+    "div",
+    { class: "player-bar", role: "group", "aria-label": S.bar_label },
+    el(
+      "div",
+      { class: "player-bar-in" },
+      sourceSlot,
+      effectGroup,
+      group("tempo", S.tempo, el("label", { class: "player-ctl player-tempo" }, el("span", { class: "visually-hidden", text: S.tempo }), tempoDown, tempo, tempoUp, el("span", { class: "player-unit", text: "BPM" }))),
+      presetBox,
+      group("view", "", fsButton),
+      ...noteCtls,
+    ),
+  );
+  // The line about the device sits under it, next to the controls.
+  root.replaceChildren(stage, strip, bar);
   // On the page the bar is fixed to the bottom of the window (player.css); the page keeps its height free below its
   // content (--player-bar-h), so the bar never covers the end of the device or the page. A tutorial's frame keeps the
   // bar in its flow.
@@ -283,14 +297,13 @@ function createPlayer(root) {
       boxW = Math.round((cfg.maxHeight * cw) / ch);
     }
     if (isFull()) {
-      const height = Math.max(120, root.clientHeight - (keysEl.hidden ? 0 : keysEl.offsetHeight) - bar.offsetHeight);
+      const height = Math.max(120, root.clientHeight - bar.offsetHeight);
       const s = Math.min(width / cw, height / ch);
       boxW = Math.floor(cw * s);
       boxH = Math.floor(ch * s);
     }
     box.style.width = `${boxW}px`;
     box.style.height = `${boxH}px`;
-    keysEl.style.width = `${boxW}px`;
     const frame = shown?.frame;
     if (!frame) return;
     const s = boxW / cw;
@@ -452,8 +465,8 @@ function createPlayer(root) {
     say("");
 
     // Effects: this effect's layer defaults (a running track goes on), and every new effect starts switched on.
-    fxCtl.hidden = !cfg.loops;
-    source.setChoices(cfg.loops);
+    effectGroup.hidden = !cfg.loops;
+    source.setChoices(cfg.loops, { playAlong: cfg.playAlong });
     setEffect(true);
     for (const c of noteCtls) c.hidden = !cfg.notes;
     root.classList.toggle("no-notes", !cfg.notes);
@@ -521,6 +534,21 @@ function createPlayer(root) {
     shown?.setTempo(bpm);
   }
   tempo.addEventListener("change", setTempo);
+  for (const [b, d] of [[tempoDown, -1], [tempoUp, 1]]) {
+    b.addEventListener("click", () => {
+      tempo.value = String(Number(tempo.value) + d);
+      setTempo();
+    });
+  }
+  /** While the track plays, the device runs at its tempo (synced delays, arpeggios and LFOs stay with the music). */
+  function holdTempo(on) {
+    if (on) {
+      tempo.value = String(source.track?.bpm ?? tempo.value);
+      setTempo();
+    }
+    for (const c of [tempo, tempoDown, tempoUp]) c.disabled = on;
+    tempo.title = on ? S.tempo_track : "";
+  }
 
   // --- input --------------------------------------------------------------------------------------------------------
   const typing = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));

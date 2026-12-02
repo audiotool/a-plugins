@@ -26,14 +26,15 @@ export function phase(now, t0, loop) {
  * The starting state of every layer. `wanted` is the effect's loop list (data.mjs `loops`, its favourite first): the
  * first of them that the track has goes through the effect, the others and the core layers are heard dry beside it, the
  * rest is muted. `playAlong` is the id of a layer the visitor plays themselves (instruments): it is muted and nothing
- * goes through.
+ * goes through. An empty string plays along with no layer to stand in for.
  */
 export function layerDefaults(track, wanted = [], { playAlong = null } = {}) {
   const ids = new Set(track.layers.map((l) => l.id));
   const expand = (id) => (id === "mix" ? track.mix : [id]).filter((x) => ids.has(x));
   const listed = new Set(wanted.flatMap(expand));
   const through = new Set(wanted.map(expand).find((group) => group.length) ?? []);
-  const fallback = !through.size && !playAlong;
+  const along = playAlong !== null;
+  const fallback = !through.size && !along;
   return track.layers.map((l) => {
     const heard = l.core || listed.has(l.id);
     return {
@@ -42,7 +43,7 @@ export function layerDefaults(track, wanted = [], { playAlong = null } = {}) {
       level: l.level,
       muted: l.id === playAlong || !heard,
       solo: false,
-      through: !playAlong && (through.has(l.id) || (fallback && heard)),
+      through: !along && (through.has(l.id) || (fallback && heard)),
     };
   });
 }

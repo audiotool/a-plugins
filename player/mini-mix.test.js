@@ -11,6 +11,7 @@ class FakeElement {
     this.className = "";
     this.textContent = "";
     this.value = "";
+    this.style = { setProperty: (k, v) => (this.style[k] = v) };
   }
   setAttribute(k, v) {
     this.attributes[k] = String(v);
@@ -40,19 +41,21 @@ globalThis.document = { createElement: (tag) => new FakeElement(tag), activeElem
 
 const { createMiniMix } = await import("./mini-mix.js");
 
-const S = { play: "Play track", stop: "Stop", mix_label: "Layers", mix_mute: "Mute", mix_fx: "FX", mix_fx_title: "Through the effect", mix_solo: "Solo", mix_level: "Level", mix_placeholder: "Placeholder" };
+const S = { mix_meta: "{key} · {bpm} BPM", mix_along: "Play along in {key}", bar_transport: "Track", bar_layers: "Layers", play: "Play track", stop: "Stop", mix_label: "Layers", mix_mute: "Mute", mix_fx: "FX", mix_fx_title: "Through the effect", mix_solo: "Solo", mix_level: "Level", mix_placeholder: "Placeholder" };
 function make() {
   const calls = [];
-  const mix = createMiniMix({ S, loopBase: "/", build: "", audio: { start: async () => {} }, setEffect: (on) => calls.push(on) });
+  const playing = [];
+  const mix = createMiniMix({ S, loopBase: "/", build: "", audio: { start: async () => {} }, setEffect: (on) => calls.push(on), onPlaying: (on) => playing.push(on) });
   mix.setChoices(["drums"]);
   const layers = mix.el.find("mix-layers");
   const strip = (id) => layers.children.find((s) => s.attributes["data-layer"] === id);
-  return { mix, calls, strip, btn: (id, cls) => strip(id).find(cls) };
+  return { mix, calls, playing, strip, btn: (id, cls) => strip(id).find(cls) };
 }
 
-test("the bar gets two parts: the transport and the layers, every layer named in full", () => {
+test("the bar gets two groups: the track and the layers, every layer named in full", () => {
   const { mix } = make();
   assert.ok(mix.el.find("mix-transport").find("player-loop-play"));
+  assert.equal(mix.el.find("mix-meta").textContent, "A minor · 120 BPM");
   const names = mix.el.find("mix-layers").children.map((s) => s.find("mix-name").textContent);
   assert.ok(names.includes("Spoken vocal"));
 });
@@ -85,4 +88,18 @@ test("Effect Off holds the FX choices; FX on a layer while Off switches the effe
   btn("pad", "mix-fx").click();
   assert.deepEqual(calls, [true]);
   assert.equal(strip("pad").dataset.muted, "false");
+});
+
+test("on an instrument the track plays along: all dry, the instrument's part muted, a running track goes on", () => {
+  const { mix, strip, playing } = make();
+  mix.play();
+  mix.setChoices(null, { playAlong: "keys" });
+  assert.equal(mix.playing, true);
+  assert.equal(mix.el.dataset.mode, "along");
+  assert.equal(mix.el.find("mix-meta").textContent, "Play along in A minor");
+  assert.equal(strip("keys").dataset.muted, "true");
+  assert.equal(strip("drums").dataset.audible, "true");
+  for (const s of mix.state()) assert.equal(s.through, false);
+  mix.stop();
+  assert.deepEqual(playing, [true, false]);
 });

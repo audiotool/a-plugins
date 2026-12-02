@@ -1,16 +1,17 @@
 /* The playable device at the top of a device page (player/main.js). Colours and type from site/a-plugins.css. */
-.player { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; margin: 24px 0 0; background: #000; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+/* The device is the page's picture: framed on its own, with the line about it and the control bar below. */
+.player { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; margin: 24px 0 0; }
 
 .player-fs[hidden] { display: none; }
 .player-status { position: absolute; left: 8px; bottom: 8px; z-index: 3; max-width: calc(100% - 16px); padding: 4px 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--text); background: rgba(0, 0, 0, 0.75); border: 1px solid var(--line-2); border-radius: 3px; pointer-events: none; }
 .player-status[hidden] { display: none; }
 
-.player-stage { position: relative; display: flex; justify-content: center; overflow: hidden; }
+.player-stage { position: relative; display: flex; justify-content: center; overflow: hidden; background: #000; border: 1px solid #1f2128; border-radius: 8px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5); }
 .player-box { position: relative; overflow: hidden; flex: none; }
 .player-frame { position: absolute; left: 0; top: 0; display: block; border: 0; transform-origin: 0 0; background: #000; }
 
-/* The start line over the device: what it is and what to press, on one line where it fits. */
-.player-strip { display: flex; align-items: center; gap: 8px 14px; min-height: 40px; padding: 7px 14px; background: #1d1e26; border-bottom: 1px solid #292d3a; font-family: var(--sans); font-size: 14px; line-height: 1.35; color: #8e9aa9; }
+/* The line about the device, under it and next to the controls: what it is and what to press, on the page itself. */
+.player-strip { display: flex; align-items: center; gap: 8px 14px; padding: 12px 2px 0; font-family: var(--sans); font-size: 14px; line-height: 1.35; color: #8e9aa9; }
 .player-strip-text { display: flex; flex: 1 1 auto; align-items: baseline; min-width: 0; margin: 0; white-space: nowrap; }
 .player-strip-text b { font-weight: 500; color: #f7fbff; }
 .player-strip-kicker { flex: none; margin-right: 10px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
@@ -33,123 +34,190 @@
 .player.is-full .player-strip,
 .player[data-embed] .player-strip { display: none; }
 
-/* The keys, with a hint over them until the first note. */
-.player-keyzone { position: relative; }
+/* The keys, part of the control bar, with a hint over them until the first note. */
+.player-keyzone { position: relative; width: 100%; }
 .player-key-hint { position: absolute; left: 50%; top: 50%; z-index: 3; margin: 0; padding: 4px 12px; transform: translate(-50%, -50%); border-radius: 999px; background: rgba(21, 21, 26, 0.88); box-shadow: 0 0 0 1px #323a49; color: #f7fbff; font: 400 12px var(--sans); white-space: nowrap; pointer-events: none; transition: opacity 0.4s ease; }
 .player-key-hint b { font-family: var(--mono); font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
 .player-key-hint.is-gone { opacity: 0; }
 .player-key-hint[hidden] { display: none; }
 
-.player-keys { position: relative; margin: 0 auto; user-select: none; -webkit-user-select: none; touch-action: none; height: clamp(46px, 4.5vw, 64px); }
-.player-keys[hidden],
-.player-presets[hidden] { display: none; }
+.player-keys { position: relative; width: 100%; height: clamp(48px, 4.2vw, 60px); overflow: hidden; border: 1px solid #0b0c0f; border-radius: 6px; background: #0b0c0f; user-select: none; -webkit-user-select: none; touch-action: none; }
+.player-keys[hidden] { display: none; }
 .pk { position: absolute; top: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; padding-bottom: 5px; cursor: pointer; font-family: var(--mono); font-size: 11px; line-height: 1; }
-.pk.white { height: 100%; background: #ededed; border: 1px solid #0b0b0c; border-radius: 0 0 3px 3px; color: #444; z-index: 1; }
-.pk.black { height: 60%; background: #1b1b1d; border: 1px solid #000; border-radius: 0 0 2px 2px; color: #b5b5b9; z-index: 2; padding-bottom: 4px; }
+.pk.white { height: 100%; background: linear-gradient(#dfe3e8, #f2f4f7 12%); border: 1px solid #0b0c0f; border-top: 0; border-radius: 0 0 4px 4px; color: #4a4f58; z-index: 1; }
+.pk.black { height: 60%; background: #1b1c21; border: 1px solid #0b0c0f; border-top: 0; border-radius: 0 0 3px 3px; color: #b5b5b9; z-index: 2; padding-bottom: 4px; }
 .pk.white.on { background: var(--accent); color: #15151a; }
 .pk.black.on { background: var(--accent); color: #15151a; }
 .pk-kbd { font-weight: 700; }
 .pk-name { font-size: 9px; opacity: 0.65; }
 .pk.black .pk-name { display: none; }
 
-/* The control bar in Audiotool's colours and type (tribe: src/lib/css/imported-vars.css, typography.css). On the page
-   it is part of the window: fixed to its bottom edge, full width, over the page (the page keeps --player-bar-h free
-   below its content, player/main.js). Full screen and a tutorial's frame keep it under the keys. */
-.player-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 12px; background: #1d1e26; border-top: 1px solid #292d3a; font-family: var(--mono); font-size: 11px; font-weight: 500; color: #8e9aa9; }
-.player:not(.is-full):not([data-embed]) .player-bar { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; flex-wrap: nowrap; padding: 10px max(16px, calc((100% - 1440px) / 2)) calc(10px + env(safe-area-inset-bottom)); background: rgba(29, 30, 38, 0.97); box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* --- The control bar ------------------------------------------------------------------------------------------------
+   Half of the page: one solid panel, fixed to the bottom edge of the window (the page keeps --player-bar-h free below
+   its content, player/main.js), in sections like a piece of hardware: each with a small printed caption, set off by
+   hairlines, its displays and channel strips sunk into the panel. Full screen and a tutorial's frame keep it in the
+   flow under the device. Colours from Audiotool's (tribe: src/lib/css/imported-vars.css). */
+.player-bar { --face: #15161b; --well: #0c0d10; --edge: #25272f; --cap: #6b7686; --key: #1d1f26; --key-edge: #2e313b; padding: 12px 20px; background: linear-gradient(#18191f, var(--face)); border-top: 1px solid var(--edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); font-family: var(--mono); font-size: 11px; font-weight: 500; color: #8e9aa9; }
+.player:not(.is-full):not([data-embed]) .player-bar { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; padding: 12px max(20px, env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 -18px 44px rgba(0, 0, 0, 0.55); }
 .has-player-bar body { padding-bottom: var(--player-bar-h, 0px); }
-.player-bar > [hidden] { display: none; }
-/* Effects: the transport (Play track), the layers and the effect's On/Off switch lead the bar as its own items; the
-   wrappers (the source slot, player/mini-mix.js) take no room of their own. */
-.player-fx,
+
+/* Sections: track | layers | effect | tempo | preset | view; on a device that plays notes a second row, play | keys.
+   A hidden section takes no column. The source slot's wrappers (player/mini-mix.js) take no room of their own. */
+.player-bar-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto auto; grid-template-areas: "transport layers effect tempo preset view" "play keys keys keys keys keys"; max-width: 1680px; margin: 0 auto; }
 .player-source,
 .player-mix { display: contents; }
+.bar-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 0 18px; border-left: 1px solid var(--edge); }
+.bar-group[hidden] { display: none; }
+.bar-group[data-group="transport"] { grid-area: transport; padding-left: 0; border-left: 0; }
+.bar-group[data-group="layers"] { grid-area: layers; }
+.bar-group[data-group="effect"] { grid-area: effect; }
+.bar-group[data-group="tempo"] { grid-area: tempo; }
+.bar-group[data-group="preset"] { grid-area: preset; }
+.bar-group[data-group="view"] { grid-area: view; padding-right: 0; }
+/* Sections without a caption keep their controls on the line of their neighbours'. */
+.bar-group[data-group="view"] { padding-top: 19px; }
+.bar-group[data-group="play"] { grid-area: play; padding-left: 0; border-left: 0; }
+.bar-group[data-group="keys"] { grid-area: keys; padding-right: 0; }
+.bar-group[data-group="play"],
+.bar-group[data-group="keys"] { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--edge); }
+.bar-group[data-group="keys"] { padding-top: 31px; }
+.bar-cap { color: var(--cap); font: 500 9.5px/12px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.bar-body { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
 
-.mix-transport { display: flex; flex: none; flex-direction: column; align-items: flex-start; gap: 4px; }
-.player-loop-play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 8.5em; height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--color-brand-130); color: var(--color-gray-30); font: 500 14px var(--sans); white-space: nowrap; cursor: pointer; }
+/* Controls: flat keys on the panel, a light line on their top edge; pressed ones lit. */
+.player-btn,
+.player-step,
+.player-fs,
+.player-select,
+.player-num { height: 30px; font: inherit; letter-spacing: 0.06em; color: #b8c1cd; background: var(--key); border: 1px solid var(--key-edge); border-radius: 5px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+.player-btn { padding: 0 12px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.player-step { width: 28px; padding: 0; font-size: 14px; cursor: pointer; }
+.player-fs { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; cursor: pointer; }
+.player-fs[hidden] { display: none; }
+.player-btn:hover,
+.player-step:hover,
+.player-fs:hover { color: #f7fbff; border-color: #3f4b5d; }
+.player-step:disabled { opacity: 0.35; cursor: default; }
+.player-btn[aria-pressed="true"] { color: #15151a; background: #cbedff; border-color: #cbedff; }
+.player-select { height: 36px; padding: 0 8px; max-width: 220px; color: #f7fbff; background: var(--well); border-color: var(--edge); font-family: var(--sans); letter-spacing: 0; }
+.player-ctl { display: inline-flex; align-items: center; gap: 6px; }
+.player-label { letter-spacing: 0.12em; text-transform: uppercase; color: #b8c1cd; white-space: nowrap; }
+.player-out { min-width: 2.6em; text-align: center; letter-spacing: 0.04em; color: #f7fbff; }
+.player-note { font-weight: 400; letter-spacing: 0; font-family: var(--sans); font-size: 12px; color: #8e9aa9; max-width: 60ch; }
+
+/* Track: the big Play, the track's name, key and tempo. */
+.mix-transport { gap: 14px; }
+.player-loop-play { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 10px; min-width: 9em; height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--color-brand-130); color: var(--color-gray-30); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.5); font: 500 15px var(--sans); white-space: nowrap; cursor: pointer; }
 .player-loop-play::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
 .player-loop-play[aria-pressed="true"]::before { width: 10px; height: 10px; border: 0; border-radius: 1px; background: currentColor; }
 .player-loop-play:hover,
 .player-loop-play:focus-visible { background: var(--color-brand-140); }
-.mix-credit { display: flex; align-items: center; gap: 6px; max-width: 12em; color: #8e9aa9; font: 400 11px var(--sans); white-space: nowrap; }
-.mix-credit > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.mix-credit { display: grid; gap: 3px; white-space: nowrap; }
+.mix-title { display: flex; align-items: center; gap: 8px; color: #f7fbff; font: 500 13px var(--sans); }
+.mix-meta { color: #8e9aa9; font: 500 11px var(--mono); letter-spacing: 0.04em; }
 .mix-badge { flex: none; padding: 0 5px; border: 1px solid #e1b03c; border-radius: 3px; color: #e1b03c; font: 500 9px var(--mono); letter-spacing: 0.08em; line-height: 14px; text-transform: uppercase; }
 
-/* One channel strip per layer: its name, FX (through the effect), M (mute), S (solo) and its level. The strip shows
-   the state at a glance: through the effect it is outlined and tinted in the accent colour, a muted or (while another
-   is soloed) silent layer fades except for its buttons, a soloed one is outlined in yellow. */
-.mix-layers { display: flex; flex: 1 1 0; gap: 6px; min-width: 0; padding: 2px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #323a49 transparent; }
-.mix-layer { display: grid; flex: 0 0 116px; gap: 6px; padding: 7px 8px 6px; border-radius: 6px; background: #23252f; box-shadow: inset 0 0 0 1px #292d3a; scroll-snap-align: start; transition: background-color 0.12s, box-shadow 0.12s; }
-.mix-layer[data-through="true"] { background: color-mix(in srgb, var(--accent) 12%, #23252f); box-shadow: inset 0 0 0 1px var(--accent); }
-.mix-layer[data-solo="true"] { box-shadow: inset 0 0 0 1px #e1b03c; }
-.mix-name { overflow: hidden; color: #f7fbff; font: 500 12px/16px var(--sans); text-overflow: ellipsis; white-space: nowrap; }
-.mix-row { display: grid; grid-template-columns: 1fr 24px 24px; gap: 4px; }
+/* Layers: one channel strip each, side by side across the whole section. A strip shows its state at a glance: the lamp
+   before its name (accent: through the effect, red: muted, yellow: solo, off: silent while another is soloed), an
+   accent edge while it goes through the effect, a faded name and fader while it is silent. */
+.mix-layers { display: grid; grid-auto-columns: minmax(92px, 1fr); grid-auto-flow: column; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.mix-layers::-webkit-scrollbar { display: none; }
+.mix-layer { --lamp: #8e9aa9; --fill: #8e9aa9; display: grid; gap: 6px; min-width: 0; padding: 7px 8px 6px; border: 1px solid var(--edge); border-radius: 6px; background: var(--well); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); scroll-snap-align: start; transition: border-color 0.12s, background-color 0.12s; }
+.mix-layer[data-through="true"] { --lamp: var(--accent); --fill: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--edge)); background: color-mix(in srgb, var(--accent) 7%, var(--well)); }
+.mix-layer[data-solo="true"] { --lamp: #e1b03c; border-color: color-mix(in srgb, #e1b03c 55%, var(--edge)); }
+.mix-layer[data-muted="true"] { --lamp: #e5484d; --fill: #4a505c; }
+.mix-layer[data-audible="false"]:not([data-muted="true"]) { --lamp: #2f333d; --fill: #4a505c; }
+.mix-name { display: flex; align-items: center; gap: 6px; min-width: 0; color: #f7fbff; font: 500 12px/16px var(--sans); white-space: nowrap; }
+.mix-name::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 6px color-mix(in srgb, var(--lamp) 60%, transparent); }
+.mix-layer[data-audible="false"] .mix-name,
+.mix-layer[data-audible="false"] .mix-level { opacity: 0.45; }
+.mix-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.player-mix[data-mode="along"] .mix-row { grid-template-columns: 1fr 1fr; }
+.player-mix[data-mode="along"] .mix-fx { display: none; }
 .mix-fx,
 .mix-mute,
-.mix-solo { height: 22px; padding: 0; border: 1px solid #323a49; border-radius: 4px; background: none; color: #b8c1cd; font: 600 10px var(--mono); letter-spacing: 0.08em; cursor: pointer; }
+.mix-solo { height: 20px; padding: 0; border: 1px solid var(--key-edge); border-radius: 4px; background: var(--key); color: #9aa5b4; font: 600 10px var(--mono); letter-spacing: 0.08em; cursor: pointer; }
 .mix-fx:hover,
 .mix-mute:hover,
-.mix-solo:hover { border-color: #5f6b7c; color: #f7fbff; }
+.mix-solo:hover { border-color: #3f4b5d; color: #f7fbff; }
 .mix-fx[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #15151a; }
 /* Effect Off (B) takes every layer around the effect but keeps the FX choices: they show as held, not lit. */
 .player-mix[data-effect="off"] .mix-fx[aria-pressed="true"] { background: none; color: var(--accent); }
 .mix-mute[aria-pressed="true"] { border-color: #e5484d; background: #e5484d; color: #fff; }
 .mix-solo[aria-pressed="true"] { border-color: #e1b03c; background: #e1b03c; color: #15151a; }
-.mix-level { width: 100%; height: 14px; margin: 0; accent-color: var(--accent); }
-.mix-layer[data-audible="false"] { background: #1d1e26; }
-.mix-layer[data-audible="false"] .mix-name,
-.mix-layer[data-audible="false"] .mix-level { opacity: 0.4; }
+/* The fader: a thin groove filled up to the level (--v, set by mini-mix.js), a round cap. */
+.mix-level { width: 100%; height: 14px; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.mix-level::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--fill) var(--v, 50%), #262932 var(--v, 50%)); }
+.mix-level::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4px; border: 0; border-radius: 50%; background: #e9eef4; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); -webkit-appearance: none; appearance: none; }
+.mix-level::-moz-range-track { height: 4px; border-radius: 2px; background: #262932; }
+.mix-level::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--fill); }
+.mix-level::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #e9eef4; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); }
+.mix-level:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-.player-bypass { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 30px; }
-.player-bypass-state { min-width: 2.4em; text-align: left; }
-.player-bypass kbd { padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; font: inherit; font-size: 10px; line-height: 14px; opacity: 0.7; }
+/* Effect: one switch with its lamp, On or Off, and its key. */
+.player-bypass { display: inline-flex; flex: none; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 8px; text-transform: none; }
+.player-bypass[aria-pressed="true"],
+.player-bypass[aria-pressed="false"] { color: #f7fbff; background: var(--key); border-color: var(--key-edge); }
+.player-bypass::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2f333d; }
+.player-bypass[aria-pressed="true"]::before { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.player-bypass-state { min-width: 2.2em; font-size: 13px; letter-spacing: 0.1em; text-align: left; text-transform: uppercase; }
+.player-bypass kbd { padding: 0 5px; border: 1px solid #3a3f4b; border-radius: 3px; background: var(--well); color: #8e9aa9; font: inherit; font-size: 10px; line-height: 16px; }
 .player.is-bypassed .player-box { opacity: 0.6; }
-.player-ctl { display: inline-flex; align-items: center; gap: 6px; }
-.player-label { letter-spacing: 0.12em; text-transform: uppercase; color: #b8c1cd; white-space: nowrap; }
-.player-out { min-width: 2.6em; text-align: center; letter-spacing: 0.04em; color: #f7fbff; }
-.player-spacer { flex: 1 1 0; }
-.player-btn,
-.player-step,
-.player-fs,
-.player-select,
-.player-num { height: 24px; font: inherit; letter-spacing: 0.06em; color: #b8c1cd; background: #23252f; border: 1px solid #292d3a; border-radius: 4px; }
-.player-btn { padding: 0 10px; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
-.player-step { width: 24px; padding: 0; font-size: 13px; cursor: pointer; }
-.player-fs { display: inline-flex; align-items: center; justify-content: center; width: 28px; padding: 0; cursor: pointer; }
-.player-btn:hover,
-.player-step:hover,
-.player-fs:hover { color: #f7fbff; background: #323a49; }
-.player-btn[aria-pressed="true"] { color: #15151a; background: #cbedff; border-color: #cbedff; }
-.player-select { padding: 0 4px; max-width: 200px; color: #f7fbff; }
-.player-num { width: 5.2em; padding: 0 6px; letter-spacing: 0; text-align: center; color: #f7fbff; -moz-appearance: textfield; appearance: textfield; }
+
+/* Tempo: a sunk display between − and +; while the track plays it holds the track's tempo, lit. */
+.player-tempo { gap: 4px; }
+.player-num { width: 64px; height: 36px; padding: 0 4px; border-color: var(--edge); background: var(--well); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6); color: #f7fbff; font: 600 17px var(--mono); letter-spacing: 0.02em; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.player-num:disabled { color: var(--accent); opacity: 1; }
 .player-num::-webkit-inner-spin-button,
 .player-num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.player-note { font-weight: 400; letter-spacing: 0; font-family: var(--sans); font-size: 12px; color: #8e9aa9; max-width: 60ch; }
+.player-tempo .player-step { height: 36px; }
+.player-unit { margin-left: 4px; color: var(--cap); font-size: 10px; letter-spacing: 0.14em; }
 
-/* Full screen: device and keys alone, the device as large as fits. */
-.player.is-full { display: flex; flex-direction: column; height: 100%; margin: 0; border: 0; border-radius: 0; }
-.player.is-full .player-stage { flex: 1 1 auto; align-items: center; min-height: 0; }
+/* Play (devices that play notes): octave and keyboard over MIDI and notes off, beside the keys. */
+.bar-group[data-group="play"] .bar-body { display: grid; grid-template-columns: auto auto; gap: 8px; align-content: center; justify-content: start; }
+.bar-group[data-group="play"] .bar-body > [hidden] { display: none; }
+
+/* Full screen: the device as large as fits, the bar under it. */
+.player.is-full { display: flex; flex-direction: column; height: 100%; margin: 0; background: #000; }
+.player.is-full .player-stage { flex: 1 1 auto; align-items: center; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
 .player:-webkit-full-screen { width: 100%; height: 100%; }
 .player.is-pseudo-full { position: fixed; inset: 0; z-index: 1000; width: auto; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .player-covering, .player-covering body { overflow: hidden; }
 
-/* Too narrow for one row: the layers take a row of their own under the other controls. */
-@media (max-width: 1280px) {
-  .player:not(.is-full):not([data-embed]) .player-bar { flex-wrap: wrap; }
-  .mix-layers { flex-basis: 100%; order: 10; }
+/* Narrower: the controls on top, the layers and the keys each on a row across the whole width. */
+@media (max-width: 1279px) {
+  .player-bar-in { grid-template-columns: minmax(0, 1fr) auto auto auto auto auto; grid-template-areas: "transport play effect tempo preset view" "layers layers layers layers layers layers" "keys keys keys keys keys keys"; }
+  .bar-group[data-group="play"] { margin-top: 0; padding: 0 18px; border-top: 0; border-left: 1px solid var(--edge); }
+  .bar-group[data-group="layers"],
+  .bar-group[data-group="keys"] { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid var(--edge); border-left: 0; }
 }
+/* Phone: Play, tempo and the effect's switch on top; the layers scroll sideways under them; then the keys. */
 @media (max-width: 640px) {
-  .player-bar { gap: 8px 12px; }
+  .player-bar,
   .player:not(.is-full):not([data-embed]) .player-bar { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .player-bar-in { grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "transport tempo effect view" "layers layers layers layers" "play play preset preset" "keys keys keys keys"; }
+  .bar-cap,
   .mix-credit,
-  .player-unit { display: none; }
-  .player-loop-play { min-width: 0; padding: 0 16px; }
-  .mix-layer { flex-basis: 104px; }
-  .player-spacer { display: none; }
+  .player-unit,
+  .player-bypass kbd,
+  .player:not(.is-full) .bar-group[data-group="view"] { display: none; }
+  .bar-group[data-group="view"] { padding-top: 0; }
+  .bar-group { padding: 0 10px; }
+  .bar-group[data-group="effect"] { padding-right: 0; }
+  .bar-group[data-group="layers"],
+  .bar-group[data-group="play"],
+  .bar-group[data-group="keys"] { margin-top: 8px; padding: 8px 0 0; border-top: 1px solid var(--edge); border-left: 0; }
+  .bar-group[data-group="preset"] { margin-top: 8px; padding: 8px 0 0 10px; border-top: 1px solid var(--edge); border-left: 0; }
+  .bar-group[data-group="play"] .bar-body { display: flex; flex-wrap: wrap; }
+  .player-loop-play { min-width: 0; height: 40px; padding: 0 16px; }
+  .player-bypass { height: 40px; padding: 0 12px; }
+  .player-num,
+  .player-tempo .player-step { height: 40px; }
+  .player-num { width: 52px; font-size: 15px; }
+  .mix-layers { grid-auto-columns: 100px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); }
   .pk-kbd { display: none; }
-  .player-strip { align-items: flex-start; padding: 8px 10px; font-size: 13px; }
+  .player-strip { align-items: flex-start; font-size: 13px; }
   .player-fs-play { display: inline-flex; }
-  .player:not(.is-full) .player-bar .player-fs { display: none; }
 }
 /* Touch only: no computer keyboard to name, and rarely a MIDI keyboard. */
 @media (hover: none) and (pointer: coarse) {

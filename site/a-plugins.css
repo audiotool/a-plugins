@@ -39,12 +39,14 @@
   --color-brand-140: #eaf9ff;
   --color-brand-150: #f7feff;
   --base-print-key: #e1b03c;
+  /* The page: darker than Audiotool's gray-20, so the device and the control bar read as the lit things on it. */
+  --color-page: #0a0a0d;
 
   /* site.css's names, set to the tokens above. */
   --brand: var(--color-brand-130);
   --brand-ink: var(--color-gray-30);
   --accent: var(--color-brand-110);
-  --bg: var(--color-gray-20);
+  --bg: var(--color-page);
   --bg-2: var(--color-gray-50);
   --panel: var(--color-gray-50);
   --text: var(--color-gray-150);
@@ -62,7 +64,7 @@ body { font-size: 16px; }
 
 /* The header (as Audiotool's main menu, tribe: navigation/global-nav.svelte): the mark and the two dropdowns on the
  * left, the plugin search in the middle, the claim beside it. */
-.nav { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(220px, 440px) minmax(0, 1fr); align-items: center; gap: 8px 24px; max-width: none; min-height: 54px; margin: 0; padding: 8px 24px; background: var(--color-gray-20); }
+.nav { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(220px, 440px) minmax(0, 1fr); align-items: center; gap: 8px 24px; max-width: none; min-height: 52px; margin: 0; padding: 8px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); background: rgba(10, 10, 13, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .nav-start { display: flex; align-items: center; gap: 8px 24px; min-width: 0; }
 .brand { display: inline-flex; flex: none; align-items: center; gap: 8px; color: var(--color-gray-150); text-decoration: none; }
 .brand-mark { width: 26px; height: 26px; }
@@ -83,9 +85,9 @@ body { font-size: 16px; }
 
 /* The search: a field like the studio's, its hits in a panel like the menus'. */
 .nav-search { position: relative; margin: 0; }
-.nav-search input { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; padding: 0 12px 0 34px; border: 1px solid var(--color-gray-60); border-radius: 8px; background: var(--color-gray-30) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 11px 50%; color: var(--color-gray-150); font: inherit; font-size: 13px; outline: none; transition: border-color 0.1s, background-color 0.1s; }
+.nav-search input { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; padding: 0 12px 0 34px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 8px; background: rgba(255, 255, 255, 0.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 11px 50%; color: var(--color-gray-150); font: inherit; font-size: 13px; outline: none; transition: border-color 0.1s, background-color 0.1s; }
 .nav-search input::placeholder { color: var(--color-gray-100); }
-.nav-search input:hover { border-color: var(--color-gray-80); }
+.nav-search input:hover { border-color: var(--color-gray-70); }
 .nav-search input:focus { border-color: var(--accent); background-color: var(--color-gray-50); }
 .nav-search input::-webkit-search-cancel-button { filter: grayscale(1) brightness(1.4); cursor: pointer; }
 .nav-search-results { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; right: 0; display: grid; gap: 2px; max-height: min(70vh, 520px); overflow: auto; margin: 0; padding: 6px; border: 1px solid var(--color-gray-80); border-radius: 8px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); list-style: none; }
@@ -103,11 +105,11 @@ body { font-size: 16px; }
 .nav-search-group { margin-top: 4px; padding: 8px 8px 4px; border-top: 1px solid var(--color-gray-80); color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
 .nav-menus { display: flex; gap: 6px; }
 .nav-menu { position: relative; }
-.nav-menu summary { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 6px; background: var(--color-gray-60); font-size: 13px; font-weight: 500; color: var(--color-gray-120); cursor: pointer; list-style: none; user-select: none; }
+.nav-menu summary { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: 6px; background: none; font-size: 13px; font-weight: 500; color: var(--color-gray-110); cursor: pointer; list-style: none; user-select: none; }
 .nav-menu summary::-webkit-details-marker { display: none; }
 .nav-menu summary::after { content: ""; width: 5px; height: 5px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
 .nav-menu summary:hover,
-.nav-menu[open] summary { background: var(--color-gray-80); color: var(--color-gray-150); }
+.nav-menu[open] summary { background: var(--color-gray-50); color: var(--color-gray-150); }
 .nav-menu[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
 .nav-menu-list { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 2px; width: max-content; max-width: min(560px, calc(100vw - 40px)); max-height: min(70vh, 640px); overflow: auto; padding: 6px; border: 1px solid var(--color-gray-80); border-radius: 8px; background: var(--color-gray-60); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55); }
 .nav-menu-list a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; text-decoration: none; color: var(--text); }
@@ -401,7 +403,7 @@ main section + section { margin-top: 56px; }
 /* All plugins */
 .catalog { padding-top: 48px; }
 .catalog h1 { margin: 0 0 14px; }
-.catalog-bar { position: sticky; top: 54px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; padding: 10px 0; background: var(--color-gray-20); }
+.catalog-bar { position: sticky; top: 53px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; padding: 10px 0; background: var(--bg); }
 .sort { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 .sort select { height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--color-gray-60); color: var(--text); font: inherit; font-size: 13px; }
 .catalog-count { color: var(--faint); font-family: var(--mono); font-size: 0.5em; letter-spacing: 0; vertical-align: middle; }
@@ -436,7 +438,7 @@ code { padding: 1px 5px; border-radius: 4px; background: var(--color-gray-60); c
 .tutorial { padding-top: 48px; }
 .tutorial > h1, .tutorial > .lede { max-width: 900px; }
 .tutorial-body { margin: 24px 0; }
-.tutorial-player { position: sticky; top: 0; z-index: 5; margin: 0 0 20px; padding: 8px 0 10px; background: var(--color-gray-20); }
+.tutorial-player { position: sticky; top: 0; z-index: 5; margin: 0 0 20px; padding: 8px 0 10px; background: var(--bg); }
 .tutorial-player iframe { display: block; width: 100%; height: auto; max-height: 52vh; border: 0; border-radius: 12px; background: var(--color-gray-30); }
 .tutorial-set { height: 32px; margin-top: 10px; font-size: 13px; }
 @media (max-width: 999px) {
@@ -454,7 +456,7 @@ code { padding: 1px 5px; border-radius: 4px; background: var(--color-gray-60); c
 .tutorial-steps p { margin: 0; color: var(--muted); line-height: 1.6; }
 
 /* The embeddable player: only the device and a credit line. */
-body.embedded { margin: 0; background: var(--color-gray-20); }
+body.embedded { margin: 0; background: var(--bg); }
 body.embedded main { padding: 0; }
 body.embedded .player { margin: 0; }
 .embed-credit { margin: 8px 12px; color: var(--muted); font-size: 13px; }

@@ -8,9 +8,14 @@
 //
 // A layer: `id` (also its file, <id>.m4a under the page's loop base), `name`, `level` (0…1, its gain in the mix),
 // `core` (heard by default even where the effect doesn't ask for it).
+//
+// On an instrument the track plays dry and the instrument on top; the layer the instrument stands in for
+// (data-play-along, pages.mjs) is muted, and the player holds the device's tempo at the track's while it plays.
 export const TRACKS = {
   groove: {
     name: "Groove in A minor",
+    /** What the visitor plays along in: A minor is the white keys. */
+    key: "A minor",
     credit: "Placeholder layers synthesized by a-plugins",
     placeholder: true,
     bpm: 120,

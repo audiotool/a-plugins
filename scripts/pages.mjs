@@ -27,6 +27,13 @@ const date = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric"
 export const PLAYER_STRINGS = {
   octave: "Octave",
   tempo: "Tempo",
+  tempo_track: "The track's tempo while it plays",
+  bar_transport: "Track",
+  bar_layers: "Layers",
+  bar_effect: "Effect",
+  bar_play: "Play",
+  mix_meta: "{key} · {bpm} BPM",
+  mix_along: "Play along in {key}",
   play: "Play track",
   stop: "Stop",
   bar_label: "Player controls",
@@ -65,10 +72,10 @@ export const PLAYER_STRINGS = {
   strip_by: "{kind} by {author}",
   start_effect: "Press **Play track**, turn a knob, press **B** to compare.",
   start_effect_touch: "Tap **Play track**, then turn any knob.",
-  start_instrument: "Click a key or type **{keys}** to play.",
-  start_instrument_touch: "Tap a key to play.",
-  start_drums: "Hit a key or type **{keys}** to play the drums.",
-  start_drums_touch: "Tap a key to play the drums.",
+  start_instrument: "Click a key or type **{keys}** to play, or press **Play track** to play along.",
+  start_instrument_touch: "Tap a key to play, or **Play track** to play along.",
+  start_drums: "Hit a key or type **{keys}** to play the drums, or press **Play track** to play along.",
+  start_drums_touch: "Tap a key to play the drums, or **Play track** to play along.",
   keys_hint: "Press a key, or type **{keys}**",
   keys_hint_touch: "Tap a key to play",
   tour_start: "Take the tour",
@@ -78,6 +85,16 @@ export const PLAYER_STRINGS = {
 /** What the start line tells the visitor to press: a loop through an effect, notes, or drum pads. */
 const DRUMS = /drum|rhythm box|beatbox|kick/i;
 export const roleOf = (d) => (d.type === "effect" ? "effect" : DRUMS.test(d.kind) ? "drums" : "instrument");
+/** The layer of the mini mix's track (player/tracks.js) an instrument plays when the visitor plays along: muted, so
+ *  the visitor takes its place. A kind that fits none plays on top of the whole track. */
+const PLAY_ALONG = [
+  [/bass/i, "bass"],
+  [/piano|organ|keys|polysynth/i, "keys"],
+  [/string|ensemble|pad/i, "pad"],
+  [/guitar|pluck|harp/i, "pluck"],
+  [/vocal|talking|voice|lead|chip|8-bit|supersaw/i, "voice"],
+];
+export const playAlongOf = (d) => (d.type === "effect" ? null : roleOf(d) === "drums" ? "drums" : (PLAY_ALONG.find(([re]) => re.test(d.kind))?.[1] ?? null));
 
 /** The a-plugins mark: Audiotool's "a" (tribe: src/lib/assets/svg/icons.svg, logo-a) with a plug cut out. */
 const LOGO_PLUG = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z";
@@ -145,7 +162,7 @@ export function makePages(ctx) {
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${esc(image)}" />
-  <meta name="theme-color" content="#121116" />
+  <meta name="theme-color" content="#0a0a0d" />
   <link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="${up}site.css?v=${versions.css}" />
   <link rel="stylesheet" href="${up}a-plugins.css?v=${versions.own}" />
@@ -243,6 +260,7 @@ ${main}
       crop ? `data-crop="${crop.join(",")}"` : "",
       isEffect(id) ? `data-loops="${(d.loops ?? ["mix", "drums", "pad"]).join(",")}"` : "",
       isEffect(id) && !d.notes ? `data-notes="off"` : "",
+      playAlongOf(d) ? `data-play-along="${playAlongOf(d)}"` : "",
       `data-loop-base="${up}media/loops/"`,
       `data-name="${esc(d.name)}" data-kind="${esc(d.kind)}" data-author="${esc(d.author)}" data-role="${roleOf(d)}"`,
       d.hint ? `data-hint="${esc(d.hint)}"` : "",
