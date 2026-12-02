@@ -197,6 +197,7 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 .at-dialog-body { display: grid; gap: 14px; padding: 18px; }
 .at-dialog-body .btn { justify-self: start; }
 .at-dialog-note { margin: 0; color: var(--muted); line-height: 1.5; }
+.at-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .at-projects { display: grid; gap: 2px; max-height: 50vh; overflow: auto; margin: -6px; padding: 0; list-style: none; }
 .at-project { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .at-project:hover,
@@ -204,7 +205,7 @@ h1 { font-weight: 500; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.02e
 .at-project b { font-weight: 500; }
 .at-project span { flex: none; color: var(--muted); font-size: 13px; }
 
-/* The tab coming back from Audiotool's sign-in: only a note until the device page moves it on to Studio. */
+/* A tab coming back from Audiotool's sign-in or sign-up: only a note until open.js moves it on (to Studio, for an open). */
 .returning body > * {
   display: none;
 }

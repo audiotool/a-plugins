@@ -19,7 +19,8 @@
 //   data's `start` clicks), and one screenshot per tour step with the step's box lit (site/tours/).
 // - The pages, with each plugin's cover from the registry (site/media/covers/) and its "Open in Audiotool" button: a
 //   new project with the device as set on the page (player/studio.js, where the sign-in can return: LOGIN_ORIGINS),
-//   else the device's template (scripts/templates.json, scripts/templates.mjs) or, until it has one, its plugin page.
+//   else the device's template (scripts/templates.json, scripts/templates.mjs) or, until it has one, its plugin page,
+//   the first time through Audiotool's sign-up or sign-in (player/open.js).
 //
 // The loops for the effects come from scripts/samples.mjs. Generated files are committed; hosting needs no build.
 import { createHash } from "node:crypto";

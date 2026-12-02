@@ -4,7 +4,7 @@
 // All links are relative, so the site works wherever it is served from (GitHub Pages now, a path on audiotool.com
 // later, behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
 import { createHash } from "node:crypto";
-import { ALIASES, LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, TUTORIALS } from "./data.mjs";
+import { ALIASES, LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, SIGNUP_ORIGINS, TUTORIALS } from "./data.mjs";
 import { ALL, CATEGORIES, ids, isEffect, pickOf, pickRule, recentPicks, related } from "./model.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -239,8 +239,9 @@ ${main}
       `data-name="${esc(d.name)}" data-kind="${esc(d.kind)}" data-author="${esc(d.author)}" data-role="${roleOf(d)}"`,
       d.hint ? `data-hint="${esc(d.hint)}"` : "",
       potd ? "data-potd" : "",
-      d.plugin ? `data-plugin="${d.plugin}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
-      d.local ? `data-native="${id}" data-login-origins="${LOGIN_ORIGINS.join(",")}"` : "",
+      d.plugin ? `data-plugin="${d.plugin}"` : "",
+      d.local ? `data-native="${id}"` : "",
+      `data-login-origins="${LOGIN_ORIGINS.join(",")}" data-signup-origins="${SIGNUP_ORIGINS.join(",")}"`,
       `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
     ].filter(Boolean).join(" ");
     return `<section ${attrs}>
@@ -478,7 +479,7 @@ ${deviceBody(id, up)}
       { "@context": "https://schema.org", "@type": "WebSite", name: "a-plugins", url: `${ORIGIN}/`, description: HOME_LEDE, publisher: { "@type": "Organization", name: "Audiotool", url: `${AT}/` } },
       { "@context": "https://schema.org", "@type": "ItemList", name: "Featured free plugins", itemListElement: featured.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/${o}/`, name: ALL[o].name })) },
     ];
-    // Audiotool's sign-in returns here with ?code; the page that opened the tab reads it and moves the tab on.
+    // Audiotool's sign-in returns here with ?code; open.js stores the tokens and moves on (to Studio, for an open).
     const returning = `\n  <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>`;
     return page({
       head: { title: `${HOME_TITLE} | a-plugins by Audiotool`, description: HOME_LEDE, path: "", image: `${ORIGIN}/media/og/home.jpg`, ld, extra: returning },

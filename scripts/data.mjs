@@ -14,9 +14,17 @@
 import { existsSync, readFileSync } from "node:fs";
 
 export const ORIGIN = "https://audiotool.github.io/a-plugins";
-/** Origins Audiotool's sign-in may return to (redirect addresses of the app 83100fb3, any port on 127.0.0.1). The
- *  live site joins once https://audiotool.github.io/a-plugins/ is registered; until then its button is a plain link. */
+/** Where the live site is served (the same files on both). */
+export const LIVE_ORIGINS = ["https://www.audiotool.com", "https://audiotool.github.io"];
+/** Origins Audiotool's sign-in may return to: the site's start page there (`<origin>/a-plugins/`, any port on
+ *  127.0.0.1) is a registered redirect URI of the app 83100fb3. Add a live origin once its URI is registered
+ *  (`LOGIN_ORIGINS = ["http://127.0.0.1", ...LIVE_ORIGINS]` when both are). Until then its button links to the
+ *  device's template or plugin page through Audiotool's sign-up or sign-in (player/open.js); `?at-login=1` tries the
+ *  full flow on a live origin before the rebuild. */
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
+/** Origins Audiotool's sign-up may return to (`return_to` on accounts.audiotool.com allows www.audiotool.com, not
+ *  github.io): there a signed-out click offers "Create free account" and comes back to the same page. */
+export const SIGNUP_ORIGINS = ["https://www.audiotool.com"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
 export const INSTRUMENTS = ["quack", "nitidawt", "cascade", "model-d", "opal", "larynx", "vollbruch", "lmdrum", "sid", "reese", "nyan", "bd8", "caticom", "aurora", "heisenberg", "pulverisateur", "space", "beatbox8"];
