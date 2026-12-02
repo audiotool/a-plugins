@@ -6,7 +6,8 @@
 // Real tracks (an Audiotool community track rendered per mixer channel, with its creator's consent) replace it; see
 // docs/loop-options.md in the project store.
 //
-// A layer: `id` (also its file, <id>.m4a under the page's loop base), `name`, `level` (0…1, its gain in the mix),
+// A layer: `id` (also its file, <id>.m4a under the page's loop base), `name`, `short` (on its strip in the control bar,
+// where `name` doesn't fit; `name` is its tooltip), `level` (0…1, its gain in the mix),
 // `core` (heard by default even where the effect doesn't ask for it).
 //
 // On an instrument the track plays dry and the instrument on top; the layer the instrument stands in for
@@ -30,8 +31,8 @@ export const TRACKS = {
       { id: "keys", name: "Keys", level: 0.55, core: true },
       { id: "pad", name: "Pad", level: 0.4 },
       { id: "pluck", name: "Pluck", level: 0.45 },
-      { id: "voice", name: "Lead voice", level: 0.5 },
-      { id: "speech", name: "Spoken vocal", level: 0.7 },
+      { id: "voice", name: "Lead voice", short: "Voice", level: 0.5 },
+      { id: "speech", name: "Spoken vocal", short: "Speech", level: 0.7 },
     ],
   },
 };

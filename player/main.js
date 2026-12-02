@@ -121,17 +121,13 @@ function createPlayer(root) {
   const down = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} −`, text: "−" });
   const up = el("button", { type: "button", class: "player-step", "aria-label": `${S.octave} +`, text: "+" });
   const tempo = el("input", { type: "number", min: "40", max: "240", step: "1", value: "120", class: "player-num", "aria-label": S.tempo });
-  const tempoDown = el("button", { type: "button", class: "player-step", "aria-label": `${S.tempo} −`, text: "−" });
-  const tempoUp = el("button", { type: "button", class: "player-step", "aria-label": `${S.tempo} +`, text: "+" });
   const panic = el("button", { type: "button", class: "player-btn", text: S.panic });
   const midiBox = el("div", { class: "player-ctl player-midi" });
   // The device's factory presets (manifest.presets), where it has some; "Default" is the sound the page starts with.
   const presetSelect = el("select", { class: "player-select", "aria-label": S.preset });
-  /** A group of the control bar: a caption over its controls, set off from its neighbours like a panel section. */
-  const group = (name, caption, ...body) =>
-    el("div", { class: "bar-group", "data-group": name }, ...(caption ? [el("span", { class: "bar-cap", "aria-hidden": "true", text: caption })] : []), el("div", { class: "bar-body" }, ...body));
-  const presetBox = group("preset", S.preset, el("label", { class: "player-ctl player-presets" }, el("span", { class: "visually-hidden", text: S.preset }), presetSelect));
-  presetBox.hidden = true;
+  /** A section of the control bar, set off from its neighbours by a hairline. */
+  const group = (name, ...body) => el("div", { class: "bar-group", "data-group": name }, ...body);
+  const presetBox = el("label", { class: "player-ctl player-presets", hidden: "" }, el("span", { class: "player-label", text: S.preset }), presetSelect);
   const keysToggle = el("button", { type: "button", class: "player-btn player-keys-toggle", "aria-pressed": "false", text: S.keys_mode });
   const octaveCtl = el("div", { class: "player-ctl player-octave" }, el("span", { class: "player-label", text: S.octave }), down, octave, up);
 
@@ -165,15 +161,31 @@ function createPlayer(root) {
     el("span", { class: "player-bypass-state", "aria-hidden": "true" }),
     el("kbd", { "aria-hidden": "true", text: "B" }),
   );
-  const effectGroup = group("effect", S.bar_effect, bypass);
+  const effectGroup = group("effect", bypass);
   const keysEl = el("div", { class: "player-keys", role: "group", "aria-label": S.keys_label });
   const keyHint = el("p", { class: "player-key-hint", "aria-hidden": "true", hidden: "" });
   const keyZone = el("div", { class: "player-keyzone" }, keysEl, keyHint);
-  const keysGroup = group("keys", "", keyZone);
+  const keysGroup = group("keys", keyZone);
+  // The controls that are set now and then (octave, on-screen keys, MIDI, notes off, presets) wait behind one button.
+  const moreButton = el("summary", { class: "player-fs bar-more-button", "aria-label": S.bar_more, title: S.bar_more });
+  moreButton.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h7M13 4h1M2 12h1M7 12h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const more = el("details", { class: "bar-more" }, moreButton, el("div", { class: "bar-pop", role: "group", "aria-label": S.bar_more }, octaveCtl, keysToggle, midiBox, panic, presetBox));
+  const moreGroup = group("more", more);
+  /** The settings button shows where there is something behind it. */
+  const paintMore = () => (moreGroup.hidden = !cfg.notes && presetBox.hidden);
+  document.addEventListener("click", (e) => {
+    if (more.open && !more.contains(e.target)) more.open = false;
+  });
+  more.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && more.open) {
+      more.open = false;
+      moreButton.focus();
+    }
+  });
   /** Controls that only matter for a device that plays notes. */
-  const noteCtls = [group("play", S.bar_play, octaveCtl, keysToggle, midiBox, panic), keysGroup];
-  // One panel in sections (player.css lays them out): the track and its layers, the effect's switch, tempo, presets and
-  // full screen; on a device that plays notes, a second row with the note controls and the keys.
+  const noteCtls = [octaveCtl, keysToggle, midiBox, panic, keysGroup];
+  // One dense row (player.css): the track and its layers, the effect's switch, tempo, the settings and full screen; on a
+  // device that plays notes, the keys under it.
   const bar = el(
     "div",
     { class: "player-bar", role: "group", "aria-label": S.bar_label },
@@ -182,10 +194,10 @@ function createPlayer(root) {
       { class: "player-bar-in" },
       sourceSlot,
       effectGroup,
-      group("tempo", S.tempo, el("label", { class: "player-ctl player-tempo" }, el("span", { class: "visually-hidden", text: S.tempo }), tempoDown, tempo, tempoUp, el("span", { class: "player-unit", text: "BPM" }))),
-      presetBox,
-      group("view", "", fsButton),
-      ...noteCtls,
+      group("tempo", el("label", { class: "player-ctl player-tempo" }, tempo, el("span", { class: "player-unit", text: "BPM" }))),
+      moreGroup,
+      group("view", fsButton),
+      keysGroup,
     ),
   );
   // The line about the device sits under it, next to the controls.
@@ -469,6 +481,7 @@ function createPlayer(root) {
     source.setChoices(cfg.loops, { playAlong: cfg.playAlong });
     setEffect(true);
     for (const c of noteCtls) c.hidden = !cfg.notes;
+    paintMore();
     root.classList.toggle("no-notes", !cfg.notes);
 
     const storedKeys = readLocal(keyModeKey());
@@ -502,6 +515,7 @@ function createPlayer(root) {
   function showPresets(manifest) {
     const list = manifest.presets ?? [];
     presetBox.hidden = !list.length;
+    paintMore();
     presetSelect.replaceChildren(el("option", { value: "", text: S.preset_default }), ...list.map((p, i) => el("option", { value: String(i), text: p.name })));
     presetSelect.value = "";
   }
@@ -534,19 +548,13 @@ function createPlayer(root) {
     shown?.setTempo(bpm);
   }
   tempo.addEventListener("change", setTempo);
-  for (const [b, d] of [[tempoDown, -1], [tempoUp, 1]]) {
-    b.addEventListener("click", () => {
-      tempo.value = String(Number(tempo.value) + d);
-      setTempo();
-    });
-  }
   /** While the track plays, the device runs at its tempo (synced delays, arpeggios and LFOs stay with the music). */
   function holdTempo(on) {
     if (on) {
       tempo.value = String(source.track?.bpm ?? tempo.value);
       setTempo();
     }
-    for (const c of [tempo, tempoDown, tempoUp]) c.disabled = on;
+    tempo.disabled = on;
     tempo.title = on ? S.tempo_track : "";
   }
 

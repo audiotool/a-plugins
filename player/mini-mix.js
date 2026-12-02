@@ -49,11 +49,12 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
   let effectOn = true;
   const buffers = new Map();
 
-  const playButton = el("button", { type: "button", class: "player-loop-play player-play", "aria-pressed": "false", text: S.play });
+  const playLabel = el("span", { class: "visually-hidden", text: S.play });
+  const playButton = el("button", { type: "button", class: "player-loop-play player-play", "aria-pressed": "false" }, playLabel);
   const strips = new Map();
   const list = el("div", { class: "mix-layers", role: "group", "aria-label": S.mix_label });
   for (const l of track.layers) {
-    const name = el("span", { class: "mix-name", title: l.name, text: l.name });
+    const name = el("span", { class: "mix-name", title: l.name, text: l.short ?? l.name });
     const fx = el("button", { type: "button", class: "mix-fx", "aria-pressed": "false", title: S.mix_fx_title, "aria-label": `${l.name}: ${S.mix_fx_title}`, text: S.mix_fx });
     const mute = el("button", { type: "button", class: "mix-mute", "aria-pressed": "false", title: S.mix_mute, "aria-label": `${l.name}: ${S.mix_mute}`, text: "M" });
     const solo = el("button", { type: "button", class: "mix-solo", "aria-pressed": "false", title: S.mix_solo, "aria-label": `${l.name}: ${S.mix_solo}`, text: "S" });
@@ -69,16 +70,15 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
     strips.set(l.id, { strip, fx, mute, solo, level });
     list.append(strip);
   }
-  const meta = el("span", { class: "mix-meta" });
+  const meta = el("span", { class: "mix-key" });
   const credit = el(
     "span",
     { class: "mix-credit" },
-    el("span", { class: "mix-title" }, el("span", { text: track.name }), ...(track.placeholder ? [el("span", { class: "mix-badge", title: track.credit, text: S.mix_placeholder })] : [])),
-    meta,
+    el("span", { class: "mix-title", text: track.name }),
+    el("span", { class: "mix-meta" }, meta, ...(track.placeholder ? [el("span", { class: "mix-badge", title: track.credit, text: S.mix_placeholder })] : [])),
   );
-  const group = (name, caption, body) => el("div", { class: "bar-group", "data-group": name }, el("span", { class: "bar-cap", "aria-hidden": "true", text: caption }), body);
-  const transport = group("transport", S.bar_transport, el("div", { class: "bar-body mix-transport" }, playButton, credit));
-  const root = el("div", { class: "player-mix" }, transport, group("layers", S.bar_layers, list));
+  const transport = el("div", { class: "bar-group mix-transport", "data-group": "transport" }, playButton, credit);
+  const root = el("div", { class: "player-mix" }, transport, el("div", { class: "bar-group", "data-group": "layers" }, list));
   playButton.addEventListener("click", () => toggle());
 
   const get = (id) => state.find((s) => s.id === id);
@@ -103,7 +103,7 @@ export function createMiniMix({ S, loopBase, build, audio, setEffect, onPlaying 
       u.level.style.setProperty("--v", `${Number(u.level.value) * 100}%`);
     }
     playButton.setAttribute("aria-pressed", String(playing));
-    playButton.textContent = playing ? S.stop : S.play;
+    playLabel.textContent = playButton.title = playing ? S.stop : S.play;
     if (playing !== wasPlaying) onPlaying((wasPlaying = playing));
   }
 

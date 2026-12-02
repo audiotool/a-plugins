@@ -41,7 +41,7 @@ globalThis.document = { createElement: (tag) => new FakeElement(tag), activeElem
 
 const { createMiniMix } = await import("./mini-mix.js");
 
-const S = { mix_meta: "{key} · {bpm} BPM", mix_along: "Play along in {key}", bar_transport: "Track", bar_layers: "Layers", play: "Play track", stop: "Stop", mix_label: "Layers", mix_mute: "Mute", mix_fx: "FX", mix_fx_title: "Through the effect", mix_solo: "Solo", mix_level: "Level", mix_placeholder: "Placeholder" };
+const S = { mix_meta: "{key} · {bpm} BPM", mix_along: "Play along in {key}", play: "Play track", stop: "Stop", mix_label: "Layers", mix_mute: "Mute", mix_fx: "FX", mix_fx_title: "Through the effect", mix_solo: "Solo", mix_level: "Level", mix_placeholder: "Placeholder" };
 function make() {
   const calls = [];
   const playing = [];
@@ -52,12 +52,13 @@ function make() {
   return { mix, calls, playing, strip, btn: (id, cls) => strip(id).find(cls) };
 }
 
-test("the bar gets two groups: the track and the layers, every layer named in full", () => {
+test("the bar gets two groups: the track and the layers, every layer named (in full in its tooltip)", () => {
   const { mix } = make();
   assert.ok(mix.el.find("mix-transport").find("player-loop-play"));
-  assert.equal(mix.el.find("mix-meta").textContent, "A minor · 120 BPM");
-  const names = mix.el.find("mix-layers").children.map((s) => s.find("mix-name").textContent);
-  assert.ok(names.includes("Spoken vocal"));
+  assert.equal(mix.el.find("mix-key").textContent, "A minor · 120 BPM");
+  const names = mix.el.find("mix-layers").children.map((s) => s.find("mix-name"));
+  const speech = names.find((n) => n.attributes.title === "Spoken vocal");
+  assert.equal(speech.textContent, "Speech");
 });
 
 test("M mutes a layer: pressed, strip marked muted and silent", () => {
@@ -96,7 +97,7 @@ test("on an instrument the track plays along: all dry, the instrument's part mut
   mix.setChoices(null, { playAlong: "keys" });
   assert.equal(mix.playing, true);
   assert.equal(mix.el.dataset.mode, "along");
-  assert.equal(mix.el.find("mix-meta").textContent, "Play along in A minor");
+  assert.equal(mix.el.find("mix-key").textContent, "Play along in A minor");
   assert.equal(strip("keys").dataset.muted, "true");
   assert.equal(strip("drums").dataset.audible, "true");
   for (const s of mix.state()) assert.equal(s.through, false);
