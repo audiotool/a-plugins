@@ -1,7 +1,7 @@
-// The mini mix: a track of several layers (player/tracks.js) that loop in sync, each with a level, mute and solo, and
+// The mini mix: a track of several layers (player/tracks.js) that loop in sync, each with a level, on or off (muted), and
 // a switch that sends it through the effect or past it. Layers that load late join in phase.
 //
-//   layer source → level → gate (mute, solo) → send of the effect bus (player/routing.js) ─┬→ the effect → out
+//   layer source → level → gate (on/off) ──── → send of the effect bus (player/routing.js) ─┬→ the effect → out
 //                                                                                          └→ out, past the effect
 //
 // Each layer's "through" choice is its send's; the effect's On/Off switch (bus.setEnabled) takes every send around the
@@ -42,7 +42,6 @@ export function layerDefaults(track, wanted = [], { playAlong = null } = {}) {
       name: l.name,
       level: l.level,
       muted: l.id === playAlong || !heard,
-      solo: false,
       through: !along && (through.has(l.id) || (fallback && heard)),
     };
   });
@@ -133,17 +132,17 @@ export class LayeredTrack {
     this.#changed();
   }
 
-  /** Changes a layer: `{ through, level, muted, solo }`, any of them. */
+  /** Changes a layer: `{ through, level, muted }`, any of them. */
   set(id, changes) {
     const layer = this.layers.find((l) => l.id === id);
     if (!layer) return;
-    for (const k of ["through", "level", "muted", "solo"]) if (k in changes) layer[k] = changes[k];
+    for (const k of ["through", "level", "muted"]) if (k in changes) layer[k] = changes[k];
     this.#apply(false);
   }
 
-  /** Every layer's state: `{ id, name, level, muted, solo, through, loaded }`. */
+  /** Every layer's state: `{ id, name, level, muted, through, loaded }`. */
   state() {
-    return this.layers.map(({ id, name, level, muted, solo, through, buffer }) => ({ id, name, level, muted, solo, through, loaded: !!buffer }));
+    return this.layers.map(({ id, name, level, muted, through, buffer }) => ({ id, name, level, muted, through, loaded: !!buffer }));
   }
 
   /** Disconnects everything; the track can't be used afterwards. */
@@ -179,7 +178,6 @@ export class LayeredTrack {
   }
 
   #apply(now) {
-    const anySolo = this.layers.some((l) => l.solo);
     const t = this.ctx.currentTime;
     const to = (param, v) => {
       if (now) param.value = v;
@@ -187,7 +185,7 @@ export class LayeredTrack {
     };
     for (const l of this.layers) {
       to(l.levelNode.gain, l.level);
-      to(l.gate.gain, l.muted || (anySolo && !l.solo) ? 0 : 1);
+      to(l.gate.gain, l.muted ? 0 : 1);
       if (l.send.through !== l.through) l.send.setThrough(l.through);
     }
     if (!now) this.#changed();

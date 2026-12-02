@@ -41,7 +41,7 @@ globalThis.document = { createElement: (tag) => new FakeElement(tag), activeElem
 
 const { createMiniMix } = await import("./mini-mix.js");
 
-const S = { mix_meta: "{key} · {bpm} BPM", mix_along: "Play along in {key}", play: "Play track", stop: "Stop", mix_label: "Layers", mix_mute: "Mute", mix_fx: "FX", mix_fx_title: "Through the effect", mix_solo: "Solo", mix_level: "Level", mix_placeholder: "Placeholder" };
+const S = { mix_meta: "{key} · {bpm} BPM", mix_along: "Play along in {key}", play: "Play track", stop: "Stop", mix_label: "Layers", mix_on: "On or off", mix_fx: "FX", mix_fx_title: "Through the effect", mix_placeholder: "Placeholder" };
 function make() {
   const calls = [];
   const playing = [];
@@ -56,27 +56,21 @@ test("the bar gets two groups: the track and the layers, every layer named (in f
   const { mix } = make();
   assert.ok(mix.el.find("mix-transport").find("player-loop-play"));
   assert.equal(mix.el.find("mix-key").textContent, "A minor · 120 BPM");
-  const names = mix.el.find("mix-layers").children.map((s) => s.find("mix-name"));
-  const speech = names.find((n) => n.attributes.title === "Spoken vocal");
-  assert.equal(speech.textContent, "Speech");
+  const speech = mix.el.find("mix-layers").children.find((s) => s.attributes["data-layer"] === "speech");
+  assert.equal(speech.find("mix-on").attributes["aria-label"], "Spoken vocal");
+  assert.equal(speech.find("mix-name").textContent, "Speech");
+  for (const cls of ["mix-mute", "mix-solo", "mix-level"]) assert.equal(speech.find(cls), null);
 });
 
-test("M mutes a layer: pressed, strip marked muted and silent", () => {
-  const { btn, strip } = make();
-  btn("bass", "mix-mute").click();
-  assert.equal(btn("bass", "mix-mute").getAttribute("aria-pressed"), "true");
-  assert.equal(strip("bass").dataset.muted, "true");
-  assert.equal(strip("bass").dataset.audible, "false");
-  btn("bass", "mix-mute").click();
-  assert.equal(strip("bass").dataset.audible, "true");
-});
-
-test("S solos a layer and silences the others", () => {
-  const { btn, strip } = make();
-  btn("keys", "mix-solo").click();
-  assert.equal(strip("keys").dataset.solo, "true");
-  assert.equal(strip("keys").dataset.audible, "true");
-  assert.equal(strip("drums").dataset.audible, "false");
+test("the name switches a layer on and off: pressed while on, the strip marked", () => {
+  const { btn, strip, mix } = make();
+  assert.equal(btn("bass", "mix-on").getAttribute("aria-pressed"), "true");
+  btn("bass", "mix-on").click();
+  assert.equal(btn("bass", "mix-on").getAttribute("aria-pressed"), "false");
+  assert.equal(strip("bass").dataset.on, "false");
+  assert.equal(mix.state().find((s) => s.id === "bass").muted, true);
+  btn("bass", "mix-on").click();
+  assert.equal(strip("bass").dataset.on, "true");
 });
 
 test("Effect Off holds the FX choices; FX on a layer while Off switches the effect back on", () => {
@@ -88,18 +82,18 @@ test("Effect Off holds the FX choices; FX on a layer while Off switches the effe
   assert.equal(btn("drums", "mix-fx").getAttribute("aria-pressed"), "true");
   btn("pad", "mix-fx").click();
   assert.deepEqual(calls, [true]);
-  assert.equal(strip("pad").dataset.muted, "false");
+  assert.equal(strip("pad").dataset.on, "true");
 });
 
-test("on an instrument the track plays along: all dry, the instrument's part muted, a running track goes on", () => {
+test("on an instrument the track plays along: all dry, the instrument's part off, a running track goes on", () => {
   const { mix, strip, playing } = make();
   mix.play();
   mix.setChoices(null, { playAlong: "keys" });
   assert.equal(mix.playing, true);
   assert.equal(mix.el.dataset.mode, "along");
   assert.equal(mix.el.find("mix-key").textContent, "Play along in A minor");
-  assert.equal(strip("keys").dataset.muted, "true");
-  assert.equal(strip("drums").dataset.audible, "true");
+  assert.equal(strip("keys").dataset.on, "false");
+  assert.equal(strip("drums").dataset.on, "true");
   for (const s of mix.state()) assert.equal(s.through, false);
   mix.stop();
   assert.deepEqual(playing, [true, false]);

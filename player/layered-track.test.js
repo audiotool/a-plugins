@@ -155,16 +155,14 @@ test("each layer's send carries the track's gain", () => {
   assert.ok(t.layers.every((l) => Math.abs(l.send.input.gain.value - groove.gain * 0.5) < 1e-9));
 });
 
-test("solo silences every other layer, mute silences one", () => {
+test("a layer switched off is silent, the others play on", () => {
   const ctx = new FakeContext();
   const t = new LayeredTrack(ctx, groove, { fetchBuffer: async () => null, bus: busOf(ctx) });
-  t.set("bass", { solo: true });
-  assert.equal(gate(t, "bass"), 1);
-  assert.equal(gate(t, "drums"), 0);
-  t.set("bass", { solo: false });
   t.set("drums", { muted: true });
   assert.equal(gate(t, "drums"), 0);
   assert.equal(gate(t, "bass"), 1);
+  t.set("drums", { muted: false });
+  assert.equal(gate(t, "drums"), 1);
 });
 
 test("every layer starts at one moment; a late one joins in phase with an exact loop length", async () => {
