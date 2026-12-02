@@ -5,7 +5,7 @@
 // later, behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
 import { createHash } from "node:crypto";
 import { LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, TUTORIALS } from "./data.mjs";
-import { ALL, ids, isEffect, pickOf, recentPicks, related } from "./model.mjs";
+import { ALL, ids, isEffect, pickOf, pickRule, recentPicks, related } from "./model.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const AT = "https://www.audiotool.com";
@@ -396,6 +396,30 @@ ${deviceBody(id, up)}
       </section>`;
   }
 
+  /** Until the next build: a start page older than a day drops its date and links the day's pick, picked as pickOf does. */
+  function repick() {
+    const names = Object.fromEntries([...pickRule.turn, ...Object.values(pickRule.picks)].filter((o) => infos[o]).map((o) => [o, ALL[o].name]));
+    const rule = JSON.stringify({ built: today, ...pickRule, names }).replace(/</g, "\\u003c");
+    return `<script>(() => {
+            const r = ${rule};
+            const day = new Date().toISOString().slice(0, 10);
+            if (day <= r.built) return;
+            const n = Math.round((Date.parse(day) - Date.parse(r.dayOne)) / 864e5), k = r.turn.length;
+            const id = r.picks[day] ?? r.turn[((n % k) + k) % k];
+            const box = document.currentScript.closest(".potd");
+            box.querySelector(".eyebrow").textContent = "Featured plugin";
+            if (!r.names[id]) return;
+            const p = document.createElement("p");
+            p.className = "potd-today";
+            const when = new Date(day).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+            p.append(\`Plugin of the day, \${when}: \`);
+            const a = Object.assign(document.createElement("a"), { href: \`\${id}/\`, textContent: \`\${r.names[id]} →\` });
+            a.dataset.spa = "";
+            p.append(a);
+            box.querySelector(".hero-actions").after(p);
+          })();</script>`;
+  }
+
   function homePage() {
     const up = "";
     const id = pickOf(today);
@@ -433,6 +457,7 @@ ${deviceBody(id, up)}
             <a class="btn ghost" href="${id}/" data-spa>Guided tour and specs</a>
             ${likeButton(id, "btn ghost like like-btn")}
           </div>
+          ${repick()}
         </div>
         <img class="potd-cover" src="${cover(id, up)}" alt="${esc(d.name)} plugin icon" width="160" height="160" />
       </section>
