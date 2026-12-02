@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "76 Compressor",
-      "body": "A fast FET compressor modelled on the classic studio limiter of the late 1960s, the one engineers reach for when a sound needs to jump out of the speakers.\nPick a loop above the device and press Play.",
+      "body": "A fast FET compressor modelled on the classic studio limiter of the late 1960s, the one engineers reach for when a sound needs to jump out of the speakers.\nPick a loop and press Play loop.",
       "viewLabel": "Overview",
       "image": "76-compressor/0.webp",
       "hole": null

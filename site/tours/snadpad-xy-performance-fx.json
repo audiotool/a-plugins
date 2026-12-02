@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "SNADPAD XY Performance FX:",
-      "body": "An evolutionary XY pad.\nPick a loop above the device and press Play.",
+      "body": "An evolutionary XY pad.\nPick a loop and press Play loop.",
       "viewLabel": "Overview",
       "image": "snadpad-xy-performance-fx/0.webp",
       "hole": null

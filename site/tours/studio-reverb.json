@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Studio Reverb",
-      "body": "A versatile algorithmic reverb with four classic spaces: plate, hall, chamber and room.\nPick a loop above the device and press Play.",
+      "body": "A versatile algorithmic reverb with four classic spaces: plate, hall, chamber and room.\nPick a loop and press Play loop.",
       "viewLabel": "Overview",
       "image": "studio-reverb/0.webp",
       "hole": null

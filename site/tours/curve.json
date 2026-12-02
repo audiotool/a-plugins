@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Curve",
-      "body": "A <strong>seven-band equalizer</strong>.\nPick a loop above the device, press Play and drag the handles.",
+      "body": "A <strong>seven-band equalizer</strong>.\nPick a loop, press Play loop and drag the handles.",
       "viewLabel": "Overview",
       "image": "curve/0.webp",
       "hole": null

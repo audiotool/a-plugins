@@ -131,7 +131,7 @@ function generated(p) {
       ["Published", prettyDate(p.created)],
       ...(p.tags.length ? [["Tags", p.tags.slice(0, 8).join(", ")]] : []),
     ],
-    tour: [{ title: p.name, body: `${esc(opening(desc, 140))}\n${fx ? "Pick a loop above the device and press Play." : "Play a few notes."}` }],
+    tour: [{ title: p.name, body: `${esc(opening(desc, 140))}\n${fx ? "Pick a loop and press Play loop." : "Play a few notes."}` }],
     generated: true,
     ...extra,
   };

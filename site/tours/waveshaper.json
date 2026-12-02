@@ -9,7 +9,7 @@
   "steps": [
     {
       "title": "Waveshaper",
-      "body": "A <strong>waveshaper</strong>.\nPick a loop above the device, press Play and draw the curve.",
+      "body": "A <strong>waveshaper</strong>.\nPick a loop, press Play loop and draw the curve.",
       "viewLabel": "Overview",
       "image": "waveshaper/0.webp",
       "hole": null
