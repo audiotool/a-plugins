@@ -249,7 +249,7 @@ ${main}
       d.plugin ? `data-plugin="${d.plugin}"` : "",
       d.local ? `data-native="${id}"` : "",
       `data-login-origins="${LOGIN_ORIGINS.join(",")}" data-signup-origins="${SIGNUP_ORIGINS.join(",")}"`,
-      d.nitida ? `data-help="own" data-tour="own"` : hasTour(id) ? `data-tour="${infos[id].tour.steps}"` : "",
+      d.nitida ? `data-help="own"` : hasTour(id) ? `data-tour="${infos[id].tour.steps}"` : "",
       `data-strings="${esc(JSON.stringify(PLAYER_STRINGS))}"`,
     ].filter(Boolean).join(" ");
     return `<section ${attrs}>

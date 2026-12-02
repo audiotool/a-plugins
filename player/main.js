@@ -14,7 +14,7 @@
 //          data-size="W×H" data-crop="left,top,right,bottom" data-max-height="px" data-loops="id,id,id" data-octave="36"
 //          data-notes="off" data-loop-base="../media/loops/" data-plugin="uuid" data-name="…" data-kind="…"
 //          data-author="…" data-role="effect|instrument|drums" data-hint="…" data-potd data-login-origins="https://…,…"
-//          data-signup-origins="https://…" data-tour="steps|own" data-strings="{…}">
+//          data-signup-origins="https://…" data-tour="steps" data-strings="{…}">
 // One of Audiotool's own devices has data-native="id" instead of data-plugin: Studio gets the native device.
 import { denormalize, DeviceHost, fetchDsp, fetchUi, normalize } from "./host.js";
 import { Keyboard, keyLabels, NOTE_CODES, RELAYED_CODES } from "./keyboard.js";
@@ -209,7 +209,7 @@ function createPlayer(root) {
       el("span", { class: "player-strip-do" }, ...rich(fill(todo, { keys: hintKeys }))),
     );
     tourStart.hidden = !ds.tour;
-    tourStart.title = ds.tour && ds.tour !== "own" ? fill(S.tour_steps, { n: ds.tour }) : S.tour_start;
+    tourStart.title = fill(S.tour_steps, { n: ds.tour || "" });
     keyHint.replaceChildren(...rich(fill(S[touch ? "keys_hint_touch" : "keys_hint"], { keys: hintKeys })));
     keyHint.hidden = played || !cfg.notes || !keysOn;
   }
