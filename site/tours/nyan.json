@@ -3,8 +3,8 @@
   "name": "Nyan Vocalist",
   "source": "plugins/3432d4eb-116f-4d1f-ab30-2ef7ce1b33c0 · pluginAssets/71ea4f08-3592-419e-9fcd-0a4913207b87",
   "size": {
-    "width": 790,
-    "height": 820
+    "width": 1242,
+    "height": 932
   },
   "steps": [
     {
@@ -16,50 +16,50 @@
     },
     {
       "title": "Sing mode",
-      "body": "Legato glide, polyphonic, or a new syllable on every note.",
+      "body": "Legato glides from note to note, Retrigger starts the syllable again on every note, Poly sings chords.",
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/1.webp",
       "hole": {
-        "x": 90.38,
-        "y": 3.41,
-        "w": 83.04,
-        "h": 7.07
+        "x": 66,
+        "y": 4.67,
+        "w": 30.5,
+        "h": 6.67
       }
     },
     {
-      "title": "Phrase and phonemes",
-      "body": "Type a phrase or click a phoneme to sing it.",
+      "title": "Phoneme chart",
+      "body": "Click a vowel or consonant to sing it. The lines show the glides between them.",
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/2.webp",
       "hole": {
-        "x": 134.94,
-        "y": 17.07,
-        "w": 63.29,
-        "h": 62.93
+        "x": 49.5,
+        "y": 14.67,
+        "w": 47,
+        "h": 36.83
       }
     },
     {
-      "title": "Vocal cords and tract",
-      "body": "Tenseness, breath, tract length, nasal resonance, flutter and gain.",
+      "title": "Phrase",
+      "body": "With <strong>Phrase</strong> on, every note sings the next syllable; <strong>Auto</strong> moves on by itself. + and − add and remove syllables.",
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/3.webp",
       "hole": {
-        "x": 3.04,
-        "y": 85.85,
-        "w": 63.8,
-        "h": 57.07
+        "x": 3.5,
+        "y": 53.5,
+        "w": 93,
+        "h": 8.67
       }
     },
     {
-      "title": "Glide and vibrato",
-      "body": "How notes slide and vowels morph, vibrato and space.",
+      "title": "Voice, pitch and tone",
+      "body": "Tenseness, breath, jitter and shimmer; vibrato, glide and lead; vowel morph, tract length, drive and level.",
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/4.webp",
       "hole": {
-        "x": 69.11,
-        "y": 85.85,
-        "w": 63.8,
-        "h": 57.07
+        "x": 3.5,
+        "y": 64.17,
+        "w": 57.38,
+        "h": 32.5
       }
     },
     {
@@ -68,10 +68,10 @@
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/5.webp",
       "hole": {
-        "x": 135.44,
-        "y": 85.85,
-        "w": 63.29,
-        "h": 57.07
+        "x": 62.38,
+        "y": 64.17,
+        "w": 34.13,
+        "h": 32.5
       }
     }
   ]
