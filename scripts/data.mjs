@@ -87,7 +87,7 @@ export const DEVICES = {
 
   cascade: {
     plugin: "f38b8e92-b60f-42fd-9cf9-2b89b43cb423",
-    asset: "573f789a-0cb0-4dee-8c03-0b5db10434f8",
+    asset: "86957d8d-9f87-4bd9-957e-b9893c741ba2",
     name: "Cascade",
     navLabel: "Cascade",
     author: "olosch",
@@ -126,7 +126,7 @@ export const DEVICES = {
 
   quack: {
     plugin: "9288d0d4-f7b8-4ed2-b012-d9b358a0435c",
-    asset: "cc61e91a-e04a-45db-97f4-fb6c87e233c2",
+    asset: "f13f5d92-02b3-47da-9007-6b588c559acc",
     name: "DUCKquack",
     navLabel: "Quack",
     author: "dquerg",
@@ -168,7 +168,7 @@ export const DEVICES = {
 
   opal: {
     plugin: "d4811de9-c92f-4c72-a483-369589cab6d6",
-    asset: "91e8d8b2-47d6-418b-95a8-4674a507d48f",
+    asset: "f2754499-716e-4e95-bf9a-b719b1da8d50",
     name: "Opal",
     navLabel: "Opal",
     author: "olosch",
@@ -201,7 +201,7 @@ export const DEVICES = {
 
   larynx: {
     plugin: "e35fb751-04c0-4edf-8eb5-628c648cad93",
-    asset: "7c6a6e5f-54c9-4e63-bdcf-70a2541fb7c0",
+    asset: "9e3f20d9-0b07-4018-aaa2-0550c89aec58",
     name: "Larynx",
     navLabel: "Larynx",
     author: "rcnd",
@@ -237,7 +237,7 @@ export const DEVICES = {
 
   "model-d": {
     plugin: "50cd1780-4e32-4832-a4ec-2885b210f8ae",
-    asset: "f51e3a53-1415-4697-9561-5f813bb6c769",
+    asset: "23fb8570-39b1-4dd0-88c9-4fa15bdea00d",
     name: "Model D",
     navLabel: "Model D",
     author: "olosch",
@@ -274,7 +274,7 @@ export const DEVICES = {
 
   caticom: {
     plugin: "2a699cc6-5e61-49d3-84b9-7b8b897421a8",
-    asset: "ed899c32-1da7-4ef9-962e-e1ad4f8e84d6",
+    asset: "75676211-4c10-426f-bd9d-b82b5aea0737",
     name: "Caticom",
     navLabel: "Caticom",
     author: "joa",
@@ -310,7 +310,7 @@ export const DEVICES = {
 
   brachinski: {
     plugin: "02638384-1d15-4460-8d15-39b901d2a6db",
-    asset: "795f531c-f5b3-470b-b95d-b1c7b103adb9",
+    asset: "8cf95aec-e51d-46e0-9cbd-36d3d22de683",
     name: "BRACHINSKI",
     navLabel: "Brachinski",
     author: "sandburgen",
@@ -379,7 +379,7 @@ export const DEVICES = {
 
   sid: {
     plugin: "16b5d89c-40cc-4cbc-b07a-ed2fd25c8009",
-    asset: "03d75512-ab7c-4b96-b5e9-a38acc6bc28b",
+    asset: "8d290e9b-ba88-4bfa-8e84-9aa43ace98fe",
     name: "SID 6581 Synth",
     navLabel: "SID 6581",
     author: "olosch",
@@ -416,7 +416,7 @@ export const DEVICES = {
 
   kamphof: {
     plugin: "c8d3f08d-4c07-4c37-aeed-f2bee5661d4b",
-    asset: "64b9bd5f-a619-470e-ad31-3d177f379917",
+    asset: "701dfc73-4c27-47f6-861b-07c1225d571d",
     name: "KAMPHOF",
     navLabel: "Kamphof",
     author: "sandburgen",
@@ -486,7 +486,7 @@ export const DEVICES = {
 
   nyan: {
     plugin: "3432d4eb-116f-4d1f-ab30-2ef7ce1b33c0",
-    asset: "7a68fb07-e72c-4762-ac4f-a735c7539f27",
+    asset: "71ea4f08-3592-419e-9fcd-0a4913207b87",
     name: "Nyan Vocalist",
     navLabel: "Nyan Vocalist",
     author: "joa",
@@ -522,7 +522,7 @@ export const DEVICES = {
 
   vollbruch: {
     plugin: "dfc64b8a-1214-4a24-890c-efeba9816e60",
-    asset: "fcfc6c6a-ea3b-4224-9ff4-5752ec45c4c4",
+    asset: "3046f31f-1687-4668-a4a7-3a98d4f07e5d",
     name: "VOLLBRUCH",
     navLabel: "Vollbruch",
     author: "sandburgen",
@@ -556,7 +556,7 @@ export const DEVICES = {
 
   bd8: {
     plugin: "f62f8b57-1e24-4789-b4ac-9a34ca2e9844",
-    asset: "da121ad3-1a33-4b64-a524-addf3424074e",
+    asset: "817227bd-80f2-4a75-b01c-7bc02ce83101",
     name: "Bass Drum 8",
     navLabel: "Bass Drum 8",
     author: "olosch",
@@ -587,7 +587,7 @@ export const DEVICES = {
 
   teeth: {
     plugin: "2a97edfe-3106-4976-837a-6bf6aa4004a2",
-    asset: "35c97d41-bc51-4524-ae5d-d98de63b8c0f",
+    asset: "f9a70405-1efc-423b-ac07-2cd0b9630bc6",
     name: "TEETH",
     navLabel: "TEETH",
     author: "fonder",
@@ -663,7 +663,7 @@ export const DEVICES = {
 
   bside: {
     plugin: "48d3fc92-794a-4a87-968e-d64de88a2933",
-    asset: "3223ac5b-3b31-4659-883a-45c81cf78ab3",
+    asset: "7d799a27-8ae0-4ec2-a1b2-fae8bf3fa997",
     name: "B-SIDE",
     navLabel: "B-SIDE",
     author: "splact",
@@ -697,7 +697,7 @@ export const DEVICES = {
 
   xystereo: {
     plugin: "9c8d2c26-9354-404f-916e-a2c3a05efa85",
-    asset: "4c95ef81-a7eb-4a2b-aaf4-449a1344d0d3",
+    asset: "a2366ae0-c0b6-4e6d-a51a-b28e5473aa48",
     name: "XY Stereo",
     navLabel: "XY Stereo",
     author: "kepz",
@@ -730,7 +730,7 @@ export const DEVICES = {
 
   tape: {
     plugin: "d7434deb-0ed6-470d-9150-b0106f910c22",
-    asset: "de3d4811-860f-47ba-9da1-86af2b8bb610",
+    asset: "569e94af-40e2-4008-9292-c33104ac0d78",
     name: "Tape Saturator",
     navLabel: "Tape",
     author: "olosch",
@@ -769,7 +769,7 @@ export const DEVICES = {
 
   hum: {
     plugin: "e9f29a88-5af0-4f56-a3b6-b55ca335ef91",
-    asset: "a724dd9e-514d-42bb-9343-da1ee699fe42",
+    asset: "7a073dad-385e-41bc-b74a-8292b3427017",
     name: "HUM",
     navLabel: "HUM",
     author: "splact",
@@ -801,7 +801,7 @@ export const DEVICES = {
   },
   atlas: {
     plugin: "67a1994e-3536-4207-a0ba-155eb83cf549",
-    asset: "bc5b026d-6d8d-4fe1-9dae-1fbbf09c5396",
+    asset: "351114e5-3a83-4a6b-b551-9ffc5192c037",
     name: "a-Atlas",
     navLabel: "a-Atlas",
     author: "theclient",
@@ -831,7 +831,7 @@ export const DEVICES = {
   },
   "noise-remover": {
     plugin: "f10948e6-7f03-4be8-b361-25c915c2e414",
-    asset: "e322f05a-38e5-4caf-8554-0626ea4ef776",
+    asset: "bdc14ec9-b01a-42f8-9db1-d8810317299e",
     name: "Noise Remover",
     navLabel: "Noise Remover",
     author: "olosch",
@@ -861,7 +861,7 @@ export const DEVICES = {
   },
   "pitch-tuner": {
     plugin: "41f379aa-77bc-43f8-bb64-208a556628aa",
-    asset: "85d13b41-cf35-4135-85f6-8d0853a7a147",
+    asset: "59e1af54-599e-4665-902e-90acab9bf2b3",
     name: "Pitch Tuner",
     navLabel: "Pitch Tuner",
     author: "olosch",
@@ -891,7 +891,7 @@ export const DEVICES = {
   },
   dome: {
     plugin: "746186ac-dc73-4f8d-b56b-3a2c0a288733",
-    asset: "dea31019-5527-49ab-88b3-83bf7b118a2d",
+    asset: "802f839b-0ae4-47d1-b0bd-c1c40bd9b0b1",
     name: "DOME",
     navLabel: "DOME",
     author: "splact",
@@ -920,7 +920,7 @@ export const DEVICES = {
   },
   cents: {
     plugin: "d2e82978-8aea-47cd-98be-21fb9b87f9e6",
-    asset: "278ef230-af45-4de2-af83-144a8ae8c6bf",
+    asset: "91e7e8cb-4786-4089-9016-9e193d7c3c61",
     name: "CENTS",
     navLabel: "CENTS",
     author: "splact",
@@ -950,7 +950,7 @@ export const DEVICES = {
   },
   "rhythm-wah": {
     plugin: "48c75210-6692-48a1-ae8a-39bfcb256da8",
-    asset: "f04272f3-8f56-417f-ba58-551f48da9b6e",
+    asset: "4aa052fc-93ce-4096-9939-59feb2764774",
     name: "Rhythm Wah",
     navLabel: "Rhythm Wah",
     author: "olosch",
@@ -980,7 +980,7 @@ export const DEVICES = {
   },
   aurora: {
     plugin: "93956ed3-cb31-4476-aa3b-8bce26513462",
-    asset: "fe3022e7-e779-4b16-b22c-f1abcacf79ba",
+    asset: "76ee5ba4-bd8c-46b8-af37-c0297dc11198",
     name: "Aurora",
     navLabel: "Aurora",
     author: "olosch",
@@ -1009,7 +1009,7 @@ export const DEVICES = {
   },
   duckott: {
     plugin: "92b4ecdf-e60e-40fd-ba57-ead6d1eaa132",
-    asset: "502dddf4-d050-4409-8ff9-26184c7e0a09",
+    asset: "81b38efc-5a3c-4fa1-9037-67bb4de67b56",
     name: "DUCKott",
     navLabel: "DUCKott",
     author: "dquerg",
@@ -1634,7 +1634,7 @@ export const DEVICES = {
   },
   "tape-echo": {
     plugin: "c62fb4e0-da30-4226-a2c5-c38fc3b56b93",
-    asset: "ca885b1e-c052-4ab0-a358-d57a9e7d1ca2",
+    asset: "818dfb90-7aa6-4148-9ff7-aae11c99befb",
     name: "Tape Echo",
     navLabel: "Tape Echo",
     author: "olosch",
@@ -1665,7 +1665,7 @@ export const DEVICES = {
   },
   vocoder: {
     plugin: "01f345db-d130-46c9-b728-aa5dc4ce2915",
-    asset: "2329922a-5873-4775-8642-51760659b730",
+    asset: "0546ca35-67dd-4839-8d9a-f47c5d551513",
     name: "Vocoder",
     navLabel: "Vocoder",
     author: "olosch",

@@ -1,10 +1,10 @@
 {
   "device": "caticom",
   "name": "Caticom",
-  "source": "plugins/2a699cc6-5e61-49d3-84b9-7b8b897421a8 · pluginAssets/ed899c32-1da7-4ef9-962e-e1ad4f8e84d6",
+  "source": "plugins/2a699cc6-5e61-49d3-84b9-7b8b897421a8 · pluginAssets/75676211-4c10-426f-bd9d-b82b5aea0737",
   "size": {
-    "width": 1242,
-    "height": 932
+    "width": 800,
+    "height": 800
   },
   "steps": [
     {
@@ -20,10 +20,10 @@
       "viewLabel": "Caticom",
       "image": "caticom/1.webp",
       "hole": {
-        "x": 2,
-        "y": 24.83,
-        "w": 30.75,
-        "h": 45.5
+        "x": 4,
+        "y": 37.25,
+        "w": 61.5,
+        "h": 68.25
       }
     },
     {
@@ -32,10 +32,10 @@
       "viewLabel": "Caticom",
       "image": "caticom/2.webp",
       "hole": {
-        "x": 34.63,
-        "y": 24.83,
-        "w": 30.75,
-        "h": 45.5
+        "x": 69.25,
+        "y": 37.25,
+        "w": 61.5,
+        "h": 68.25
       }
     },
     {
@@ -44,10 +44,10 @@
       "viewLabel": "Caticom",
       "image": "caticom/3.webp",
       "hole": {
-        "x": 67.13,
-        "y": 24.83,
-        "w": 30.75,
-        "h": 45.5
+        "x": 134.25,
+        "y": 37.25,
+        "w": 61.5,
+        "h": 68.25
       }
     },
     {
@@ -56,10 +56,10 @@
       "viewLabel": "Caticom",
       "image": "caticom/4.webp",
       "hole": {
-        "x": 2,
-        "y": 70.67,
-        "w": 95.75,
-        "h": 23.83
+        "x": 4,
+        "y": 106,
+        "w": 191.5,
+        "h": 35.75
       }
     },
     {
@@ -68,10 +68,10 @@
       "viewLabel": "Caticom",
       "image": "caticom/5.webp",
       "hole": {
-        "x": 58,
-        "y": 5,
-        "w": 38.13,
-        "h": 16.83
+        "x": 116,
+        "y": 7.5,
+        "w": 76.25,
+        "h": 25.25
       }
     }
   ]

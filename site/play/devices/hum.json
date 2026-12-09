@@ -1,1 +1,1 @@
-{"id":"hum","name":"HUM","type":"vst_effect","version":"a724dd9e-514d-42bb-9343-da1ee699fe42","dsp":"hum-a724dd9e.dsp.bin","ui":"hum-a724dd9e.ui.bin","bytes":{"dsp":8149,"ui":21570},"params":[{"id":0,"min":0,"max":5,"default":0,"step":1,"curve":"linear","stepped":true}]}
+{"id":"hum","name":"HUM","type":"vst_effect","version":"7a073dad-385e-41bc-b74a-8292b3427017","dsp":"hum-7a073dad.dsp.bin","ui":"hum-7a073dad.ui.bin","bytes":{"dsp":9467,"ui":23747},"params":[{"id":0,"min":0,"max":5,"default":0,"step":1,"curve":"linear","stepped":true}]}

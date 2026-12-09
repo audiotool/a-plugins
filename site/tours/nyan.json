@@ -1,10 +1,10 @@
 {
   "device": "nyan",
   "name": "Nyan Vocalist",
-  "source": "plugins/3432d4eb-116f-4d1f-ab30-2ef7ce1b33c0 · pluginAssets/7a68fb07-e72c-4762-ac4f-a735c7539f27",
+  "source": "plugins/3432d4eb-116f-4d1f-ab30-2ef7ce1b33c0 · pluginAssets/71ea4f08-3592-419e-9fcd-0a4913207b87",
   "size": {
-    "width": 1242,
-    "height": 953
+    "width": 790,
+    "height": 820
   },
   "steps": [
     {
@@ -20,10 +20,10 @@
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/1.webp",
       "hole": {
-        "x": 44.91,
-        "y": 2.3,
-        "w": 41.26,
-        "h": 4.75
+        "x": 90.38,
+        "y": 3.41,
+        "w": 83.04,
+        "h": 7.07
       }
     },
     {
@@ -32,10 +32,10 @@
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/2.webp",
       "hole": {
-        "x": 67.04,
-        "y": 11.48,
-        "w": 31.45,
-        "h": 42.3
+        "x": 134.94,
+        "y": 17.07,
+        "w": 63.29,
+        "h": 62.93
       }
     },
     {
@@ -44,10 +44,10 @@
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/3.webp",
       "hole": {
-        "x": 1.51,
-        "y": 57.7,
-        "w": 31.7,
-        "h": 38.36
+        "x": 3.04,
+        "y": 85.85,
+        "w": 63.8,
+        "h": 57.07
       }
     },
     {
@@ -56,10 +56,10 @@
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/4.webp",
       "hole": {
-        "x": 34.34,
-        "y": 57.7,
-        "w": 31.7,
-        "h": 38.36
+        "x": 69.11,
+        "y": 85.85,
+        "w": 63.8,
+        "h": 57.07
       }
     },
     {
@@ -68,10 +68,10 @@
       "viewLabel": "Nyan Vocalist",
       "image": "nyan/5.webp",
       "hole": {
-        "x": 67.3,
-        "y": 57.7,
-        "w": 31.45,
-        "h": 38.36
+        "x": 135.44,
+        "y": 85.85,
+        "w": 63.29,
+        "h": 57.07
       }
     }
   ]
