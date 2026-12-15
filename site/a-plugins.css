@@ -66,7 +66,7 @@ body { font-size: 16px; }
 .nav-start { display: flex; align-items: center; gap: 8px 24px; min-width: 0; }
 .brand { display: inline-flex; flex: none; align-items: center; gap: 8px; color: var(--color-gray-150); text-decoration: none; }
 .brand-mark { width: 26px; height: 26px; }
-.brand-word { width: auto; height: 20px; }
+.brand-word { font-size: 17px; font-weight: 600; line-height: 20px; letter-spacing: -0.01em; white-space: nowrap; }
 .nav-claim { justify-self: end; margin: 0; color: var(--color-gray-110); font-size: 12px; font-weight: 500; white-space: nowrap; }
 @media (max-width: 1320px) {
   .nav-claim { display: none; }

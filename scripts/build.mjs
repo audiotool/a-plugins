@@ -398,7 +398,7 @@ function ogHtml({ shot, icon, title, kicker, line }) {
 .t{font-size:58px;line-height:1.05;letter-spacing:-.02em;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:820px}
 .l{font-size:24px;color:#b8c1cd;margin-top:8px}
 .brand{position:absolute;right:56px;bottom:52px;font-size:22px;color:#8e9aa9}
-</style></head><body>${shot ? `<div class="shot"><img src="${shot}"></div>` : ""}<div class="bar">${icon ? `<img class="icon" src="${icon}">` : ""}<div><div class="k">${esc(kicker)}</div><div class="t">${esc(title)}</div><div class="l">${esc(line)}</div></div></div><div class="brand">a-plugins · Audiotool</div></body></html>`;
+</style></head><body>${shot ? `<div class="shot"><img src="${shot}"></div>` : ""}<div class="bar">${icon ? `<img class="icon" src="${icon}">` : ""}<div><div class="k">${esc(kicker)}</div><div class="t">${esc(title)}</div><div class="l">${esc(line)}</div></div></div><div class="brand">NXS Plugins · Audiotool</div></body></html>`;
 }
 
 async function writeOg(page, name, parts) {

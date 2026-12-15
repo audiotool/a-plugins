@@ -11,9 +11,9 @@
 
 import { readFileSync } from "node:fs";
 
-export const ORIGIN = "https://audiotool.github.io/a-plugins";
+export const ORIGIN = "https://www.audiotool.com/nxs-plugins";
 /** Origins Audiotool's sign-in may return to (redirect addresses of the app 83100fb3, any port on 127.0.0.1). The
- *  live site joins once https://audiotool.github.io/a-plugins/ is registered; until then its button is a plain link. */
+ *  live site joins once https://www.audiotool.com/nxs-plugins/ is registered; until then its button is a plain link. */
 export const LOGIN_ORIGINS = ["http://127.0.0.1"];
 export const MORE_PLUGINS_URL = "https://www.audiotool.com/plugins";
 
