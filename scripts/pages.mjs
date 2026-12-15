@@ -1,8 +1,8 @@
 // The site's HTML (scripts/build.mjs writes it): a page per device, the start page with the plugin of the day, every
 // plugin with sorting, the packs, tutorials (with the player alone in a frame), the search index, sitemap and robots.
 //
-// All links are relative, so the site works wherever it is served from (GitHub Pages now, a path on audiotool.com
-// later, behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
+// All links are relative, so the site works wherever it is served from (GitHub Pages, and www.audiotool.com/nxs-plugins/
+// behind a reverse proxy); ORIGIN only goes into canonical URLs, structured data and the sitemap.
 import { createHash } from "node:crypto";
 import { LOGIN_ORIGINS, LOOPS, MORE_PLUGINS_URL, ORIGIN, PACKS, TUTORIALS } from "./data.mjs";
 import { ALL, ids, isEffect, pickOf, recentPicks, related } from "./model.mjs";
@@ -50,11 +50,12 @@ export const PLAYER_STRINGS = {
   fullscreen_exit: "Exit full screen",
 };
 
-/** The a-plugins mark: Audiotool's "a" (tribe: src/lib/assets/svg/icons.svg, logo-a) with a plug cut out. */
+/** The NXS Plugins mark: Audiotool's "a" (tribe: src/lib/assets/svg/icons.svg, logo-a) with a plug cut out. */
 const LOGO_PLUG = "M20.84 24a3.156 3.156 0 0 1-2.772-1.646A11.95 11.95 0 0 1 12 24C5.37 24 0 18.625 0 11.998 0 5.371 5.37 0 12 0s12 5.371 12 12.002v8.842A3.157 3.157 0 0 1 20.844 24ZM7.21 8.51H8.8V6.06h1.57v2.45h3.26V6.06h1.56v2.45h1.6v5.54a2.45 2.45 0 0 1-2.45 2.45h-1.53v2.35h-1.63V16.5H9.66a2.45 2.45 0 0 1-2.45-2.45ZM8.8 10.08v4.03c0 .45.37.82.82.82h4.75c.45 0 .82-.37.82-.82v-4.03Z";
 const svgMark = (cls) => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${LOGO_PLUG}"/></svg>`;
 const HEART = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5 4.2 12.9a4.9 4.9 0 0 1 6.9-6.9l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9Z" fill="var(--heart-fill, none)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
+const SITE_NAME = "NXS Plugins";
 const CLAIM = "Try here. Open in Audiotool.";
 export const HOME_TITLE = "Free synths and effects for your browser";
 const HOME_LEDE = "Play free synthesizers, drum machines and effects right in your browser, then open them in Audiotool and make a track. Every plugin here is an NXS plugin.";
@@ -97,7 +98,7 @@ export function makePages(ctx) {
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${url}" />${noindex ? '\n  <meta name="robots" content="noindex, follow" />' : ""}
   <meta property="og:type" content="${type}" />
-  <meta property="og:site_name" content="a-plugins by Audiotool" />
+  <meta property="og:site_name" content="${SITE_NAME} by Audiotool" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url}" />
@@ -136,7 +137,7 @@ ${[...list, ...rest].map((k) => `            ${item(k)}`).join("\n")}
       </details>`;
     };
     return `<div class="nav-start">
-      <a class="brand" href="${up || "./"}" data-spa aria-label="a-plugins: start">${svgMark("brand-mark")}<img class="brand-word" src="${up}media/a-plugins-wordmark.png" alt="a-plugins" width="89" height="20" /></a>
+      <a class="brand" href="${up || "./"}" data-spa aria-label="${SITE_NAME}: start">${svgMark("brand-mark")}<span class="brand-word">${SITE_NAME}</span></a>
       <nav class="nav-menus" aria-label="Plugins">
         ${menu("Instruments", "instrument", instruments)}
         ${menu("Effects", "effect", effects)}
@@ -278,7 +279,7 @@ ${main}
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "a-plugins", item: `${ORIGIN}/` },
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${ORIGIN}/` },
           { "@type": "ListItem", position: 2, name: typeLabel(id), item: `${ORIGIN}/plugins/?type=${typeQuery(id)}` },
           { "@type": "ListItem", position: 3, name: d.name, item: url },
         ],
@@ -296,7 +297,7 @@ ${main}
     return `      ${sideArrows(id, up)}
       <section class="device-intro">
         <div class="device-intro-text">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="${up || "./"}">a-plugins</a><span aria-hidden="true">/</span><a href="${up}plugins/?type=${typeQuery(id)}">${typeLabel(id)}</a></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="${up || "./"}">${SITE_NAME}</a><span aria-hidden="true">/</span><a href="${up}plugins/?type=${typeQuery(id)}">${typeLabel(id)}</a></nav>
           <p class="eyebrow">${esc(d.kind)} · by <a href="${utm(userUrl(d.author), id)}" target="_blank" rel="noopener">${esc(d.author)}</a></p>
           <h1>${esc(d.name)} <span class="h1-sub">Free ${esc(d.kind.toLowerCase())}, play it in your browser</span></h1>
           <p class="lede">${esc(d.lede)}</p>
@@ -403,13 +404,13 @@ ${deviceBody(id, up)}
     const recent = recentPicks(today, 6).filter((r) => infos[r.id]);
     const grid = (list) => list.map((o) => `          ${card(o, up)}`).join("\n");
     const ld = [
-      { "@context": "https://schema.org", "@type": "WebSite", name: "a-plugins", url: `${ORIGIN}/`, description: HOME_LEDE, publisher: { "@type": "Organization", name: "Audiotool", url: `${AT}/` } },
+      { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: `${ORIGIN}/`, description: HOME_LEDE, publisher: { "@type": "Organization", name: "Audiotool", url: `${AT}/` } },
       { "@context": "https://schema.org", "@type": "ItemList", name: "Featured free plugins", itemListElement: featured.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/${o}/`, name: ALL[o].name })) },
     ];
     // Audiotool's sign-in returns here with ?code; the page that opened the tab reads it and moves the tab on.
     const returning = `\n  <script>if (/[?&](code|error)=/.test(location.search)) document.documentElement.classList.add("returning");</script>`;
     return page({
-      head: { title: `${HOME_TITLE} | a-plugins by Audiotool`, description: HOME_LEDE, path: "", image: `${ORIGIN}/media/og/home.jpg`, ld, extra: returning },
+      head: { title: `${HOME_TITLE} | ${SITE_NAME} by Audiotool`, description: HOME_LEDE, path: "", image: `${ORIGIN}/media/og/home.jpg`, ld, extra: returning },
       current: id,
       up,
       player: true,
@@ -485,7 +486,7 @@ ${Object.entries(TUTORIALS).map(([k, t]) => `          <a class="learn-card" hre
     const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "All NXS plugins", url: `${ORIGIN}/plugins/`, mainEntity: { "@type": "ItemList", numberOfItems: all.length, itemListElement: all.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/${o}/`, name: ALL[o].name })) } };
     const seg = (name, label, options) => `<div class="seg" role="group" aria-label="${label}">${options.map(([v, l], i) => `<button type="button" data-${name}="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>`;
     return page({
-      head: { title: "All free NXS plugins: synths, drum machines and effects | a-plugins", description: `Browse all ${all.length} free NXS plugins for Audiotool: synthesizers, drum machines, samplers and effects you can play in your browser. Sort by newest or most popular.`, path: "plugins/", image: `${ORIGIN}/media/og/home.jpg`, ld },
+      head: { title: `All free NXS plugins: synths, drum machines and effects | ${SITE_NAME}`, description: `Browse all ${all.length} free NXS plugins for Audiotool: synthesizers, drum machines, samplers and effects you can play in your browser. Sort by newest or most popular.`, path: "plugins/", image: `${ORIGIN}/media/og/home.jpg`, ld },
       up,
       main: `      <section class="catalog">
         <h1>All NXS plugins</h1>
@@ -510,7 +511,7 @@ ${all.map((o) => `          ${card(o, up, { level: 2 })}`).join("\n")}
     const up = "../";
     const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Plugin packs", url: `${ORIGIN}/packs/`, hasPart: Object.keys(PACKS).map((k) => ({ "@type": "CollectionPage", name: PACKS[k].name, url: `${ORIGIN}/packs/${k}/` })) };
     return page({
-      head: { title: "Plugin packs: families of free NXS plugins | a-plugins", description: "Families of free NXS plugins for Audiotool, presented like albums: Nitida, the DUCK family, Studio Classics, Vintage Instruments and more.", path: "packs/", image: `${ORIGIN}/media/og/home.jpg`, ld },
+      head: { title: `Plugin packs: families of free NXS plugins | ${SITE_NAME}`, description: "Families of free NXS plugins for Audiotool, presented like albums: Nitida, the DUCK family, Studio Classics, Vintage Instruments and more.", path: "packs/", image: `${ORIGIN}/media/og/home.jpg`, ld },
       up,
       main: `      <section class="packs">
         <h1>Plugin packs</h1>
@@ -529,12 +530,12 @@ ${Object.keys(PACKS).map((k) => `          ${packCard(k, up, 2)}`).join("\n")}
     const likes = list.reduce((s, i) => s + ALL[i].likes, 0);
     const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: `${p.name}: plugin pack`, description: p.lede, url: `${ORIGIN}/packs/${k}/`, author: { "@type": "Person", name: p.by, url: userUrl(p.by) }, mainEntity: { "@type": "ItemList", numberOfItems: list.length, itemListElement: list.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/${o}/`, name: ALL[o].name })) } };
     return page({
-      head: { title: `${p.name}: a pack of ${list.length} free plugins by ${p.by} | a-plugins`, description: p.lede, path: `packs/${k}/`, image: `${ORIGIN}/media/og/pack-${k}.jpg`, ld },
+      head: { title: `${p.name}: a pack of ${list.length} free plugins by ${p.by} | ${SITE_NAME}`, description: p.lede, path: `packs/${k}/`, image: `${ORIGIN}/media/og/pack-${k}.jpg`, ld },
       up,
       main: `      <section class="album">
         ${packCover(k, up)}
         <div class="album-text">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="${up}">a-plugins</a><span aria-hidden="true">/</span><a href="${up}packs/">Packs</a></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="${up}">${SITE_NAME}</a><span aria-hidden="true">/</span><a href="${up}packs/">Packs</a></nav>
           <p class="eyebrow">Plugin pack · by <a href="${utm(userUrl(p.by), `pack-${k}`)}" target="_blank" rel="noopener">${esc(p.by)}</a></p>
           <h1>${esc(p.name)}</h1>
           <p class="lede">${esc(p.lede)}</p>
@@ -571,7 +572,7 @@ ${Object.keys(PACKS).filter((o) => o !== k).map((o) => `          ${packCard(o, 
     const up = "../";
     const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Tutorials", url: `${ORIGIN}/learn/`, hasPart: Object.keys(TUTORIALS).map((k) => ({ "@type": "HowTo", name: TUTORIALS[k].title, url: `${ORIGIN}/learn/${k}/` })) };
     return page({
-      head: { title: "Music production tutorials with free plugins you can play | a-plugins", description: "Short tutorials on sound design and synths, each with a free plugin you can play right on the page.", path: "learn/", image: `${ORIGIN}/media/og/home.jpg`, ld },
+      head: { title: `Music production tutorials with free plugins you can play | ${SITE_NAME}`, description: "Short tutorials on sound design and synths, each with a free plugin you can play right on the page.", path: "learn/", image: `${ORIGIN}/media/og/home.jpg`, ld },
       up,
       main: `      <section class="learn">
         <h1>Tutorials</h1>
@@ -590,10 +591,10 @@ ${Object.entries(TUTORIALS).map(([k, t]) => `          <a class="learn-card" hre
     const up = "../../";
     const ld = { "@context": "https://schema.org", "@type": "HowTo", name: t.title, description: t.lede, url: `${ORIGIN}/learn/${k}/`, tool: { "@type": "HowToTool", name: d.name }, step: t.steps.map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text: text.replace(/<[^>]+>/g, "") })) };
     return page({
-      head: { title: `${t.title}, with a free plugin in your browser | a-plugins`, description: t.lede, path: `learn/${k}/`, image: ogOf(id), ld, type: "article" },
+      head: { title: `${t.title}, with a free plugin in your browser | ${SITE_NAME}`, description: t.lede, path: `learn/${k}/`, image: ogOf(id), ld, type: "article" },
       up,
       main: `      <article class="tutorial">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="${up}">a-plugins</a><span aria-hidden="true">/</span><a href="${up}learn/">Tutorials</a></nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="${up}">${SITE_NAME}</a><span aria-hidden="true">/</span><a href="${up}learn/">Tutorials</a></nav>
         <h1>${esc(t.title)}</h1>
         <p class="lede">${esc(t.lede)}</p>
         <div class="tutorial-player">
@@ -612,11 +613,11 @@ ${t.steps.map(([name, text]) => `          <li><h2>${esc(name)}</h2><p>${text}</
   function embedPage(id) {
     const d = ALL[id];
     const up = "../../";
-    return `${head({ title: `${d.name}, playable | a-plugins`, description: d.lede, path: `${id}/`, image: ogOf(id), ld: deviceLd(id)[0], up, noindex: true, extra: `\n  <link rel="stylesheet" href="${up}play/player.css?v=${versions.player}" />` })}
+    return `${head({ title: `${d.name}, playable | ${SITE_NAME}`, description: d.lede, path: `${id}/`, image: ogOf(id), ld: deviceLd(id)[0], up, noindex: true, extra: `\n  <link rel="stylesheet" href="${up}play/player.css?v=${versions.player}" />` })}
 <body class="embedded">
   <main>
     ${playerSection(id, up).replace('id="play"', 'id="play" data-embed')}
-    <p class="embed-credit"><a href="${up}${id}/" target="_blank" rel="noopener">${esc(d.name)}</a> · free on <a href="${up}" target="_blank" rel="noopener">a-plugins</a> · <a href="${utm(openUrl(id), `embed-${id}`)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a></p>
+    <p class="embed-credit"><a href="${up}${id}/" target="_blank" rel="noopener">${esc(d.name)}</a> · free on <a href="${up}" target="_blank" rel="noopener">${SITE_NAME}</a> · <a href="${utm(openUrl(id), `embed-${id}`)}" target="_blank" rel="noopener" data-cta="${id}">Open in Audiotool</a></p>
   </main>
   <script src="${up}site-ui.js?v=${versions.ui}" defer></script>
   <script src="${up}play/player.js?v=${versions.player}" defer></script>
